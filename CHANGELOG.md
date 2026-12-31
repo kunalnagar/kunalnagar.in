@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.17.0](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.28...v2.17.0) (2026-12-31)
+
+### Features
+
+* add dark mode and improve readability ([#257](https://github.com/kunalnagar/kunalnagar.in/issues/257)) ([81a8097](https://github.com/kunalnagar/kunalnagar.in/commit/81a809709bf09d819242836c8196c9a79b2d870d))
+
 ## [2.16.28](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.27...v2.16.28) (2026-12-31)
 
 ### Bug Fixes
