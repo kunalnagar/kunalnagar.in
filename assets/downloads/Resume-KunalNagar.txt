@@ -7,8 +7,8 @@ SKILLS
 
 - React.js, TypeScript, Webpack, Jest, Styled Components, Sass, Design Systems
 - Node.js, Loopback, Express.js, PHP, WordPress
-- Docker, CircleCI, GitHub Actions, TravisCI
-- Agile, Scrum, Jira, Confluence, Pivotal Tracker, Trello, GSuite
+- Docker, CircleCI, GitHub Actions
+- Agile, Scrum, Jira, Confluence
 
 WORK EXPERIENCE
 
