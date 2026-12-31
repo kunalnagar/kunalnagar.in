@@ -8,8 +8,6 @@ permalink: /blog/highcharts-export-pdf/
 
 Most recently, I was tasked to convert a page containing multiple graphs to a single PDF without using server-side technologies. The graphs were rendered using Highcharts and the final PDF needed to have really good quality.
 
-If you want to skip to the code, there's a fiddle at the end of the post. Knock yourself out.
-
 ## Default Export
 
 By default, Highcharts has exporting functionality built in to the hamburger menu available on the top right of every graph. Of course, you need the [exporting module](https://www.highcharts.com/docs/export-module/export-module-overview) to be included for that to show up.
@@ -96,6 +94,4 @@ var interval = setInterval(function() {
 }, 100);
 {% endhighlight %}
 
-And it's done! Here's a demo of the entire process. Switch to the **Result** tab and click on the **Export** button to download the PDF. The code contains comments so it's easy to follow.
-
-<iframe width="100%" height="500" src="//jsfiddle.net/kunalnagar/aku06o24/53/embedded/js,html,result/" allowfullscreen="allowfullscreen" allowpaymentrequest frameborder="0"></iframe>
+And it's done!
