@@ -3,7 +3,6 @@ layout: post
 title: 'Transfer your Indane gas connection to another state'
 date: 2019-03-01
 description: 'I recently moved from Bangalore to Jaipur and I had to transfer my Indane gas connection.'
-img: '/assets/img/foss/gas.png'
 permalink: /blog/transfer-indane-gas-connection-another-state/
 ---
 
@@ -23,7 +22,7 @@ Here is a list of stuff you'll need before you visit the agency:
 
 The original documents usually contain the deposit amount for two cylinders that you paid for at the time of getting a new connection. Mine was **Rs. 3,050/-** as shown below. This is the amount you'll get back after the transfer.
 
-{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/qdD7fha.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/qdD7fha.jpg" alt="Indane connection document with the deposit section highlighted, totalling Rs. 3,050" width="900" height="882" loading="eager" %}
 
 ## Step 2: Cylinders
 
@@ -40,11 +39,11 @@ During the process, you'll have to tell them the destination city and state.
 
 **Note:** Only city and state name is required. So for me, it would be _Jaipur Rajasthan_. You can register with any agency in the destination city.
 
-{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/Y3PfQC6.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/Y3PfQC6.jpg" alt="Indane transfer form with Jaipur Rajasthan written in the highlighted address field" width="1200" height="790" %}
 
 The staff will put in a request for transfer. It usually takes a while for the request to sync to the **Indane Central server**. For me, it took about 15-20 mins. Once the request is acknowledged, you will get an SMS on the registered mobile number that your connection has been transferred OUT of the current agency. The staff will also print out a document for you that looks like the following:
 
-{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/LcFYHf8.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/LcFYHf8.jpg" alt="Indian Oil termination voucher from the Bangalore agency" width="1100" height="1628" %}
 
 **Keep this document safely as you need to present it to the other agency where you're transferring.**
 
@@ -67,6 +66,6 @@ Anyway, after the request is acknowledged, you should receive a confirmation on 
 
 You will also have to pay the deposit you got from the previous agency here along with other charges. This includes booking of two cylinders, paying for regulator etc:
 
-{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/J0mbeYm.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/transfer-indane-gas-connection-another-state/J0mbeYm.jpg" alt="Indian Oil subscription voucher from the Jaipur agency, showing Rs. 3,050 paid" width="1200" height="1697" %}
 
 And you're done! Hope you find this guide helpful. Share it with someone you think might need it.

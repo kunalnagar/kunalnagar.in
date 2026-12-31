@@ -100,7 +100,14 @@ a {
 img {
   max-width: 100%;
   max-height: 30rem;
+  height: auto;
   margin: 1rem 0 0 0;
+
+  // Post images pass their pixel size as --w and --h. Working out the final
+  // width up front reserves the right space before a lazy image loads.
+  &[style*='--w'] {
+    width: min(100%, var(--w) * 1px, 30rem * var(--w) / var(--h));
+  }
 }
 
 table {
