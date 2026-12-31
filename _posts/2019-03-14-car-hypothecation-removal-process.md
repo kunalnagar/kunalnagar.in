@@ -146,9 +146,7 @@ Before going to the RTO, you need to do a few things. Find a stationery shop aro
 
 You will use the items your purchased from the stationery shop to prepare the file for submission.
 
-**Note:** If you're at the Koramangala RTO, this is your guy. He helped me through the entire process - step by step. He's also probably the only one there who doesn't have an attitude problem. So, a huge thanks to him!
-
-{% include components/lightbox-img.html src="https://i.imgur.com/3n8DpE0.png" alt="RTO staff member reviewing documents at a desk" width="960" height="1280" %}
+**Note:** At the Koramangala RTO, one of the staff members helped me through the entire process - step by step. He was also probably the only one there who didn't have an attitude problem. So, a huge thanks to him!
 
 - First, fill up the Form 35 copies with the RTO name and the dates as shown below. For me, I was asked to put **Central Bangalore**, you may need to ask the concerned person in the RTO what to put there.
 
@@ -176,11 +174,7 @@ Once you have all of these documents, you can now prepare the file. Put them in 
 
 Your file is ready. Get it reviewed by the concerned person - he will sign and date it and ask you to go to another counter for getting the acknowledgement.
 
-For Koramangala RTO, it's the following lady.
-
-{% include components/lightbox-img.html src="https://i.imgur.com/Modqkgz.png" alt="RTO staff member handling a file at a counter" width="960" height="1280" %}
-
-Give the file to her - she will check the file for any problems and if everything looks good, she'll give you an acknowledgement that looks like the following:
+Give the file to the person at that counter - they will check it for any problems and if everything looks good, they'll give you an acknowledgement that looks like the following:
 
 {% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/rto-acknowledgement.webp" alt="Stamped RTO acknowledgement slip, mostly in Kannada" width="881" height="1177" %}
 
