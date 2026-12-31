@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.18.0](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.2...v2.18.0) (2026-12-31)
+
+### Features
+
+* rewrite the blog posts ([#260](https://github.com/kunalnagar/kunalnagar.in/issues/260)) ([5da01bc](https://github.com/kunalnagar/kunalnagar.in/commit/5da01bc89a19d7dc131af9cae040507a5e416d0c))
+
 ## [2.17.2](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.1...v2.17.2) (2026-12-31)
 
 ### Bug Fixes
