@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.kunalnagar.in/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.kunalnagar.in/" rel="alternate" type="text/html" /><updated>2026-12-31T21:41:45+00:00</updated><id>https://www.kunalnagar.in/feed.xml</id><title type="html">Kunal Nagar</title><subtitle>Hi. I&apos;m Kunal. Use JavaScript responsibly and help make the web fast.</subtitle><entry><title type="html">Automatic Resume generation in PDF and text from JSON</title><link href="https://www.kunalnagar.in/blog/resume-generator/" rel="alternate" type="text/html" title="Automatic Resume generation in PDF and text from JSON" /><published>2023-01-02T00:00:00+00:00</published><updated>2023-01-02T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/resume-generator</id><content type="html" xml:base="https://www.kunalnagar.in/blog/resume-generator/"><![CDATA[<p><strong>TL;DR</strong> - Store Resume data as JSON and write node scripts to generate dynamic versions like PDF and text. Source <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.kunalnagar.in/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.kunalnagar.in/" rel="alternate" type="text/html" /><updated>2026-12-31T21:49:42+00:00</updated><id>https://www.kunalnagar.in/feed.xml</id><title type="html">Kunal Nagar</title><subtitle>Hi. I&apos;m Kunal. Use JavaScript responsibly and help make the web fast.</subtitle><author><name>Kunal Nagar</name></author><entry><title type="html">Automatic Resume generation in PDF and text from JSON</title><link href="https://www.kunalnagar.in/blog/resume-generator/" rel="alternate" type="text/html" title="Automatic Resume generation in PDF and text from JSON" /><published>2023-01-02T00:00:00+00:00</published><updated>2023-01-02T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/resume-generator</id><content type="html" xml:base="https://www.kunalnagar.in/blog/resume-generator/"><![CDATA[<p><strong>TL;DR</strong> - Store Resume data as JSON and write node scripts to generate dynamic versions like PDF and text. Source <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a></p>
 
 <ul>
   <li><a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json">Source JSON</a></li>
@@ -60,7 +60,7 @@
 
 <hr />
 
-<p>And that’s it! Any time I make a change to the source JSON data, all formats are regenerated and deployed automatically.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[A process to store Resume data in JSON and generate multiple versions]]></summary></entry><entry><title type="html">Send GitHub Dependabot Alerts to Slack</title><link href="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/" rel="alternate" type="text/html" title="Send GitHub Dependabot Alerts to Slack" /><published>2021-08-13T00:00:00+00:00</published><updated>2021-08-13T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack</id><content type="html" xml:base="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/"><![CDATA[<p><img src="https://user-images.githubusercontent.com/2741371/129468484-bc0cb5f5-1db5-4ea0-96c6-7f1d2d0aa347.png" alt="marketing" /></p>
+<p>And that’s it! Any time I make a change to the source JSON data, all formats are regenerated and deployed automatically.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A process to store Resume data in JSON and generate multiple versions]]></summary></entry><entry><title type="html">Send GitHub Dependabot Alerts to Slack</title><link href="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/" rel="alternate" type="text/html" title="Send GitHub Dependabot Alerts to Slack" /><published>2021-08-13T00:00:00+00:00</published><updated>2021-08-13T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack</id><content type="html" xml:base="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/"><![CDATA[<p><img src="/assets/img/blog/send-github-dependabot-alerts-slack/action-cve-banner.webp" alt="action-cve banner: send GitHub vulnerability alerts to Slack and PagerDuty" width="733" height="329" style="--w: 733; --h: 329" loading="eager" /></p>
 
 <h2 id="kunalnagarcoaction-cve">@kunalnagarco/action-cve</h2>
 
@@ -105,7 +105,7 @@
 
 <h2 id="support">Support</h2>
 
-<p>If you find a bug, please <a href="https://github.com/kunalnagarco/action-cve/issues">open an issue</a>.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[An open source GitHub action to send Dependabot alerts to Slack]]></summary></entry><entry><title type="html">healthie - A health check middleware for Express.js</title><link href="https://www.kunalnagar.in/blog/express-health-check-middleware/" rel="alternate" type="text/html" title="healthie - A health check middleware for Express.js" /><published>2020-11-07T00:00:00+00:00</published><updated>2020-11-07T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/express-health-check-middleware</id><content type="html" xml:base="https://www.kunalnagar.in/blog/express-health-check-middleware/"><![CDATA[<h2 id="tldr">TL;DR</h2>
+<p>If you find a bug, please <a href="https://github.com/kunalnagarco/action-cve/issues">open an issue</a>.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[An open source GitHub action to send Dependabot alerts to Slack]]></summary></entry><entry><title type="html">healthie - A health check middleware for Express.js</title><link href="https://www.kunalnagar.in/blog/express-health-check-middleware/" rel="alternate" type="text/html" title="healthie - A health check middleware for Express.js" /><published>2020-11-07T00:00:00+00:00</published><updated>2020-11-07T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/express-health-check-middleware</id><content type="html" xml:base="https://www.kunalnagar.in/blog/express-health-check-middleware/"><![CDATA[<h2 id="tldr">TL;DR</h2>
 
 <p><code class="language-plaintext highlighter-rouge">healthie</code> is a free and open-source Express.js middleware that adds a <code class="language-plaintext highlighter-rouge">/health</code> endpoint to your Express.js applications and returns it’s uptime with a status of <code class="language-plaintext highlighter-rouge">OK</code>.</p>
 
@@ -136,7 +136,7 @@
 <figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
   </span><span class="nl">"uptime"</span><span class="p">:</span><span class="w"> </span><span class="mf">36.883064168</span><span class="p">,</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="err">process.uptime</span><span class="w">
   </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span><span class="w">
-</span><span class="p">}</span></code></pre></figure>]]></content><author><name></name></author><summary type="html"><![CDATA[A simple middleware that adds a health check endpoint to your Express.js applications.]]></summary></entry><entry><title type="html">My experience getting tested for COVID-19 in Toronto</title><link href="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/" rel="alternate" type="text/html" title="My experience getting tested for COVID-19 in Toronto" /><published>2020-06-16T00:00:00+00:00</published><updated>2020-06-16T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience</id><content type="html" xml:base="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/"><![CDATA[<p>Before I start writing about my experience, I want to make a few things very clear:</p>
+</span><span class="p">}</span></code></pre></figure>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A simple middleware that adds a health check endpoint to your Express.js applications.]]></summary></entry><entry><title type="html">My experience getting tested for COVID-19 in Toronto</title><link href="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/" rel="alternate" type="text/html" title="My experience getting tested for COVID-19 in Toronto" /><published>2020-06-16T00:00:00+00:00</published><updated>2020-06-16T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience</id><content type="html" xml:base="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/"><![CDATA[<p>Before I start writing about my experience, I want to make a few things very clear:</p>
 
 <ul>
   <li>I did not have any COVID-19 symptoms</li>
@@ -155,26 +155,30 @@
 
 <div class="row">
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/qZHXscn.jpg" alt="Me returning from the COVID-19 Assessment Centre" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/qZHXscn.jpg" alt="Me returning from the COVID-19 Assessment Centre" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="eager" />
 
   </div>
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/ikb2kuf.jpg" alt="St. Michael's Cathedral Building" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/ikb2kuf.jpg" alt="St. Michael's Cathedral Building" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" />
 
   </div>
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/q4Xo4RH.jpg" alt="St. Michael's Cathedral Inside" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/q4Xo4RH.jpg" alt="St. Michael's Cathedral Inside" width="1200" height="1321" style="--w: 1200; --h: 1321" loading="lazy" />
 
   </div>
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/3bshbtw.jpg" alt="St. Michael's Cathedral Sign" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/3bshbtw.jpg" alt="St. Michael's Cathedral Sign" width="1200" height="1088" style="--w: 1200; --h: 1088" loading="lazy" />
 
   </div>
 </div>
 
 <p>On reaching the centre, I got to know that their weekend timings are 12PM to 6PM, so I roamed around for a bit and had a lovely conversation with a 95 year old woman who still volunteers as a swim coach at University of Toronto.</p>
 
-<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/Rv9zP30.jpg" alt="Assessment Centre Hours" /></p>
+<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/Rv9zP30.jpg" alt="Assessment Centre Hours" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
 <h2 id="at-the-assessment-centre">At the Assessment Centre</h2>
 
@@ -186,7 +190,8 @@
 
 <div class="row">
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" />
 
   </div>
 </div>
@@ -195,7 +200,7 @@
 
 <p>Next, I was told to go to Booth 2 where I was asked general questions about my travels and my contact with COVID-19 patients etc. I told them that I woke up with a light nausea that went away and I’m fine now. Based on the information, they highlighted some stuff on my COVID-19 information packet and asked me to wait until my next turn:</p>
 
-<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/iOSTwBG.jpg" alt="Booth 2" /></p>
+<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/iOSTwBG.jpg" alt="Booth 2" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
 <h2 id="booth-3">Booth 3</h2>
 
@@ -207,7 +212,7 @@
 
 <p>After the swab was done, I was told that the results would be available in about <strong>4 days</strong> at <a href="https://covid-19.ontario.ca/">covid-19.ontario.ca</a>. Here is a screen-grab of my results:</p>
 
-<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/CSaOzIk.jpg" alt="COVID-19 Test Results" /></p>
+<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/CSaOzIk.jpg" alt="COVID-19 Test Results" width="1200" height="1230" style="--w: 1200; --h: 1230" loading="lazy" /></p>
 
 <h2 id="covid-19-information-packet">COVID-19 Information Packet</h2>
 
@@ -215,26 +220,30 @@
 
 <div class="row">
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/0UoUXsS.jpg" alt="COVID-19 Information Packet Page 1" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/0UoUXsS.jpg" alt="COVID-19 Information Packet Page 1" width="1200" height="1581" style="--w: 1200; --h: 1581" loading="lazy" />
 
   </div>
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/OJr6QLD.jpg" alt="COVID-19 Information Packet Page 2" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/OJr6QLD.jpg" alt="COVID-19 Information Packet Page 2" width="1200" height="1559" style="--w: 1200; --h: 1559" loading="lazy" />
 
   </div>
 </div>
 <div class="row">
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/x6dmUYf.jpg" alt="COVID-19 Information Packet Page 3" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/x6dmUYf.jpg" alt="COVID-19 Information Packet Page 3" width="1200" height="1531" style="--w: 1200; --h: 1531" loading="lazy" />
 
   </div>
   <div class="column">
-    <img src="/assets/img/blog/covid-19-testing-toronto-experience/yVjIQ3q.jpg" alt="COVID-19 Information Packet Page 4" />
+    
+<img src="/assets/img/blog/covid-19-testing-toronto-experience/yVjIQ3q.jpg" alt="COVID-19 Information Packet Page 4" width="1200" height="1543" style="--w: 1200; --h: 1543" loading="lazy" />
 
   </div>
 </div>
 
-<p>And that’s it! Hope this helps someone out there having second thoughts on getting a test. This is about protecting the health and safety of your loved ones.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[I got tested for COVID-19 in Toronto. This is my experience.]]></summary></entry><entry><title type="html">Setup a Jekyll development environment with Docker</title><link href="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/" rel="alternate" type="text/html" title="Setup a Jekyll development environment with Docker" /><published>2019-12-14T00:00:00+00:00</published><updated>2019-12-14T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment</id><content type="html" xml:base="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/"><![CDATA[<p>Most recently, I’ve been converting all my development environments to Docker. The primary reason for doing this stemmed from the frustration of installing multiple dependencies on my Mac and trying to keep them up-to-date.</p>
+<p>And that’s it! Hope this helps someone out there having second thoughts on getting a test. This is about protecting the health and safety of your loved ones.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[I got tested for COVID-19 in Toronto. This is my experience.]]></summary></entry><entry><title type="html">Setup a Jekyll development environment with Docker</title><link href="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/" rel="alternate" type="text/html" title="Setup a Jekyll development environment with Docker" /><published>2019-12-14T00:00:00+00:00</published><updated>2019-12-14T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment</id><content type="html" xml:base="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/"><![CDATA[<p>Most recently, I’ve been converting all my development environments to Docker. The primary reason for doing this stemmed from the frustration of installing multiple dependencies on my Mac and trying to keep them up-to-date.</p>
 
 <p>This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.</p>
 
@@ -252,7 +261,7 @@
 
 <p>Let’s start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else’s for that matter.</p>
 
-<p><img src="https://i.imgur.com/oiKnu70.png" alt="Screenshot showing cloned repository in VSCode" /></p>
+<p><img src="/assets/img/blog/setup-docker-jekyll-dev-environment/repository-in-vscode.webp" alt="Screenshot showing cloned repository in VSCode" width="812" height="1408" style="--w: 812; --h: 1408" loading="eager" /></p>
 
 <p>With Docker, we can setup a development environment to run this Jekyll site so we don’t have to install unnecessary dependencies on our computer.</p>
 
@@ -344,9 +353,9 @@ docker <span class="nb">exec</span> <span class="nt">-ti</span> &lt;container_na
 
 <h3 id="next-steps">Next steps</h3>
 
-<p>Currently, this site is built on <a href="https://travis-ci.com/kunalnagar/kunalnagar.in">Travis</a> with a different configuration than what I have on Docker. Now that I have a development environment set up, I’d like to deploy the same using Travis.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Learn how to setup a Jekyll development environment using Docker]]></summary></entry><entry><title type="html">Git Verified Commits</title><link href="https://www.kunalnagar.in/blog/git-verified-commits/" rel="alternate" type="text/html" title="Git Verified Commits" /><published>2019-07-31T00:00:00+00:00</published><updated>2019-07-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/git-verified-commits</id><content type="html" xml:base="https://www.kunalnagar.in/blog/git-verified-commits/"><![CDATA[<p>Verified or Signed commits act as a source of trust in open-source development. It’s a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here’s an example of how it looks on GitHub:</p>
+<p>Currently, this site is built on <a href="https://travis-ci.com/kunalnagar/kunalnagar.in">Travis</a> with a different configuration than what I have on Docker. Now that I have a development environment set up, I’d like to deploy the same using Travis.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to setup a Jekyll development environment using Docker]]></summary></entry><entry><title type="html">Git Verified Commits</title><link href="https://www.kunalnagar.in/blog/git-verified-commits/" rel="alternate" type="text/html" title="Git Verified Commits" /><published>2019-07-31T00:00:00+00:00</published><updated>2019-07-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/git-verified-commits</id><content type="html" xml:base="https://www.kunalnagar.in/blog/git-verified-commits/"><![CDATA[<p>Verified or Signed commits act as a source of trust in open-source development. It’s a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here’s an example of how it looks on GitHub:</p>
 
-<p><img src="https://i.imgur.com/2ohqgII.png" alt="Screenshot showing a verified badge next to commits on GitHub" /></p>
+<p><img src="/assets/img/blog/git-verified-commits/verified-badge.webp" alt="Screenshot showing a verified badge next to commits on GitHub" width="955" height="237" style="--w: 955; --h: 237" loading="eager" /></p>
 
 <h2 id="add-a-gpg-key-to-your-account">Add a GPG key to your account</h2>
 
@@ -356,7 +365,7 @@ docker <span class="nb">exec</span> <span class="nt">-ti</span> &lt;container_na
 
 <p>GitHub uses <a href="https://www.openpgp.org/">OpenPGP</a> libraries to confirm that your locally signed commits and tags are cryptographically verifiable against a public key that you have added to your GitHub account.</p>
 
-<p><img src="https://i.imgur.com/FvSL0aC.png" alt="Screenshot showing GPG keys section in GitHub settings" /></p>
+<p><img src="/assets/img/blog/git-verified-commits/github-gpg-keys.webp" alt="Screenshot showing GPG keys section in GitHub settings" width="998" height="417" style="--w: 998; --h: 417" loading="lazy" /></p>
 
 <h2 id="tell-git-to-use-your-gpg-key">Tell Git to use your GPG key</h2>
 
@@ -389,7 +398,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <ul>
   <li><a href="https://help.github.com/en/articles/managing-commit-signature-verification">Managing Commit Signature Verification (GitHub Knowledge Base)</a></li>
-</ul>]]></content><author><name></name></author><summary type="html"><![CDATA[Learn how to sign commits using your GPG key]]></summary></entry><entry><title type="html">Export multiple Highcharts graphs as PDF</title><link href="https://www.kunalnagar.in/blog/highcharts-export-pdf/" rel="alternate" type="text/html" title="Export multiple Highcharts graphs as PDF" /><published>2019-04-18T00:00:00+00:00</published><updated>2019-04-18T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/highcharts-export-pdf</id><content type="html" xml:base="https://www.kunalnagar.in/blog/highcharts-export-pdf/"><![CDATA[<p>Most recently, I was tasked to convert a page containing multiple graphs to a single PDF without using server-side technologies. The graphs were rendered using Highcharts and the final PDF needed to have really good quality.</p>
+</ul>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to sign commits using your GPG key]]></summary></entry><entry><title type="html">Export multiple Highcharts graphs as PDF</title><link href="https://www.kunalnagar.in/blog/highcharts-export-pdf/" rel="alternate" type="text/html" title="Export multiple Highcharts graphs as PDF" /><published>2019-04-18T00:00:00+00:00</published><updated>2019-04-18T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/highcharts-export-pdf</id><content type="html" xml:base="https://www.kunalnagar.in/blog/highcharts-export-pdf/"><![CDATA[<p>Most recently, I was tasked to convert a page containing multiple graphs to a single PDF without using server-side technologies. The graphs were rendered using Highcharts and the final PDF needed to have really good quality.</p>
 
 <p>If you want to skip to the code, there’s a fiddle at the end of the post. Knock yourself out.</p>
 
@@ -397,7 +406,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>By default, Highcharts has exporting functionality built in to the hamburger menu available on the top right of every graph. Of course, you need the <a href="https://www.highcharts.com/docs/export-module/export-module-overview">exporting module</a> to be included for that to show up.</p>
 
-<p><img src="https://i.imgur.com/D8hmB7I.png" alt="" /></p>
+<p><img src="/assets/img/blog/highcharts-export-pdf/highcharts-export-menu.webp" alt="Highcharts area chart with the export menu open, listing PNG, JPEG, PDF and SVG downloads" width="828" height="422" style="--w: 828; --h: 422" loading="eager" /></p>
 
 <p>While it works pretty well out of the box, the problem is that you can only download one graph at a time. What if you need to add multiple graphs (like a dashboard) to a PDF?</p>
 
@@ -469,7 +478,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>And it’s done! Here’s a demo of the entire process. Switch to the <strong>Result</strong> tab and click on the <strong>Export</strong> button to download the PDF. The code contains comments so it’s easy to follow.</p>
 
-<iframe width="100%" height="500" src="//jsfiddle.net/kunalnagar/aku06o24/53/embedded/js,html,result/" allowfullscreen="allowfullscreen" allowpaymentrequest="" frameborder="0"></iframe>]]></content><author><name></name></author><summary type="html"><![CDATA[Learn how to export multiple Highcharts graphs to a PDF]]></summary></entry><entry><title type="html">encrypt0r - Encrypt and Decrypt files using a Passphrase</title><link href="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/" rel="alternate" type="text/html" title="encrypt0r - Encrypt and Decrypt files using a Passphrase" /><published>2019-04-08T00:00:00+00:00</published><updated>2019-04-08T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase</id><content type="html" xml:base="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/"><![CDATA[<p>Sometimes you just need a quick way to encrypt files securely using a passphrase. Not all operating systems have this functionality, especially Windows.</p>
+<iframe width="100%" height="500" src="//jsfiddle.net/kunalnagar/aku06o24/53/embedded/js,html,result/" allowfullscreen="allowfullscreen" allowpaymentrequest="" frameborder="0"></iframe>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to export multiple Highcharts graphs to a PDF]]></summary></entry><entry><title type="html">encrypt0r - Encrypt and Decrypt files using a Passphrase</title><link href="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/" rel="alternate" type="text/html" title="encrypt0r - Encrypt and Decrypt files using a Passphrase" /><published>2019-04-08T00:00:00+00:00</published><updated>2019-04-08T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase</id><content type="html" xml:base="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/"><![CDATA[<p>Sometimes you just need a quick way to encrypt files securely using a passphrase. Not all operating systems have this functionality, especially Windows.</p>
 
 <p>encrypt0r provides a simple drag and drop interface to encrypt/decrypt your files using a password.</p>
 
@@ -503,11 +512,11 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <h2 id="screenshot">Screenshot</h2>
 
-<p><img src="https://i.imgur.com/WQXyqsj.png" alt="" /></p>
+<p><img src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" style="--w: 602; --h: 322" loading="lazy" /></p>
 
 <h2 id="bugscontribute">Bugs/Contribute</h2>
 
-<p>Found a problem? Have improvements? Create a new <a href="https://github.com/kunalnagar/encrypt0r/issues">issue</a></p>]]></content><author><name></name></author><summary type="html"><![CDATA[Learn how to encrypt and decrypt files with a passphrase using encrypt0r]]></summary></entry><entry><title type="html">Car Hypothecation Removal Process</title><link href="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/" rel="alternate" type="text/html" title="Car Hypothecation Removal Process" /><published>2019-03-14T00:00:00+00:00</published><updated>2019-03-14T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/car-hypothecation-removal-process</id><content type="html" xml:base="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/"><![CDATA[<p>This post describes the process for hypothecation removal for a 4-wheeler. The process may be slightly different for a 2-wheeler.</p>
+<p>Found a problem? Have improvements? Create a new <a href="https://github.com/kunalnagar/encrypt0r/issues">issue</a></p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to encrypt and decrypt files with a passphrase using encrypt0r]]></summary></entry><entry><title type="html">Car Hypothecation Removal Process</title><link href="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/" rel="alternate" type="text/html" title="Car Hypothecation Removal Process" /><published>2019-03-14T00:00:00+00:00</published><updated>2019-03-14T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/car-hypothecation-removal-process</id><content type="html" xml:base="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/"><![CDATA[<p>This post describes the process for hypothecation removal for a 4-wheeler. The process may be slightly different for a 2-wheeler.</p>
 
 <h2 id="what-is-hypothecation">What is hypothecation?</h2>
 
@@ -532,7 +541,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
   <li>If you’re going on a Saturday, pack a bag and some lunch, and possibly dinner as well</li>
 </ul>
 
-<p><img src="https://i.imgur.com/sdMdH1v.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-branch-queue.webp" alt="People waiting in rows of chairs at the bank, facing a token number display" width="901" height="1600" style="--w: 901; --h: 1600" loading="lazy" /></p>
 
 <h3 id="gathering-documents">Gathering documents</h3>
 
@@ -564,9 +573,9 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>Anyway, once everything looks okay, they’ll give you an acknowledgement that looks like the following:</p>
 
-<p><img src="https://i.imgur.com/LwrihIa.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-pay-in-slip.webp" alt="Stamped HDFC Bank retail loans pay-in slip, customer copy" width="815" height="446" style="--w: 815; --h: 446" loading="lazy" /></p>
 
-<p><img src="https://i.imgur.com/euXsulr.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-prepayment-letter.webp" alt="HDFC Bank letter listing the loan prepayment amounts and terms" width="1132" height="1600" style="--w: 1132; --h: 1600" loading="lazy" /></p>
 
 <p>Also, the following documents will be dispatched to the address on your loan account. You will also get regular updates on your mobile:</p>
 
@@ -574,19 +583,19 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
   <li>Loan Foreclosure Letter</li>
 </ul>
 
-<p><img src="https://i.imgur.com/3IH5TK3.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-closure-letter.webp" alt="HDFC Bank loan closure letter confirming the loan is fully repaid" width="1138" height="1600" style="--w: 1138; --h: 1600" loading="lazy" /></p>
 
 <ul>
   <li>Form 35 - 2 copies</li>
 </ul>
 
-<p><img src="https://i.imgur.com/5NURJ7q.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/form-35-blank.webp" alt="Two copies of Form 35, the notice of termination of hypothecation, stamped by HDFC Bank" width="1126" height="1600" style="--w: 1126; --h: 1600" loading="lazy" /></p>
 
 <ul>
   <li>HDFC Bank NOC - 2 copies (one for RTO, one for your insurance company)</li>
 </ul>
 
-<p><img src="https://i.imgur.com/c6kJSQ1.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/bank-noc.webp" alt="Two HDFC Bank No Objection Certificates, one addressed to the RTO and one to the insurance company, each valid for three months" width="1133" height="1600" style="--w: 1133; --h: 1600" loading="lazy" /></p>
 
 <p><strong>Note:</strong> My address had a typo and I didn’t realize it until I got a message that my documents have been returned to the bank. In such cases, you have two options:</p>
 
@@ -617,7 +626,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
   <li>Fill out the form, make the payment (Rs. 200/-) and you’ll get an application receipt that looks like the following:</li>
 </ul>
 
-<p><img src="https://i.imgur.com/5svcpQq.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/e-fee-receipt.webp" alt="Transport Department e-fee receipt showing Rs. 200 paid for hypothecation termination" width="1600" height="1236" style="--w: 1600; --h: 1236" loading="lazy" /></p>
 
 <p>You’ll also get a confirmation on your mobile with the application number. Keep this number handy (I usually screenshot such messages) as you will need it later to check the status of your application online.</p>
 
@@ -649,25 +658,25 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
   <li>A file with a hole on the top left</li>
 </ul>
 
-<p><img src="https://i.imgur.com/kv2suwl.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/file-with-hole.webp" alt="Brown card file with a hole punched in the top left corner" width="1600" height="1095" style="--w: 1600; --h: 1095" loading="lazy" /></p>
 
 <ul>
   <li>Thread</li>
 </ul>
 
-<p><img src="https://i.imgur.com/0saesew.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/file-thread.webp" alt="Red and white thread with a metal tag at each end" width="1600" height="1200" style="--w: 1600; --h: 1200" loading="lazy" /></p>
 
 <ul>
   <li>Plastic cover</li>
 </ul>
 
-<p><img src="https://i.imgur.com/pY2m4f0.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/plastic-cover.webp" alt="Small clear plastic zip bag" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
 <ul>
   <li>Postal Cover with Rs. 18/- worth of stamps already pasted on it</li>
 </ul>
 
-<p><img src="https://i.imgur.com/QW8xvFv.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/postal-cover-stamps.webp" alt="Postal cover with one Rs. 10 stamp and two Rs. 4 stamps" width="1600" height="1200" style="--w: 1600; --h: 1200" loading="lazy" /></p>
 
 <h3 id="preparing-the-file-for-submission">Preparing the file for submission</h3>
 
@@ -675,13 +684,13 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p><strong>Note:</strong> If you’re at the Koramangala RTO, this is your guy. He helped me through the entire process - step by step. He’s also probably the only one there who doesn’t have an attitude problem. So, a huge thanks to him!</p>
 
-<p><img src="https://i.imgur.com/3n8DpE0.png" alt="" /></p>
+<p><img src="https://i.imgur.com/3n8DpE0.png" alt="RTO staff member reviewing documents at a desk" width="960" height="1280" style="--w: 960; --h: 1280" loading="lazy" /></p>
 
 <ul>
   <li>First, fill up the Form 35 copies with the RTO name and the dates as shown below. For me, I was asked to put <strong>Central Bangalore</strong>, you may need to ask the concerned person in the RTO what to put there.</li>
 </ul>
 
-<p><img src="/assets/img/blog/car-hypothecation-removal-process/form-35-filled.jpg" alt="Two copies of Form 35 with Central Bangalore written in as the registering authority" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/form-35-filled.jpg" alt="Two copies of Form 35 with Central Bangalore written in as the registering authority" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
 <ul>
   <li>
@@ -692,7 +701,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
   </li>
 </ul>
 
-<p><img src="https://i.imgur.com/AtHFbRh.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/postal-cover-and-rc.webp" alt="Registration card in a plastic cover next to a stamped postal cover with a handwritten name, address, mobile and registration number" width="1280" height="960" style="--w: 1280; --h: 960" loading="lazy" /></p>
 
 <p>Once you have all of these documents, you can now prepare the file. Put them in the following order (confirm first with the concerned person):</p>
 
@@ -714,11 +723,11 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>For Koramangala RTO, it’s the following lady.</p>
 
-<p><img src="https://i.imgur.com/Modqkgz.png" alt="" /></p>
+<p><img src="https://i.imgur.com/Modqkgz.png" alt="RTO staff member handling a file at a counter" width="960" height="1280" style="--w: 960; --h: 1280" loading="lazy" /></p>
 
 <p>Give the file to her - she will check the file for any problems and if everything looks good, she’ll give you an acknowledgement that looks like the following:</p>
 
-<p><img src="https://i.imgur.com/S18dWNr.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/rto-acknowledgement.webp" alt="Stamped RTO acknowledgement slip, mostly in Kannada" width="881" height="1177" style="--w: 881; --h: 1177" loading="lazy" /></p>
 
 <p><strong>Keep this acknowledgement safely. Since your original RC has been submitted, this is the only proof.</strong></p>
 
@@ -728,11 +737,11 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>To track the progress of your application, you can bookmark <a href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/appl_status/form_Know_Appl_Status.xhtml">this link</a>, enter the application number and track the progress.</p>
 
-<p><img src="https://i.imgur.com/FAMJ2dk.png" alt="" /></p>
+<p><img src="/assets/img/blog/car-hypothecation-removal-process/application-status.webp" alt="Vahan website showing the application status as online transaction success" width="1600" height="469" style="--w: 1600; --h: 469" loading="lazy" /></p>
 
 <p>Once the status changes to <strong>Approved</strong>, I would recommend visiting the RTO, giving them the acknowledgement and collecting the RC. Or you can wait for the Speed Post to arrive at the address you mentioned on the Postal Cover.</p>
 
-<p>Hope this guide helps you in the Hypothecation Removal process. Share it with your friends!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[I recently foreclosed my car loan and had to go through the Hypothecation Removal process.]]></summary></entry><entry><title type="html">Transfer your Indane gas connection to another state</title><link href="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/" rel="alternate" type="text/html" title="Transfer your Indane gas connection to another state" /><published>2019-03-01T00:00:00+00:00</published><updated>2019-03-01T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state</id><content type="html" xml:base="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/"><![CDATA[<p>I recently moved from Bangalore to Jaipur and had to transfer my gas connection. This post outlines the process of transferring an Indane gas connection from one state to another.</p>
+<p>Hope this guide helps you in the Hypothecation Removal process. Share it with your friends!</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[I recently foreclosed my car loan and had to go through the Hypothecation Removal process.]]></summary></entry><entry><title type="html">Transfer your Indane gas connection to another state</title><link href="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/" rel="alternate" type="text/html" title="Transfer your Indane gas connection to another state" /><published>2019-03-01T00:00:00+00:00</published><updated>2019-03-01T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state</id><content type="html" xml:base="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/"><![CDATA[<p>I recently moved from Bangalore to Jaipur and had to transfer my gas connection. This post outlines the process of transferring an Indane gas connection from one state to another.</p>
 
 <h2 id="step-1-gathering-documents">Step 1: Gathering documents</h2>
 
@@ -750,7 +759,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>The original documents usually contain the deposit amount for two cylinders that you paid for at the time of getting a new connection. Mine was <strong>Rs. 3,050/-</strong> as shown below. This is the amount you’ll get back after the transfer.</p>
 
-<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/qdD7fha.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/qdD7fha.jpg" alt="Indane connection document with the deposit section highlighted, totalling Rs. 3,050" width="900" height="882" style="--w: 900; --h: 882" loading="eager" /></p>
 
 <h2 id="step-2-cylinders">Step 2: Cylinders</h2>
 
@@ -769,11 +778,11 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p><strong>Note:</strong> Only city and state name is required. So for me, it would be <em>Jaipur Rajasthan</em>. You can register with any agency in the destination city.</p>
 
-<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/Y3PfQC6.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/Y3PfQC6.jpg" alt="Indane transfer form with Jaipur Rajasthan written in the highlighted address field" width="1200" height="790" style="--w: 1200; --h: 790" loading="lazy" /></p>
 
 <p>The staff will put in a request for transfer. It usually takes a while for the request to sync to the <strong>Indane Central server</strong>. For me, it took about 15-20 mins. Once the request is acknowledged, you will get an SMS on the registered mobile number that your connection has been transferred OUT of the current agency. The staff will also print out a document for you that looks like the following:</p>
 
-<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/LcFYHf8.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/LcFYHf8.jpg" alt="Indian Oil termination voucher from the Bangalore agency" width="1100" height="1628" style="--w: 1100; --h: 1628" loading="lazy" /></p>
 
 <p><strong>Keep this document safely as you need to present it to the other agency where you’re transferring.</strong></p>
 
@@ -798,6 +807,6 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>You will also have to pay the deposit you got from the previous agency here along with other charges. This includes booking of two cylinders, paying for regulator etc:</p>
 
-<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/J0mbeYm.jpg" alt="" /></p>
+<p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/J0mbeYm.jpg" alt="Indian Oil subscription voucher from the Jaipur agency, showing Rs. 3,050 paid" width="1200" height="1697" style="--w: 1200; --h: 1697" loading="lazy" /></p>
 
-<p>And you’re done! Hope you find this guide helpful. Share it with someone you think might need it.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[I recently moved from Bangalore to Jaipur and I had to transfer my Indane gas connection.]]></summary></entry></feed>
+<p>And you’re done! Hope you find this guide helpful. Share it with someone you think might need it.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[I recently moved from Bangalore to Jaipur and I had to transfer my Indane gas connection.]]></summary></entry></feed>

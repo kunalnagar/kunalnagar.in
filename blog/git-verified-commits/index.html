@@ -1,23 +1,27 @@
 <!doctype html>
 <html lang="en" class="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Learn how to sign commits using your GPG key" />
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-    <title>Git Verified Commits - Kunal Nagar</title>
-    <meta
-      property="og:image"
-      content="https://kunalnagar.in/assets/img/post.png"
-    />
-    <meta property="og:title" content="Git Verified Commits - Kunal Nagar" />
-    <meta property="og:description" content="Learn how to sign commits using your GPG key" />
-    <meta property="og:url" content="https://kunalnagar.in/blog/git-verified-commits/" />
-    <meta property="og:type" content="article" />
-    <meta name="robots" content="index, follow" />
-    <link rel="stylesheet" type="text/css" href="/assets/css/main.css" />
-  </head>
+     
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Git Verified Commits - Kunal Nagar</title>
+  <meta name="description" content="Learn how to sign commits using your GPG key" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kunalnagar.in/blog/git-verified-commits/" />
+  <meta property="og:title" content="Git Verified Commits - Kunal Nagar" />
+  <meta property="og:description" content="Learn how to sign commits using your GPG key" />
+  <meta property="og:url" content="https://www.kunalnagar.in/blog/git-verified-commits/" />
+  <meta property="og:type" content="article" />
+  <meta
+    property="og:image"
+    content="https://www.kunalnagar.in/assets/img/post.png"
+  />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/main.css" />
+  <link type="application/atom+xml" rel="alternate" href="https://www.kunalnagar.in/feed.xml" title="Kunal Nagar" />
+</head>
+
   <body>
     <main>
       <nav>
@@ -51,7 +55,7 @@
         </section>
         <article><p>Verified or Signed commits act as a source of trust in open-source development. It’s a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here’s an example of how it looks on GitHub:</p>
 
-<p><img src="https://i.imgur.com/2ohqgII.png" alt="Screenshot showing a verified badge next to commits on GitHub" /></p>
+<p><img src="/assets/img/blog/git-verified-commits/verified-badge.webp" alt="Screenshot showing a verified badge next to commits on GitHub" width="955" height="237" style="--w: 955; --h: 237" loading="eager" /></p>
 
 <h2 id="add-a-gpg-key-to-your-account">Add a GPG key to your account</h2>
 
@@ -61,7 +65,7 @@
 
 <p>GitHub uses <a href="https://www.openpgp.org/">OpenPGP</a> libraries to confirm that your locally signed commits and tags are cryptographically verifiable against a public key that you have added to your GitHub account.</p>
 
-<p><img src="https://i.imgur.com/FvSL0aC.png" alt="Screenshot showing GPG keys section in GitHub settings" /></p>
+<p><img src="/assets/img/blog/git-verified-commits/github-gpg-keys.webp" alt="Screenshot showing GPG keys section in GitHub settings" width="998" height="417" style="--w: 998; --h: 417" loading="lazy" /></p>
 
 <h2 id="tell-git-to-use-your-gpg-key">Tell Git to use your GPG key</h2>
 
