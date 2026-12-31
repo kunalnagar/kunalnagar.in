@@ -10,7 +10,7 @@ Most recently, I've been converting all my development environments to Docker. T
 
 This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.
 
-### Requirements
+## Requirements
 
 Here are a few requirements to follow along:
 
@@ -18,7 +18,7 @@ Here are a few requirements to follow along:
 - [Install Docker](https://docs.docker.com/v17.09/engine/installation/) on your development machine
 - [Bash/ZSH Terminal](<https://en.wikipedia.org/wiki/Bash_(Unix_shell)>)
 
-### Step 1
+## Step 1
 
 Let's start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else's for that matter.
 
@@ -26,7 +26,7 @@ Let's start off with the fact that you have the code for a Jekyll site on your c
 
 With Docker, we can setup a development environment to run this Jekyll site so we don't have to install unnecessary dependencies on our computer.
 
-### Step 2
+## Step 2
 
 It's time to set up our `Dockerfile` and `docker-compose.yml` files. The `Dockerfile` will setup our development environment from scratch and the `docker-compose.yml` will make sure that our NPM dependencies are installed, the development server is started up and we can get to work.
 
@@ -94,11 +94,11 @@ services:
             npm run dev"
 {% endhighlight %}
 
-### Step 3
+## Step 3
 
 All you need to do is run `docker-compose up -d` and you're ready to start working on your Jekyll site at `http://localhost:4000`
 
-### Notes
+## Notes
 
 If you run into issues, you can use the following commands to inspect your container:
 
@@ -112,6 +112,6 @@ docker exec -ti <container_name> bash
 
 The code for this website is hosted [here](https://github.com/kunalnagar/kunalnagar.in) if you want to take a look at the big picture and how it all comes together.
 
-### Next steps
+## Next steps
 
 Currently, this site is built on [Travis](https://travis-ci.com/kunalnagar/kunalnagar.in) with a different configuration than what I have on Docker. Now that I have a development environment set up, I'd like to deploy the same using Travis.
