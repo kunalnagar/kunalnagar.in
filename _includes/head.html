@@ -1,0 +1,25 @@
+{% assign description = page.description | default: site.description %} {% if
+page.title %} {% assign title = page.title | append: ' - ' | append: site.title
+%} {% else %} {% assign title = site.title %} {% endif %} {% assign og_type =
+'website' %} {% if page.layout == 'post' %}{% assign og_type = 'article' %}{%
+endif %}
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  <meta property="og:title" content="{{ title | escape }}" />
+  <meta property="og:description" content="{{ description | escape }}" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <meta property="og:type" content="{{ og_type }}" />
+  <meta
+    property="og:image"
+    content="{{ page.image | default: '/assets/img/post.png' | absolute_url }}"
+  />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/main.css" />
+  {% feed_meta %}
+</head>

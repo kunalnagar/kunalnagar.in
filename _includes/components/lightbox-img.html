@@ -1,1 +1,11 @@
-<img src="{{ include.src }}" alt="{{ include.alt }}" />
+{%- comment -%} Required: src, alt, width, height (the file's own pixel size).
+Optional: loading ("eager" for an image near the top of the page). {% endcomment
+%}
+<img
+  src="{{ include.src }}"
+  alt="{{ include.alt }}"
+  width="{{ include.width }}"
+  height="{{ include.height }}"
+  style="--w: {{ include.width }}; --h: {{ include.height }}"
+  loading="{{ include.loading | default: 'lazy' }}"
+/>

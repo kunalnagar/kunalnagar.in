@@ -3,7 +3,6 @@ layout: post
 title: 'Customize your Bash Prompt'
 date: 2019-02-23
 description: 'I like to keep my bash prompt clean and simple. Learn how to setup a minimal bash prompt.'
-img: '/assets/img/foss/terminal.png'
 permalink: /blog/customize-bash-prompt/
 ---
 
@@ -11,19 +10,19 @@ I like to keep my bash prompt really minimal. I'm not into colours. I'm not into
 
 By default, macOS gives you this terminal:
 
-{% include components/lightbox-img.html src="https://i.imgur.com/n57DPG3.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/customize-bash-prompt/default-prompt.webp" alt="Default macOS terminal prompt showing the machine name and username" width="589" height="370" loading="eager" %}
 
 I fucking hate it. Why do I need to see my machine name every time I open the terminal? [Phooey](https://www.merriam-webster.com/dictionary/phooey).
 
 Plus, when I navigate to a git repo, it doesn't even show what branch I'm on. Double phooey.
 
-{% include components/lightbox-img.html src="https://i.imgur.com/sNgVmfJ.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/customize-bash-prompt/default-prompt-git-repo.webp" alt="Default macOS prompt inside a git repository, with no branch name in the prompt" width="590" height="374" %}
 
 ## My setup
 
 Here's what I have and I'm really happy with it.
 
-{% include components/lightbox-img.html src="https://i.imgur.com/3Dwoh1Z.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/customize-bash-prompt/custom-prompt.webp" alt="Customized prompt showing the username, current path and git branch, with the cursor on its own line" width="575" height="458" %}
 
 ## What do I like about it?
 

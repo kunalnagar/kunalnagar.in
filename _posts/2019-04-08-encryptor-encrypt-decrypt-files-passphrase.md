@@ -3,7 +3,6 @@ layout: post
 title: 'encrypt0r - Encrypt and Decrypt files using a Passphrase'
 date: 2019-04-08
 description: 'Learn how to encrypt and decrypt files with a passphrase using encrypt0r'
-img: '/assets/img/foss/electron.svg'
 permalink: /blog/encryptor-encrypt-decrypt-files-passphrase/
 ---
 
@@ -37,7 +36,7 @@ If you download the app on Mac/Windows, you will get an untrusted developer warn
 
 ## Screenshot
 
-{% include components/lightbox-img.html src="https://i.imgur.com/WQXyqsj.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" %}
 
 ## Bugs/Contribute
 

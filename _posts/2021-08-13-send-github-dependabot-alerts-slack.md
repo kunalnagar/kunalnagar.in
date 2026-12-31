@@ -6,7 +6,7 @@ description: 'An open source GitHub action to send Dependabot alerts to Slack'
 permalink: /blog/send-github-dependabot-alerts-slack/
 ---
 
-![marketing](https://user-images.githubusercontent.com/2741371/129468484-bc0cb5f5-1db5-4ea0-96c6-7f1d2d0aa347.png)
+{% include components/lightbox-img.html src="/assets/img/blog/send-github-dependabot-alerts-slack/action-cve-banner.webp" alt="action-cve banner: send GitHub vulnerability alerts to Slack and PagerDuty" width="733" height="329" loading="eager" %}
 
 ## @kunalnagarco/action-cve
 

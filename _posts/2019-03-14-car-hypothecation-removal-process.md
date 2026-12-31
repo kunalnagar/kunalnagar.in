@@ -3,7 +3,6 @@ layout: post
 title: 'Car Hypothecation Removal Process'
 date: 2019-03-14
 description: 'I recently foreclosed my car loan and had to go through the Hypothecation Removal process.'
-img: '/assets/img/foss/car.png'
 permalink: /blog/car-hypothecation-removal-process/
 ---
 
@@ -30,7 +29,7 @@ The one I visited was on [CMH Road](https://goo.gl/maps/dDAxnikAUG42). Here are 
 - Try to go early in the morning on weekdays - it opens up at 9am and people usually start queuing up at 8:30am
 - If you're going on a Saturday, pack a bag and some lunch, and possibly dinner as well
 
-{% include components/lightbox-img.html src="https://i.imgur.com/sdMdH1v.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/loan-branch-queue.webp" alt="People waiting in rows of chairs at the bank, facing a token number display" width="901" height="1600" %}
 
 ### Gathering documents
 
@@ -59,22 +58,22 @@ When your token is called out, you go to the respective counter, and follow the 
 
 Anyway, once everything looks okay, they'll give you an acknowledgement that looks like the following:
 
-{% include components/lightbox-img.html src="https://i.imgur.com/LwrihIa.png" %}
-{% include components/lightbox-img.html src="https://i.imgur.com/euXsulr.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/loan-pay-in-slip.webp" alt="Stamped HDFC Bank retail loans pay-in slip, customer copy" width="815" height="446" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/loan-prepayment-letter.webp" alt="HDFC Bank letter listing the loan prepayment amounts and terms" width="1132" height="1600" %}
 
 Also, the following documents will be dispatched to the address on your loan account. You will also get regular updates on your mobile:
 
 - Loan Foreclosure Letter
 
-{% include components/lightbox-img.html src="https://i.imgur.com/3IH5TK3.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/loan-closure-letter.webp" alt="HDFC Bank loan closure letter confirming the loan is fully repaid" width="1138" height="1600" %}
 
 - Form 35 - 2 copies
 
-{% include components/lightbox-img.html src="https://i.imgur.com/5NURJ7q.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/form-35-blank.webp" alt="Two copies of Form 35, the notice of termination of hypothecation, stamped by HDFC Bank" width="1126" height="1600" %}
 
 - HDFC Bank NOC - 2 copies (one for RTO, one for your insurance company)
 
-{% include components/lightbox-img.html src="https://i.imgur.com/c6kJSQ1.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/bank-noc.webp" alt="Two HDFC Bank No Objection Certificates, one addressed to the RTO and one to the insurance company, each valid for three months" width="1133" height="1600" %}
 
 **Note:** My address had a typo and I didn't realize it until I got a message that my documents have been returned to the bank. In such cases, you have two options:
 
@@ -101,7 +100,7 @@ Please follow these steps:
 - Once everything looks good, you will be presented with a form to fill out. You'll also need your insurance details.
 - Fill out the form, make the payment (Rs. 200/-) and you'll get an application receipt that looks like the following:
 
-{% include components/lightbox-img.html src="https://i.imgur.com/5svcpQq.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/e-fee-receipt.webp" alt="Transport Department e-fee receipt showing Rs. 200 paid for hypothecation termination" width="1600" height="1236" %}
 
 You'll also get a confirmation on your mobile with the application number. Keep this number handy (I usually screenshot such messages) as you will need it later to check the status of your application online.
 
@@ -129,19 +128,19 @@ Before going to the RTO, you need to do a few things. Find a stationery shop aro
 
 - A file with a hole on the top left
 
-{% include components/lightbox-img.html src="https://i.imgur.com/kv2suwl.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/file-with-hole.webp" alt="Brown card file with a hole punched in the top left corner" width="1600" height="1095" %}
 
 - Thread
 
-{% include components/lightbox-img.html src="https://i.imgur.com/0saesew.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/file-thread.webp" alt="Red and white thread with a metal tag at each end" width="1600" height="1200" %}
 
 - Plastic cover
 
-{% include components/lightbox-img.html src="https://i.imgur.com/pY2m4f0.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/plastic-cover.webp" alt="Small clear plastic zip bag" width="1200" height="1600" %}
 
 - Postal Cover with Rs. 18/- worth of stamps already pasted on it
 
-{% include components/lightbox-img.html src="https://i.imgur.com/QW8xvFv.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/postal-cover-stamps.webp" alt="Postal cover with one Rs. 10 stamp and two Rs. 4 stamps" width="1600" height="1200" %}
 
 ### Preparing the file for submission
 
@@ -149,17 +148,17 @@ You will use the items your purchased from the stationery shop to prepare the fi
 
 **Note:** If you're at the Koramangala RTO, this is your guy. He helped me through the entire process - step by step. He's also probably the only one there who doesn't have an attitude problem. So, a huge thanks to him!
 
-{% include components/lightbox-img.html src="https://i.imgur.com/3n8DpE0.png" %}
+{% include components/lightbox-img.html src="https://i.imgur.com/3n8DpE0.png" alt="RTO staff member reviewing documents at a desk" width="960" height="1280" %}
 
 - First, fill up the Form 35 copies with the RTO name and the dates as shown below. For me, I was asked to put **Central Bangalore**, you may need to ask the concerned person in the RTO what to put there.
 
-{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/form-35-filled.jpg" alt="Two copies of Form 35 with Central Bangalore written in as the registering authority" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/form-35-filled.jpg" alt="Two copies of Form 35 with Central Bangalore written in as the registering authority" width="1200" height="1600" %}
 
 - Put your original RC in the plastic cover
 
 - Write your name, address, mobile number and car registration number on the postal cover
 
-{% include components/lightbox-img.html src="https://i.imgur.com/AtHFbRh.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/postal-cover-and-rc.webp" alt="Registration card in a plastic cover next to a stamped postal cover with a handwritten name, address, mobile and registration number" width="1280" height="960" %}
 
 Once you have all of these documents, you can now prepare the file. Put them in the following order (confirm first with the concerned person):
 
@@ -179,11 +178,11 @@ Your file is ready. Get it reviewed by the concerned person - he will sign and d
 
 For Koramangala RTO, it's the following lady.
 
-{% include components/lightbox-img.html src="https://i.imgur.com/Modqkgz.png" %}
+{% include components/lightbox-img.html src="https://i.imgur.com/Modqkgz.png" alt="RTO staff member handling a file at a counter" width="960" height="1280" %}
 
 Give the file to her - she will check the file for any problems and if everything looks good, she'll give you an acknowledgement that looks like the following:
 
-{% include components/lightbox-img.html src="https://i.imgur.com/S18dWNr.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/rto-acknowledgement.webp" alt="Stamped RTO acknowledgement slip, mostly in Kannada" width="881" height="1177" %}
 
 **Keep this acknowledgement safely. Since your original RC has been submitted, this is the only proof.**
 
@@ -193,7 +192,7 @@ And you're done!
 
 To track the progress of your application, you can bookmark [this link](https://vahan.parivahan.gov.in/vahanservice/vahan/ui/appl_status/form_Know_Appl_Status.xhtml), enter the application number and track the progress.
 
-{% include components/lightbox-img.html src="https://i.imgur.com/FAMJ2dk.png" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/application-status.webp" alt="Vahan website showing the application status as online transaction success" width="1600" height="469" %}
 
 Once the status changes to **Approved**, I would recommend visiting the RTO, giving them the acknowledgement and collecting the RC. Or you can wait for the Speed Post to arrive at the address you mentioned on the Postal Cover.
 
