@@ -31,7 +31,7 @@ $ gpg --list-secret-keys --keyid-format LONG
 ------------------------------
 sec   rsa4096/ABD83AC02AAC0953 2019-07-31 [SC] [expires: 2035-07-27]
       xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-uid                 [ unknown] Kunal Nagar <knlnagar@gmail.com>
+uid                 [ unknown] Kunal Nagar <you@example.com>
 ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 [E] [expires: 2035-07-27]
 {% endhighlight %}
 
