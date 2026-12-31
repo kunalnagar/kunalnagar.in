@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.16.28](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.27...v2.16.28) (2026-12-31)
+
+### Bug Fixes
+
+* improve page metadata, image accessibility and image loading ([#256](https://github.com/kunalnagar/kunalnagar.in/issues/256)) ([cbe7374](https://github.com/kunalnagar/kunalnagar.in/commit/cbe7374c758f971dd36de4312c39886ff3d24a56))
+
 ## [2.16.27](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.26...v2.16.27) (2026-12-31)
 
 ### Chores
