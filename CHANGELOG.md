@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.17.2](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.1...v2.17.2) (2026-12-31)
+
+### Bug Fixes
+
+* use a placeholder email in the signed commits post ([#259](https://github.com/kunalnagar/kunalnagar.in/issues/259)) ([3bd0238](https://github.com/kunalnagar/kunalnagar.in/commit/3bd023808ccd0a1a98eb979d50717ea56d9e7ea2))
+
 ## [2.17.1](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.0...v2.17.1) (2026-12-31)
 
 ### Bug Fixes
