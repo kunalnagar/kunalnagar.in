@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.16.26](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.25...v2.16.26) (2026-12-31)
+
+### Bug Fixes
+
+* restore deploys and refresh blog post images ([#253](https://github.com/kunalnagar/kunalnagar.in/issues/253)) ([f684f11](https://github.com/kunalnagar/kunalnagar.in/commit/f684f11f38465a571a315f3f34a5b2d8e6df8e41))
+
+### Chores
+
+* **deps:** update dependency @babel/core to v7.29.6 [security] ([42bc1c8](https://github.com/kunalnagar/kunalnagar.in/commit/42bc1c89c7aef7cf394717ec5fa8977f684f9948))
+
 ## [2.16.25](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.24...v2.16.25) (2026-04-25)
 
 ### Bug Fixes
