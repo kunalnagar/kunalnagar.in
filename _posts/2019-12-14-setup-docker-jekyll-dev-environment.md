@@ -114,4 +114,4 @@ The code for this website is hosted [here](https://github.com/kunalnagar/kunalna
 
 ## Next steps
 
-Currently, this site is built on [Travis](https://travis-ci.com/kunalnagar/kunalnagar.in) with a different configuration than what I have on Docker. Now that I have a development environment set up, I'd like to deploy the same using Travis.
+Currently, this site is built on Travis with a different configuration than what I have on Docker. Now that I have a development environment set up, I'd like to deploy the same using Travis.

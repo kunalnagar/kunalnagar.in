@@ -11,7 +11,7 @@ permalink: /blog/resume-generator/
 - [Source JSON](https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json)
 - [PDF version](https://www.kunalnagar.in/assets/downloads/Resume-KunalNagar.pdf)
 - [Text version](https://www.kunalnagar.in/assets/downloads/Resume-KunalNagar.txt)
-- [Jekyll version](https://github.com/kunalnagar/kunalnagar.in/blob/master/index.md?plain=1)
+- [Jekyll version](https://github.com/kunalnagar/kunalnagar.in/blob/master/index.html)
 
 ---
 
@@ -54,7 +54,7 @@ Now that we have our node scripts that generate PDF and text versions of our res
 
 We could also check-in these files into the git repo by manual generation. However, this is a problem for me as I tend to forget things unless enforced by a rule. When merging a PR, it is possible that I forget to run the node scripts locally. Hence, I decided to do this part in CI.
 
-I created a dedicated `package.json` [script](https://github.com/kunalnagar/kunalnagar.in/blob/master/package.json#L14) to generate these files, but integrated it in the same `build` command that generates the website. This way, I didn't have to change any of my CI/CD scripts.
+I created a dedicated `package.json` [script](https://github.com/kunalnagar/kunalnagar.in/blob/master/package.json) to generate these files, but integrated it in the same `build` command that generates the website. This way, I didn't have to change any of my CI/CD scripts.
 
 ### Can I use this to generate my own Resume?
 
