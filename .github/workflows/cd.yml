@@ -20,7 +20,7 @@ jobs:
         with:
           # Newer runner images only ship the latest patch of each Ruby series,
           # so an exact pin from .ruby-version eventually stops resolving.
-          ruby-version: '3.4'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Cache npm dependencies
         uses: actions/cache@v5
