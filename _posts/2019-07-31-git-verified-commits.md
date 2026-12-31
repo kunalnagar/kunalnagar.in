@@ -1,31 +1,35 @@
 ---
 layout: post
-title: 'Git Verified Commits'
+title: 'Sign your Git commits and get the Verified badge'
 date: 2019-07-31
-description: 'Learn how to sign commits using your GPG key'
+last_modified_at: 2026-12-31
+description: 'Sign Git commits with an SSH or GPG key so GitHub shows them as Verified.'
 permalink: /blog/git-verified-commits/
 ---
 
-Verified or Signed commits act as a source of trust in open-source development. It's a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here's an example of how it looks on GitHub:
+Anyone can put your name and email on a commit. Git doesn't check. Signing your commits proves they came from you, and GitHub shows a **Verified** badge next to them:
 
 {% include components/lightbox-img.html src="/assets/img/blog/git-verified-commits/verified-badge.webp" alt="Screenshot showing a verified badge next to commits on GitHub" width="955" height="237" loading="eager" %}
 
-## Add a GPG key to your account
+You can sign with an SSH key or a GPG key. If you already push over SSH, use that, because there's nothing new to install. If you already have a GPG key, skip ahead to that section.
 
-You can use GPG to sign commits with your GPG key. For more information on GPG, go [here](https://gnupg.org/).
+## Option 1: sign with an SSH key
 
-For the sake of this article, we will be dealing with verified commits on GitHub. We will also assume that you have a GPG key.
-
-GitHub uses [OpenPGP](https://www.openpgp.org/) libraries to confirm that your locally signed commits and tags are cryptographically verifiable against a public key that you have added to your GitHub account.
-
-{% include components/lightbox-img.html src="/assets/img/blog/git-verified-commits/github-gpg-keys.webp" alt="Screenshot showing GPG keys section in GitHub settings" width="998" height="417" %}
-
-## Tell Git to use your GPG key
-
-After adding the public GPG key to your GitHub account, you need to tell `git` on your machine to use that key to sign commits. But first, let's get a list of keys on your account using:
+You need Git 2.34 or later. Tell Git to sign with SSH, and which key to use:
 
 {% highlight shell %}
-$ gpg --list-secret-keys --keyid-format LONG
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+{% endhighlight %}
+
+Then add the same public key to GitHub under **Settings > SSH and GPG keys > New SSH key**, and set the key type to **Signing Key**. Do this even if the key is already there for pushing. GitHub treats the two uses separately.
+
+## Option 2: sign with a GPG key
+
+This assumes you already have a [GPG](https://gnupg.org/) key. Find its ID:
+
+{% highlight text %}
+$ gpg --list-secret-keys --keyid-format=long
 
 /home/kunal/.gnupg/pubring.kbx
 ------------------------------
@@ -35,24 +39,42 @@ uid                 [ unknown] Kunal Nagar <you@example.com>
 ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 [E] [expires: 2035-07-27]
 {% endhighlight %}
 
-In the above example, my public key is `ABD83AC02AAC0953` and we'll use that:
+The ID is the part after the slash on the `sec` line. Here it's `ABD83AC02AAC0953`. Give it to Git:
 
 {% highlight shell %}
-$ git config --global user.signingkey ABD83AC02AAC0953
+git config --global user.signingkey ABD83AC02AAC0953
 {% endhighlight %}
 
-## Signing your commit
-
-When you're ready to commit your work, just add the `-S` flag to your commit command:
+Then print the public key:
 
 {% highlight shell %}
-$ git commit -m -S "Testing signed commits"
+gpg --armor --export ABD83AC02AAC0953
 {% endhighlight %}
 
-If your key has a passphrase, you'll be asked to enter it now.
+Copy all of it and add it to GitHub under **Settings > SSH and GPG keys > New GPG key**:
 
-That's it! Push your commit and you can see the verified commit on your git hosting provider.
+{% include components/lightbox-img.html src="/assets/img/blog/git-verified-commits/github-gpg-keys.webp" alt="Screenshot showing GPG keys section in GitHub settings" width="998" height="417" %}
 
-## References
+## Sign a commit
 
-- [Managing Commit Signature Verification (GitHub Knowledge Base)](https://help.github.com/en/articles/managing-commit-signature-verification)
+Add `-S` when you commit:
+
+{% highlight shell %}
+git commit -S -m "Testing signed commits"
+{% endhighlight %}
+
+You'll forget to do that, so tell Git to sign everything instead:
+
+{% highlight shell %}
+git config --global commit.gpgsign true
+{% endhighlight %}
+
+Despite the name, this setting works for SSH keys too. If your key has a passphrase, you may be asked for it.
+
+Push the commit and look for the badge.
+
+## If it says Unverified
+
+Check the email first. The one in `git config user.email` has to be a verified email on your GitHub account. For GPG, it also has to match an email on the key.
+
+GitHub's guide to [commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification) has more on this, and GitLab and Bitbucket support signed commits as well.

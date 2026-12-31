@@ -7,7 +7,14 @@
       <div class="page page-blog-single">
         <section class="section">
           <h1>{{ page.title }}</h1>
-          <time class="muted">{{ page.date | date: "%B %d, %Y" }}</time>
+          <p class="muted post-date">
+            <time datetime="{{ page.date | date_to_xmlschema }}"
+              >{{ page.date | date: "%B %-d, %Y" }}</time
+            >{% if page.last_modified_at %}, updated
+            <time datetime="{{ page.last_modified_at | date_to_xmlschema }}"
+              >{{ page.last_modified_at | date: "%B %-d, %Y" }}</time
+            >{% endif %}
+          </p>
         </section>
         <article>{{ content }}</article>
         <script

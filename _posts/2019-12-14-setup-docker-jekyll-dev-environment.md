@@ -1,117 +1,82 @@
 ---
 layout: post
-title: 'Setup a Jekyll development environment with Docker'
+title: 'Run Jekyll locally with Docker'
 date: 2019-12-14
-description: 'Learn how to setup a Jekyll development environment using Docker'
+last_modified_at: 2026-12-31
+description: 'Run a Jekyll site on your computer with one Docker Compose file and no Ruby installation.'
 permalink: /blog/setup-docker-jekyll-dev-environment/
 ---
 
-Most recently, I've been converting all my development environments to Docker. The primary reason for doing this stemmed from the frustration of installing multiple dependencies on my Mac and trying to keep them up-to-date.
+I got tired of installing a pile of dependencies on my Mac and keeping them all up to date, so I moved my development environments to Docker. Here's how to do it for a Jekyll site, without installing Ruby on your computer.
 
-This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.
+You need two things:
 
-## Requirements
-
-Here are a few requirements to follow along:
-
-- [Jekyll site](https://github.com/kunalnagar/kunalnagar.in)
-- [Install Docker](https://docs.docker.com/v17.09/engine/installation/) on your development machine
-- [Bash/ZSH Terminal](<https://en.wikipedia.org/wiki/Bash_(Unix_shell)>)
-
-## Step 1
-
-Let's start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else's for that matter.
+- [Docker](https://docs.docker.com/get-started/get-docker/)
+- A Jekyll site with a `Gemfile`. If you don't have one, [this website](https://github.com/kunalnagar/kunalnagar.in) is a Jekyll site too.
 
 {% include components/lightbox-img.html src="/assets/img/blog/setup-docker-jekyll-dev-environment/repository-in-vscode.webp" alt="Screenshot showing cloned repository in VSCode" width="812" height="1408" loading="eager" %}
 
-With Docker, we can setup a development environment to run this Jekyll site so we don't have to install unnecessary dependencies on our computer.
+My first version of this built a custom image on Ubuntu 18.04 and installed Ruby by hand. The official Ruby image makes all of that unnecessary, so I've replaced it with a single file.
+{: .note}
 
-## Step 2
+## The Compose file
 
-It's time to set up our `Dockerfile` and `docker-compose.yml` files. The `Dockerfile` will setup our development environment from scratch and the `docker-compose.yml` will make sure that our NPM dependencies are installed, the development server is started up and we can get to work.
-
-Here is the `Dockerfile` and here's what it does:
-
-- Base Operating System - Ubuntu 18.04 LTS
-- Default Terminal - Bash
-- Update the system and make it ready for installing dependencies
-- Install Jekyll dependencies
-- Configure Ruby and make `gem` available from the command line
-- Install Jekyll and Bundler
-
-Here are some optional steps. I have Node and NPM setup to run the development server and create a build if needed:
-
-- Install Node and NPM
-- Expose port 4000 (since Jekyll runs on that port)
-
-{% highlight docker %}
-FROM ubuntu:18.04
-
-SHELL ["/bin/bash", "-c"]
-
-RUN apt-get update && apt-get upgrade -y
-
-RUN apt-get install curl ruby-full build-essential zlib1g-dev -y
-
-RUN echo '# Install Ruby Gems to ~/gems' >> ~/.bashrc && \
- echo 'export GEM_HOME="$HOME/gems"' >> ~/.bashrc && \
-  echo 'export PATH="$HOME/gems/bin:\$PATH"' >> ~/.bashrc && \
- source ~/.bashrc
-
-RUN gem install jekyll bundler && gem update --system
-
-# Optional (Installing Node and NPM)
-
-RUN curl -sSL "https://nodejs.org/dist/v12.13.1/node-v12.13.1-linux-x64.tar.xz" | tar --strip-components=2 -xJ -C /usr/local/bin/ node-v12.13.1-linux-x64/bin/node && \
- curl https://www.npmjs.com/install.sh | bash
-
-EXPOSE 4000
-{% endhighlight %}
-
-With the file above, a working Jekyll environment should be setup. Now, we want to map our Jekyll Site to this working environment and start the server. This is where the `docker-compose.yml` comes in. Here are the steps in brief:
-
-- Setup an `app` container
-- Map the Jekyll site on your computer using the `volumes` key
-- Map the port on your local machine to the Docker container (port `4000`)
-- Start the development server
+Save this as `docker-compose.yml` in your site's folder:
 
 {% highlight yaml %}
-version: '3.6'
 services:
-
-  app:
-    container_name: docker_kunalnagar.in
-    build: .
+  jekyll:
+    image: ruby:3.4
+    working_dir: /site
     volumes:
-      - .:/var/www/html
-    working_dir: /var/www/html
+      - .:/site
+      - gems:/usr/local/bundle
     ports:
-      - 4000:4000
-    restart: always
-    command: >
-      sh -c "bundle install &&
-            npm install &&
-            npm run dev"
+      - '4000:4000'
+    command: bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0"
+
+volumes:
+  gems:
 {% endhighlight %}
 
-## Step 3
+Here's what it does:
 
-All you need to do is run `docker-compose up -d` and you're ready to start working on your Jekyll site at `http://localhost:4000`
+- **`image`** uses the official Ruby image, so there's no `Dockerfile` to maintain
+- **`.:/site`** shares your folder with the container, so Jekyll sees your edits as you save them
+- **`gems`** keeps installed gems between runs, so only the first start is slow
+- **`ports`** makes the site available on your computer at port 4000
+- **`--host 0.0.0.0`** lets Jekyll accept connections from outside the container. Leave it out and the page won't load, even though the logs look fine.
 
-## Notes
-
-If you run into issues, you can use the following commands to inspect your container:
+## Start it
 
 {% highlight shell %}
-# See a LIVE view of your Docker container's logs
-docker logs -f <container_name>
-
-# Login to your Docker container and browser around
-docker exec -ti <container_name> bash
+docker compose up -d
 {% endhighlight %}
 
-The code for this website is hosted [here](https://github.com/kunalnagar/kunalnagar.in) if you want to take a look at the big picture and how it all comes together.
+Give it a minute the first time, then open `http://localhost:4000`.
 
-## Next steps
+## When something goes wrong
 
-Currently, this site is built on Travis with a different configuration than what I have on Docker. Now that I have a development environment set up, I'd like to deploy the same using Travis.
+The logs are the first place to look:
+
+{% highlight shell %}
+docker compose logs -f
+{% endhighlight %}
+
+You can also open a shell inside the container and look around:
+
+{% highlight shell %}
+docker compose exec jekyll bash
+{% endhighlight %}
+
+If the page loads but your edits don't show up, add `--force_polling` to the end of the `jekyll serve` command. File change events don't always make it into the container.
+
+To stop everything:
+
+{% highlight shell %}
+docker compose down
+{% endhighlight %}
+
+## If your site needs Node
+
+This one does: a script builds my resume before Jekyll runs. I use [an image with both Ruby and Node](https://github.com/timbru31/docker-ruby-node) for that. The [Compose file for this website](https://github.com/kunalnagar/kunalnagar.in/blob/master/docker-compose.yml) shows the full setup.

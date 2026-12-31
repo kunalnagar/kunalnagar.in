@@ -1,25 +1,24 @@
 ---
 layout: post
-title: 'My experience getting tested for COVID-19 in Toronto'
+title: 'What it was like to get tested for COVID-19 in Toronto'
 date: 2020-06-16
-description: 'I got tested for COVID-19 in Toronto. This is my experience.'
+last_modified_at: 2026-12-31
+description: 'A walk-in COVID-19 test at St. Michael''s in Toronto in June 2020, from the queue to the swab to the result.'
 permalink: /blog/covid-19-testing-toronto-experience/
 ---
 
-Before I start writing about my experience, I want to make a few things very clear:
+This describes testing as it was in June 2020, and I've kept it as a record of that time. For current advice, see the [City of Toronto's COVID-19 page](https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/respiratory-viruses/covid-19/).
+{: .note}
 
-- I did not have any COVID-19 symptoms
-- I do not have COVID-19 (test results below)
+Two things first: I didn't have COVID-19 symptoms, and I don't have COVID-19. My result is below.
 
-Most recently, Doug Ford [announced](https://twitter.com/fordnation/status/1264571201969676295) that anyone can get tested for COVID-19 in Ontario:
+In May, Doug Ford [announced](https://twitter.com/fordnation/status/1264571201969676295) that anyone in Ontario could get tested. A few weeks later I woke up on a regular Sunday with a little nausea. It went away immediately, but in these times you never really know, so I decided to get a test.
 
-It was a regular Sunday and I woke up with a little bit of nausea which went away immediately. But in these tough times, you never really know, so I decided to get a COVID-19 test.
+## Getting there
 
-## Finding an Assessment Centre
+The closest place to me was the assessment centre at St. Michael's. You didn't need a referral or an appointment.
 
-As per the [City of Toronto website](https://www.toronto.ca/home/covid-19/covid-19-what-you-should-do/covid-19-have-symptoms-or-been-exposed/covid-19-assessment-centres/), the closest centre for me was [St. Michael's COVID-19 Assessment Centre](https://goo.gl/maps/Bw2eCS9zswqrH6417). They do not require any referrals, and it's walk-in.
-
-I took my mask and reached the centre at 10:00AM. It was a lovely day with the sun shining and a cool breeze of 12 degrees celsius. I took a few pictures along the way of the St. Michael's Cathedral. I also, badly need a haircut:
+I put on my mask and got there at 10 in the morning. It was a lovely day, sunny and 12 degrees with a cool breeze, so I took a few pictures of St. Michael's Cathedral along the way. I also badly need a haircut:
 
 <div class="row">
   <div class="column">
@@ -36,45 +35,43 @@ I took my mask and reached the centre at 10:00AM. It was a lovely day with the s
   </div>
 </div>
 
-On reaching the centre, I got to know that their weekend timings are 12PM to 6PM, so I roamed around for a bit and had a lovely conversation with a 95 year old woman who still volunteers as a swim coach at University of Toronto.
+Then I found out that on weekends the centre is open from 12 to 6.
 
 {% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/Rv9zP30.jpg" alt="Assessment Centre Hours" width="1200" height="1600" %}
 
-## At the Assessment Centre
+So I walked around for a while, and had a lovely conversation with a 95-year-old woman who still volunteers as a swim coach at the University of Toronto.
 
-I was second in line. As my turn arrived, they asked me to throw away the mask that I was wearing, sanitize my hands for 15 seconds and gave me a fresh mask.
+## Booth 1: paperwork
 
-### Booth 1
+I was second in line. When my turn came, they asked me to throw away my mask and sanitize my hands for 15 seconds, then gave me a fresh mask.
 
-After that, I was redirected to a counter where I had to give my personal information. This includes my health card number, address and phone number:
+At the counter I gave them my health card number, address and phone number:
 
-<div class="row">
-  <div class="column">
-    {% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" width="1200" height="1600" %}
-  </div>
-</div>
+{% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" width="1200" height="1600" %}
 
-### Booth 2
+## Booth 2: questions
 
-Next, I was told to go to Booth 2 where I was asked general questions about my travels and my contact with COVID-19 patients etc. I told them that I woke up with a light nausea that went away and I'm fine now. Based on the information, they highlighted some stuff on my COVID-19 information packet and asked me to wait until my next turn:
+Next, Dr. Yuri asked about my travel and whether I'd been in contact with anyone who had COVID-19. I mentioned the nausea, and that I felt fine now. Dr. Yuri highlighted the category I fell under in my information packet and asked me to wait.
 
 {% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/iOSTwBG.jpg" alt="Booth 2" width="1200" height="1600" %}
 
-## Booth 3
+## Booth 3: the swab
 
-This is where I met Dr. Aisha Khatib who took my swab. She was assisted by Dr. Yuri who questioned me in booth 2. Unfortunately I could not get any photos here as it prohibited. I can still describe the experience though.
+Photos weren't allowed here, so you'll have to take my word for it.
 
-Before taking the swab, Dr. Aisha confirmed what I told to Dr. Yuri and explained the swab procedure. It's basically a long Q-tip that goes up your nose. And boy, does it sting.
+Dr. Aisha Khatib checked what I'd said in Booth 2 and explained the procedure. It's basically a long Q-tip that goes up your nose. And boy, does it sting.
 
-The swab itself is just a 2-3 second procedure, but they go deep up your nose - enough to make your eyes water. When she was done, it took me about 15 seconds to realize what had happened. All things aside, it isn't as bad as it sounds.
+It only takes two or three seconds, but they go deep enough to make your eyes water. Afterwards I needed about 15 seconds to work out what had just happened. All the same, it isn't as bad as it sounds.
 
-After the swab was done, I was told that the results would be available in about **4 days** at [covid-19.ontario.ca](https://covid-19.ontario.ca/). Here is a screen-grab of my results:
+## The result
+
+They told me the result would be online in about **four days**. It was negative:
 
 {% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/CSaOzIk.jpg" alt="COVID-19 Test Results" width="1200" height="1230" %}
 
-## COVID-19 Information Packet
+## The information packet
 
-When you go through testing, you get the following information packet, that includes a mask as well. As I was being questioned in Booth 2, Dr. Yuri highlighted the category I fall under (as shown below).
+Everyone who gets tested goes home with a mask and this packet:
 
 <div class="row">
   <div class="column">
@@ -93,4 +90,4 @@ When you go through testing, you get the following information packet, that incl
   </div>
 </div>
 
-And that's it! Hope this helps someone out there having second thoughts on getting a test. This is about protecting the health and safety of your loved ones.
+If you're having second thoughts about getting tested, I hope this helps. It's a few uncomfortable seconds to protect the people you love.

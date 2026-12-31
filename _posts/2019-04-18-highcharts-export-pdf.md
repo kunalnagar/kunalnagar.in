@@ -1,97 +1,112 @@
 ---
 layout: post
-title: 'Export multiple Highcharts graphs as PDF'
+title: 'Export multiple Highcharts graphs to one PDF'
 date: 2019-04-18
-description: 'Learn how to export multiple Highcharts graphs to a PDF'
+last_modified_at: 2026-12-31
+description: 'Put several Highcharts graphs into a single PDF in the browser, with no server involved.'
 permalink: /blog/highcharts-export-pdf/
 ---
 
-Most recently, I was tasked to convert a page containing multiple graphs to a single PDF without using server-side technologies. The graphs were rendered using Highcharts and the final PDF needed to have really good quality.
-
-## Default Export
-
-By default, Highcharts has exporting functionality built in to the hamburger menu available on the top right of every graph. Of course, you need the [exporting module](https://www.highcharts.com/docs/export-module/export-module-overview) to be included for that to show up.
+I once had to turn a page full of graphs into a single, good-quality PDF without using a server. The graphs were made with Highcharts, which can export to PDF, but only one graph at a time:
 
 {% include components/lightbox-img.html src="/assets/img/blog/highcharts-export-pdf/highcharts-export-menu.webp" alt="Highcharts area chart with the export menu open, listing PNG, JPEG, PDF and SVG downloads" width="828" height="422" loading="eager" %}
 
-While it works pretty well out of the box, the problem is that you can only download one graph at a time. What if you need to add multiple graphs (like a dashboard) to a PDF?
+That's no help if you have a dashboard. Here's how to put all of them in one file.
+
+My original solution from 2019 relied on Highcharts internals that have since changed. This version is shorter and works with Highcharts 13.
+{: .note}
+
+## The idea
+
+1. Ask Highcharts for each chart as an SVG
+2. Draw that SVG onto a canvas and save it as a PNG
+3. Add each PNG to its own page in the PDF
+
+Everything happens in the browser, so your chart data never leaves it.
 
 ## Setup
 
-You'll need the following libraries:
-
-- Highcharts - Core
-- Highcharts - Exporting Plugin
-- Highcharts - Offline Exporting Plugin
-- jsPDF
+You need Highcharts, its exporting module and [jsPDF](https://github.com/parallax/jsPDF):
 
 {% highlight html %}
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/offline-exporting.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@13/modules/exporting.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4/dist/jspdf.umd.min.js"></script>
 {% endhighlight %}
 
-**Note:** If you want offline exporting and don't want to send graph data to Highsoft's servers (for privacy reasons), yo need to add the following option to the Highcharts graph options:
+## Turn a chart into an image
+
+The exporting module adds a `getSVG` method to every chart. You can pass it a size, so the exported version doesn't depend on how wide the browser window is:
 
 {% highlight javascript %}
-exporting: {
-  enabled: false,
-  fallbackToExportServer: false
+async function chartToPng(chart, width, height, scale) {
+  const svg = chart.getSVG({ chart: { width, height } });
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  URL.revokeObjectURL(url);
+  return canvas.toDataURL('image/png');
 }
 {% endhighlight %}
 
-## Adding graphs to PDF
+`scale` controls the quality. At `1` the charts look blurry when printed. At `3` they're sharp.
 
-The way this works is that we need to export the Highcharts graph as an image and then slap it on the PDF. After a lot of testing, I've come to a conclusion that exporting a chart as SVG on the PDF gives best results and quality.
+## Build the PDF
 
-In this example, we'll be using two charts - one scatter and one pie chart. Let's assume that their respective Highchart objects are `chart1` and `chart2`
-
-We will also need an instance of jsPDF:
+Loop over the charts and give each one a page:
 
 {% highlight javascript %}
-var pdf = new jsPDF('p', 'mm', [1000, 1400]);
-{% endhighlight %}
+async function exportCharts(charts, fileName) {
+  const width = 800;
+  const height = 500;
 
-If you look at the Highcharts API, it has a method called [`exportChartLocal`](https://api.highcharts.com/class-reference/Highcharts.Chart#exportChartLocal) that allows you to export a chart in a specific format (JPEG, PNG, SVG and PDF). The problem is that calling the method triggers a download popup in the browser. We don't really want that - instead we want the `dataURL` (a base64 encoded string) of the image that we can put on the PDF using [`addImage`](http://raw.githack.com/MrRio/jsPDF/master/docs/module-addImage.html).
+  const pdf = new jspdf.jsPDF({
+    orientation: 'landscape',
+    unit: 'px',
+    format: [width, height],
+    hotfixes: ['px_scaling'],
+    compress: true,
+  });
 
-{% highlight javascript %}
-chart1.exportChartLocal('image/svg+xml');
-chart2.exportChartLocal('image/svg+xml');
-{% endhighlight %}
-
-To stop the download popup and get the `dataURL`, we need to hook into the `downloadURL` method on the base Highcharts object that will give us the `dataURL` and the `filename` of the image.
-
-{% highlight javascript %}
-Highcharts.downloadURL = function (dataURL, filename) {
-  pdf.addImage(dataURL, 'SVG', 10, 10);
-};
-{% endhighlight %}
-
-Yet another problem here is that there is no callback to the `exportChartLocal` method so we'll have to use a counter and an array to store the dataURLs in an array.
-
-{% highlight javascript %}
-var counter = 0;
-var imageURLs = [];
-Highcharts.downloadURL = function (dataURL, filename) {
-  imageURLs.push(dataURL);
-  counter++;
-};
-{% endhighlight %}
-
-To check if all the dataURLs are added to the array, we need to poll continuously. Once the array is prepared, we loop over it and add the image URLs to the PDF:
-
-{% highlight javascript %}
-var interval = setInterval(function() {
-  if(counter === 2) {
-    clearInterval(interval);
-    imageURLs.forEach(function(img) {
-      pdf.addImage(img, 'SVG', 10, 10);
-      pdf.addPage();
-    });
-    pdf.save('test.pdf');
+  for (const [index, chart] of charts.entries()) {
+    if (index > 0) {
+      pdf.addPage([width, height], 'landscape');
+    }
+    const png = await chartToPng(chart, width, height, 3);
+    pdf.addImage(png, 'PNG', 0, 0, width, height);
   }
-}, 100);
+
+  pdf.save(fileName);
+}
 {% endhighlight %}
 
-And it's done!
+Two of those options are easy to miss:
+
+- `compress` keeps the file size down. Without it, a test PDF with two charts came to 21 MB.
+- `hotfixes: ['px_scaling']` makes jsPDF treat pixels correctly. It's off by default to avoid breaking older code.
+
+## Use it
+
+Highcharts keeps a list of every chart on the page, so a button to export all of them is short:
+
+{% highlight javascript %}
+document.querySelector('#export').addEventListener('click', () => {
+  // Destroyed charts leave gaps in the list, so filter those out
+  const charts = Highcharts.charts.filter(Boolean);
+  exportCharts(charts, 'dashboard.pdf');
+});
+{% endhighlight %}
+
+To export only some charts, or change their order, pass your own array instead.
+
+## What about vector graphics?
+
+The charts in this PDF are images, so you can't select the text in them. [svg2pdf.js](https://github.com/yWorks/svg2pdf.js) can keep everything as vectors, but with Highcharts 13 the titles and labels go missing from its output. A high `scale` is the safer choice for now.
