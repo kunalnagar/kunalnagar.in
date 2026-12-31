@@ -1,151 +1,101 @@
 ---
 layout: post
-title: 'Customize your Bash Prompt'
+title: 'Customize your Bash prompt (and Zsh too)'
 date: 2019-02-23
-description: 'I like to keep my bash prompt clean and simple. Learn how to setup a minimal bash prompt.'
+last_modified_at: 2026-12-31
+description: 'A minimal terminal prompt that shows your user, path and Git branch, explained line by line for Bash and Zsh.'
 permalink: /blog/customize-bash-prompt/
 ---
 
-I like to keep my bash prompt really minimal. I'm not into colours. I'm not into fancy fonts. I want my prompt to show contextual information so I can focus on the work I'm doing.
+I like a minimal prompt. I'm not into colours. I'm not into fancy fonts. I want it to tell me where I am so I can get on with my work.
 
-By default, macOS gives you this terminal:
+This is what macOS gave me by default:
 
 {% include components/lightbox-img.html src="/assets/img/blog/customize-bash-prompt/default-prompt.webp" alt="Default macOS terminal prompt showing the machine name and username" width="589" height="370" loading="eager" %}
 
-I fucking hate it. Why do I need to see my machine name every time I open the terminal? [Phooey](https://www.merriam-webster.com/dictionary/phooey).
+I can't stand it. Why do I need to see my machine name every time I open the terminal? [Phooey](https://www.merriam-webster.com/dictionary/phooey).
 
-Plus, when I navigate to a git repo, it doesn't even show what branch I'm on. Double phooey.
+And when I'm in a Git repo, it doesn't even show the branch. Double phooey.
 
 {% include components/lightbox-img.html src="/assets/img/blog/customize-bash-prompt/default-prompt-git-repo.webp" alt="Default macOS prompt inside a git repository, with no branch name in the prompt" width="590" height="374" %}
 
-## My setup
-
-Here's what I have and I'm really happy with it.
+## What I use instead
 
 {% include components/lightbox-img.html src="/assets/img/blog/customize-bash-prompt/custom-prompt.webp" alt="Customized prompt showing the username, current path and git branch, with the cursor on its own line" width="575" height="458" %}
 
-## What do I like about it?
+It shows three things:
 
-Couple of things:
+- **Who I am**, which is handy when switching between root and a normal user
+- **The full path.** Yes, FULL.
+- **The Git branch**, if I'm in a repo
 
-- Shows me what user I'm logged in as (good on unix systems when you want to switch between root and normal user)
-- Shows me the full (read FULL) path of where I am. Yes, FULL.
-- Shows me the branch I'm on (if I'm in a git repo)
+It leaves out the machine name, the date, 10 billion colours and emoji. (Well...)
 
-Things I don't need here:
+## Just give me the code
 
-- Machine name
-- Date
-- 10 billion colours
-- Emoji.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<small><small><small>Well...</small></small></small>
+First, check which shell you have by running `echo $SHELL`. Macs have used Zsh by default since macOS Catalina.
 
-## How to set it up
-
-If you're really impressed by it and just want the code, copy paste the following in your `~/.bash_profile` and move on with your life.
+Both versions need this function:
 
 {% highlight shell %}
 git_prompt() {
-
-    local branchName="";
-
-    # Check if the current directory is in a Git repository.
-    if git rev-parse --git-dir > /dev/null 2>&1; then
-        branchName="$(git symbolic-ref --quiet --short HEAD 2> /dev/null || \
-	        git rev-parse --short HEAD 2> /dev/null || \
-		    echo '(unknown)')";
-        echo -e "(${branchName})";
-    else
-        return;
-    fi;
-
+  local branch
+  branch="$(git symbolic-ref --quiet --short HEAD 2> /dev/null ||
+    git rev-parse --short HEAD 2> /dev/null)" || return
+  echo " (${branch})"
 }
-
-PS1="\n[\u] at \w";
-
-PS1+=" \$(git_prompt)";
-
-PS1+="\n=> ";
 {% endhighlight %}
 
-If you're like me and want to understand what this gibberish means, read on.
-
-The `git_prompt()` method spits out the current branch name, if it exists. Let's try to break it down.
-
-## Step 1
-
-Let's run the first half of the command in a git repo and a normal folder and see what happens
+**For Bash**, put the function in `~/.bash_profile` and add this below it:
 
 {% highlight shell %}
-[kunalnagar] at ~/Documents/Code/personal-main (updates-v3)
-=> git rev-parse --git-dir
-.git
-
-[kunalnagar] at ~/Documents/Code/personal-main (updates-v3)
-=> cd ..
-
-[kunalnagar] at ~/Documents/Code
-=> git rev-parse --git-dir
-fatal: not a git repository (or any of the parent directories): .git
+PS1="\n[\u] at \w\$(git_prompt)\n=> "
 {% endhighlight %}
 
-So basically, this command is used to check if our current working directory is a git repo or not.
-
-What's the writing to `/dev/null` and `2>&1` mean? Read more [here](https://askubuntu.com/questions/12098/what-does-outputting-to-dev-null-accomplish-in-bash-scripts)
-
-## Step 2
-
-Once we've figured out that we are, actually, inside a git repo, we need to figure out what branch we're in. Now please note that this can get fairly complicated with detached HEAD states etc. which is where most solutions on the internet fail. This is the best one I've found that works across a wide range of scenarios.
+**For Zsh**, put the function in `~/.zshrc` and add this below it:
 
 {% highlight shell %}
-[kunalnagar] at ~/Documents/Code/personal-main (updates-v3)
-=> git symbolic-ref --quiet --short HEAD 2> /dev/null
-updates-v3
-
-[kunalnagar] at ~/Documents/Code/personal-main (updates-v3)
-=> cd ..
-
-[kunalnagar] at ~/Documents/Code
-=> git symbolic-ref --quiet --short HEAD 2> /dev/null
+setopt PROMPT_SUBST
+PROMPT=$'\n[%n] at %~$(git_prompt)\n=> '
 {% endhighlight %}
 
-The `git symbolic-ref` allows us to read, modify and delete [symbolic refs](https://stackoverflow.com/a/1526526)
+Open a new terminal window and you're done. If you want to know what this gibberish means, read on.
 
-For more information on the flags, check out [`--quiet`](https://git-scm.com/docs/git-symbolic-ref#git-symbolic-ref---quiet) and [`--short`](https://git-scm.com/docs/git-symbolic-ref#git-symbolic-ref---short)
+## How it finds the branch
 
-As you can see from the above example, when the above command is run, it spits out the branch name.
-
-The `git rev-parse` is used as a safety net in scenarios like detached heads where we might need to pick out params from a lot of info
+The function tries two commands. The first one covers the normal case:
 
 {% highlight shell %}
-[kunalnagar] at ~/Documents/Code/personal-main (updates-v3)
-=> git symbolic-ref --quiet --short HEAD 2> /dev/null || git rev-parse
+$ git symbolic-ref --quiet --short HEAD
 updates-v3
 {% endhighlight %}
 
-## Step 3
+`HEAD` is Git's pointer to what you have checked out. It usually points to a branch, and `git symbolic-ref` tells you which one. `--short` turns `refs/heads/updates-v3` into `updates-v3`, and `--quiet` stops it complaining when `HEAD` isn't a branch.
 
-Cool, now we have the branch name. Now we just need to set the bash variable `PS` to show our minimal prompt
-
-{% highlight shell %}
-PS1="\n[\u] at \w";
-{% endhighlight %}
-
-`\n`: New line
-
-`\u`: Current user (name)
-
-`\w`: Path relative to home (notice the tilda in the path names in the screenshots)
+That happens when you check out a specific commit, known as a detached `HEAD`. A lot of prompts you'll find online break here. The `||` means "if that failed, try this", so we fall back to the short commit ID:
 
 {% highlight shell %}
-PS1+=" \$(git_prompt)";
+$ git rev-parse --short HEAD
+f439904
 {% endhighlight %}
 
-This appends the branch name in parentheses (if it's a git repo)
+If both fail, you're not in a Git repo. `return` leaves the function and the prompt shows nothing extra.
 
-{% highlight shell %}
-PS1+="\n=> ";
-{% endhighlight %}
+The `2> /dev/null` parts throw away error messages. Without them, you'd see "not a git repository" every time you pressed Enter in a normal folder.
 
-Just a new line. With a short arrow.
+## How the prompt is put together
 
-And we're done! Hope this made sense. Bash scripting is fun. A side project I'm working on is to transition my SCSS compilation to CSS using Makefiles. Will post my findings soon.
+Bash reads the prompt from a variable called `PS1`. Zsh calls it `PROMPT` and has its own codes:
+
+| Bash | Zsh  | What it shows                          |
+| ---- | ---- | -------------------------------------- |
+| `\n` | `\n` | A new line                             |
+| `\u` | `%n` | Your username                          |
+| `\w` | `%~` | The current path, with `~` for home    |
+
+Two details are easy to get wrong:
+
+- In Bash, the backslash in `\$(git_prompt)` matters. Without it, the function runs once when the terminal opens and you're stuck with that branch name. With it, the function runs every time the prompt is drawn.
+- In Zsh, `setopt PROMPT_SUBST` does the same job, and the single quotes stop the function from running too early.
+
+That's all of it. Now change it to suit you. Add the 10 billion colours if you must.

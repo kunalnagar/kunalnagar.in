@@ -9,8 +9,20 @@
     }
   }
 
-  time.muted {
+  .post-date {
+    margin: 0;
     font-size: 0.8rem;
+  }
+
+  .note {
+    padding-left: 1rem;
+    border-left: 3px solid var(--muted);
+    color: var(--muted);
+  }
+
+  th,
+  td {
+    padding-right: 1.5rem;
   }
 
   article {

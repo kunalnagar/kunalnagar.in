@@ -1,47 +1,61 @@
 ---
 layout: post
-title: 'Send GitHub Dependabot Alerts to Slack'
+title: 'Send GitHub Dependabot alerts to Slack'
 date: 2021-08-13
-description: 'An open source GitHub action to send Dependabot alerts to Slack'
+last_modified_at: 2026-12-31
+description: 'A GitHub Action that sends Dependabot alerts to Slack, Microsoft Teams, PagerDuty, Zenduty or email.'
 permalink: /blog/send-github-dependabot-alerts-slack/
 ---
 
 {% include components/lightbox-img.html src="/assets/img/blog/send-github-dependabot-alerts-slack/action-cve-banner.webp" alt="action-cve banner: send GitHub vulnerability alerts to Slack and PagerDuty" width="733" height="329" loading="eager" %}
 
-## @kunalnagarco/action-cve
+Dependabot tells you when one of your dependencies has a known vulnerability. But the alert sits in a tab of your repository, where it's easy to miss.
 
-An Open Source GitHub action that sends [Dependabot Security Alerts](https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates) to [Slack](https://api.slack.com/messaging/webhooks) and [PagerDuty](https://developer.pagerduty.com/docs/events-api-v2/trigger-events/).
+[action-cve](https://github.com/kunalnagarco/action-cve) is an open source GitHub Action that sends those alerts to where your team already is. It started with Slack and PagerDuty, and now supports Microsoft Teams, Zenduty and email as well.
 
-[Source code](https://github.com/kunalnagarco/action-cve)
+{% include components/lightbox-img.html src="/assets/img/blog/send-github-dependabot-alerts-slack/slack-message.webp" alt="Slack message listing three vulnerable packages with their severity, patched version and a View Advisory button" width="827" height="537" %}
 
-## Inspiration
+## Set it up for Slack
 
-GitHub has a webhook event called [repository_vulnerability_alert](https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#repository_vulnerability_alert) that is triggered when a vulnerability is discovered on a repository/organization. Unfortunately, there's no documentation (that I could find) to [watch for this event](https://docs.github.com/en/actions/reference/events-that-trigger-workflows) in a GitHub action and send it to alerting platforms.
+**1. Turn on alerts.** [Enable Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-dependabot-alerts) for your repository.
 
-I created this GitHub action that can be run on a CRON schedule (every 6 hours is recommended).
+**2. Create a token.** The action needs permission to read the alerts. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens) with read access to **Dependabot alerts**, and save it as a [repository secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) called `PERSONAL_ACCESS_TOKEN`.
 
-## Installation
+**3. Create a webhook.** Set up a [Slack incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) for the channel you want, and save its URL as a secret called `SLACK_WEBHOOK`. A dedicated channel works best.
 
-There are a few things you need to setup on the repository before this action can be used:
+**4. Add the workflow.** Save this as `.github/workflows/cve.yml`:
 
-1. [Enable Dependabot Alerts](https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates#managing-dependabot-security-updates-for-your-repositories) for the repository.
+{% highlight yaml %}{% raw %}
+name: Check for vulnerabilities
 
-2. Create a [GitHub Personal Access Token](https://github.com/settings/tokens) and add it to the [repository's secrets](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository).
+on:
+  schedule:
+    - cron: '17 9 * * 1-5' # 09:17 UTC, Monday to Friday
+  workflow_dispatch: # lets you run it by hand
 
-3. **For Slack**, you'd want to send these alerts to a dedicated channel. Create a [Webhook URL](https://api.slack.com/messaging/webhooks) for the channel and add it to the repository's secrets. You may also use the [Incoming Webhooks Slack app](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks?tab=more_info) that makes it a lot easier.
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: kunalnagarco/action-cve@v2.0.6
+        with:
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
+          severity: high,critical
+{% endraw %}{% endhighlight %}
 
-    [Screenshot](https://user-images.githubusercontent.com/2741371/129387647-f5fdead5-a002-4e3d-9d55-cb7ebe988ff1.png)
+Check the [releases page](https://github.com/kunalnagarco/action-cve/releases) for the latest version number. Then open the **Actions** tab, run the workflow by hand and look for the message in Slack.
 
-    **For PagerDuty**, the action will send an [Alert Event](https://developer.pagerduty.com/docs/events-api-v2/trigger-events/) which should create a new Incident with an `info` severity.
+## Pick a schedule you can live with
 
-    [Screenshot](https://user-images.githubusercontent.com/2741371/129468542-33ecda7a-7696-40c8-99e4-76d327fca959.png)
+The action doesn't remember what it has already sent. Every run sends all the open alerts that match your filters, so a tight schedule turns into noise and people stop reading it. Once each weekday, for high and critical alerts only, is a good place to start.
 
-3. Create a new GitHub action:
+## Why it runs on a schedule
 
-    <script src="https://gist.github.com/kunalnagar/7e20b7fb4340162b06ad246bcc0a8288.js"></script>
+I wanted this to run the moment an alert appeared. GitHub can send a webhook for that, but I couldn't find a way to start an Actions workflow from it. Checking on a schedule was the next best thing.
 
-**For more documentation, please check out the [Wiki](https://github.com/kunalnagarco/action-cve/wiki).**
+## Other destinations
 
-## Support
+The [README](https://github.com/kunalnagarco/action-cve#destinations) covers Teams, PagerDuty, Zenduty and email, along with organization-wide alerts and the full list of filters.
 
-If you find a bug, please [open an issue](https://github.com/kunalnagarco/action-cve/issues).
+If something doesn't work, please [open an issue](https://github.com/kunalnagarco/action-cve/issues).

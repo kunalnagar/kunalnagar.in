@@ -12,6 +12,8 @@ kramdown:
   input: GFM
 
 permalink: pretty
+# Fail the build on broken front matter instead of silently dropping the page
+strict_front_matter: true
 destination: ./release
 plugins:
   - jekyll-feed
