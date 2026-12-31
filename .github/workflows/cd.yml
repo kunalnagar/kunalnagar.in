@@ -18,6 +18,9 @@ jobs:
       - name: Cache ruby (bundler) dependencies
         uses: ruby/setup-ruby@v1
         with:
+          # Newer runner images only ship the latest patch of each Ruby series,
+          # so an exact pin from .ruby-version eventually stops resolving.
+          ruby-version: '3.4'
           bundler-cache: true
       - name: Cache npm dependencies
         uses: actions/cache@v5

@@ -153,7 +153,7 @@ You will use the items your purchased from the stationery shop to prepare the fi
 
 - First, fill up the Form 35 copies with the RTO name and the dates as shown below. For me, I was asked to put **Central Bangalore**, you may need to ask the concerned person in the RTO what to put there.
 
-{% include components/lightbox-img.html src="https://i.imgur.com/5U2hSdi.jpg" %}
+{% include components/lightbox-img.html src="/assets/img/blog/car-hypothecation-removal-process/form-35-filled.jpg" alt="Two copies of Form 35 with Central Bangalore written in as the registering authority" %}
 
 - Put your original RC in the plastic cover
 
