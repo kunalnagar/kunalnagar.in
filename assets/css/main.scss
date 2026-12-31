@@ -2,6 +2,7 @@
 ---
 
 @import 'variables';
+@import 'theme';
 @import 'reset';
 @import 'page-home';
 @import 'highlight';
@@ -13,7 +14,8 @@ body {
   font-family: $font-family;
   line-height: 1.5;
   padding: 1rem;
-  color: $color-body;
+  color: var(--text);
+  background-color: var(--bg);
 
   main {
     max-width: 768px;
@@ -54,6 +56,14 @@ h1 {
   line-height: 2rem;
 }
 
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
 nav {
   ul {
     margin-left: 0;
@@ -88,12 +98,12 @@ nav {
 }
 
 a {
-  color: $color-link-super;
+  color: var(--link-nav);
 }
 
 .page {
   a {
-    color: $color-link;
+    color: var(--link);
   }
 }
 
@@ -135,6 +145,6 @@ code {
 }
 
 .muted {
-  color: $color-muted;
+  color: var(--muted);
   font-style: italic;
 }
