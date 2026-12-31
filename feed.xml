@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.kunalnagar.in/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.kunalnagar.in/" rel="alternate" type="text/html" /><updated>2026-12-31T21:49:42+00:00</updated><id>https://www.kunalnagar.in/feed.xml</id><title type="html">Kunal Nagar</title><subtitle>Hi. I&apos;m Kunal. Use JavaScript responsibly and help make the web fast.</subtitle><author><name>Kunal Nagar</name></author><entry><title type="html">Automatic Resume generation in PDF and text from JSON</title><link href="https://www.kunalnagar.in/blog/resume-generator/" rel="alternate" type="text/html" title="Automatic Resume generation in PDF and text from JSON" /><published>2023-01-02T00:00:00+00:00</published><updated>2023-01-02T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/resume-generator</id><content type="html" xml:base="https://www.kunalnagar.in/blog/resume-generator/"><![CDATA[<p><strong>TL;DR</strong> - Store Resume data as JSON and write node scripts to generate dynamic versions like PDF and text. Source <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.kunalnagar.in/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.kunalnagar.in/" rel="alternate" type="text/html" /><updated>2026-12-31T21:56:09+00:00</updated><id>https://www.kunalnagar.in/feed.xml</id><title type="html">Kunal Nagar</title><subtitle>Hi. I&apos;m Kunal. Use JavaScript responsibly and help make the web fast.</subtitle><author><name>Kunal Nagar</name></author><entry><title type="html">Automatic Resume generation in PDF and text from JSON</title><link href="https://www.kunalnagar.in/blog/resume-generator/" rel="alternate" type="text/html" title="Automatic Resume generation in PDF and text from JSON" /><published>2023-01-02T00:00:00+00:00</published><updated>2023-01-02T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/resume-generator</id><content type="html" xml:base="https://www.kunalnagar.in/blog/resume-generator/"><![CDATA[<p><strong>TL;DR</strong> - Store Resume data as JSON and write node scripts to generate dynamic versions like PDF and text. Source <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a></p>
 
 <ul>
   <li><a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json">Source JSON</a></li>
@@ -247,7 +247,7 @@
 
 <p>This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.</p>
 
-<h3 id="requirements">Requirements</h3>
+<h2 id="requirements">Requirements</h2>
 
 <p>Here are a few requirements to follow along:</p>
 
@@ -257,7 +257,7 @@
   <li><a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash/ZSH Terminal</a></li>
 </ul>
 
-<h3 id="step-1">Step 1</h3>
+<h2 id="step-1">Step 1</h2>
 
 <p>Let’s start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else’s for that matter.</p>
 
@@ -265,7 +265,7 @@
 
 <p>With Docker, we can setup a development environment to run this Jekyll site so we don’t have to install unnecessary dependencies on our computer.</p>
 
-<h3 id="step-2">Step 2</h3>
+<h2 id="step-2">Step 2</h2>
 
 <p>It’s time to set up our <code class="language-plaintext highlighter-rouge">Dockerfile</code> and <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> files. The <code class="language-plaintext highlighter-rouge">Dockerfile</code> will setup our development environment from scratch and the <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> will make sure that our NPM dependencies are installed, the development server is started up and we can get to work.</p>
 
@@ -335,11 +335,11 @@
             <span class="s">npm install &amp;&amp;</span>
             <span class="s">npm run dev"</span></code></pre></figure>
 
-<h3 id="step-3">Step 3</h3>
+<h2 id="step-3">Step 3</h2>
 
 <p>All you need to do is run <code class="language-plaintext highlighter-rouge">docker-compose up -d</code> and you’re ready to start working on your Jekyll site at <code class="language-plaintext highlighter-rouge">http://localhost:4000</code></p>
 
-<h3 id="notes">Notes</h3>
+<h2 id="notes">Notes</h2>
 
 <p>If you run into issues, you can use the following commands to inspect your container:</p>
 
@@ -351,7 +351,7 @@ docker <span class="nb">exec</span> <span class="nt">-ti</span> &lt;container_na
 
 <p>The code for this website is hosted <a href="https://github.com/kunalnagar/kunalnagar.in">here</a> if you want to take a look at the big picture and how it all comes together.</p>
 
-<h3 id="next-steps">Next steps</h3>
+<h2 id="next-steps">Next steps</h2>
 
 <p>Currently, this site is built on <a href="https://travis-ci.com/kunalnagar/kunalnagar.in">Travis</a> with a different configuration than what I have on Docker. Now that I have a development environment set up, I’d like to deploy the same using Travis.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to setup a Jekyll development environment using Docker]]></summary></entry><entry><title type="html">Git Verified Commits</title><link href="https://www.kunalnagar.in/blog/git-verified-commits/" rel="alternate" type="text/html" title="Git Verified Commits" /><published>2019-07-31T00:00:00+00:00</published><updated>2019-07-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/git-verified-commits</id><content type="html" xml:base="https://www.kunalnagar.in/blog/git-verified-commits/"><![CDATA[<p>Verified or Signed commits act as a source of trust in open-source development. It’s a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here’s an example of how it looks on GitHub:</p>
 
@@ -682,9 +682,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>You will use the items your purchased from the stationery shop to prepare the file for submission.</p>
 
-<p><strong>Note:</strong> If you’re at the Koramangala RTO, this is your guy. He helped me through the entire process - step by step. He’s also probably the only one there who doesn’t have an attitude problem. So, a huge thanks to him!</p>
-
-<p><img src="https://i.imgur.com/3n8DpE0.png" alt="RTO staff member reviewing documents at a desk" width="960" height="1280" style="--w: 960; --h: 1280" loading="lazy" /></p>
+<p><strong>Note:</strong> At the Koramangala RTO, one of the staff members helped me through the entire process - step by step. He was also probably the only one there who didn’t have an attitude problem. So, a huge thanks to him!</p>
 
 <ul>
   <li>First, fill up the Form 35 copies with the RTO name and the dates as shown below. For me, I was asked to put <strong>Central Bangalore</strong>, you may need to ask the concerned person in the RTO what to put there.</li>
@@ -721,11 +719,7 @@ ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class
 
 <p>Your file is ready. Get it reviewed by the concerned person - he will sign and date it and ask you to go to another counter for getting the acknowledgement.</p>
 
-<p>For Koramangala RTO, it’s the following lady.</p>
-
-<p><img src="https://i.imgur.com/Modqkgz.png" alt="RTO staff member handling a file at a counter" width="960" height="1280" style="--w: 960; --h: 1280" loading="lazy" /></p>
-
-<p>Give the file to her - she will check the file for any problems and if everything looks good, she’ll give you an acknowledgement that looks like the following:</p>
+<p>Give the file to the person at that counter - they will check it for any problems and if everything looks good, they’ll give you an acknowledgement that looks like the following:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/rto-acknowledgement.webp" alt="Stamped RTO acknowledgement slip, mostly in Kannada" width="881" height="1177" style="--w: 881; --h: 1177" loading="lazy" /></p>
 

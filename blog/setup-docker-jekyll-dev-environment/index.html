@@ -15,8 +15,9 @@
   <meta property="og:type" content="article" />
   <meta
     property="og:image"
-    content="https://www.kunalnagar.in/assets/img/post.png"
+    content="https://www.kunalnagar.in/assets/img/social-card.png"
   />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" type="text/css" href="/assets/css/main.css" />
   <link type="application/atom+xml" rel="alternate" href="https://www.kunalnagar.in/feed.xml" title="Kunal Nagar" />
@@ -57,7 +58,7 @@
 
 <p>This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.</p>
 
-<h3 id="requirements">Requirements</h3>
+<h2 id="requirements">Requirements</h2>
 
 <p>Here are a few requirements to follow along:</p>
 
@@ -67,7 +68,7 @@
   <li><a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash/ZSH Terminal</a></li>
 </ul>
 
-<h3 id="step-1">Step 1</h3>
+<h2 id="step-1">Step 1</h2>
 
 <p>Let’s start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else’s for that matter.</p>
 
@@ -75,7 +76,7 @@
 
 <p>With Docker, we can setup a development environment to run this Jekyll site so we don’t have to install unnecessary dependencies on our computer.</p>
 
-<h3 id="step-2">Step 2</h3>
+<h2 id="step-2">Step 2</h2>
 
 <p>It’s time to set up our <code class="language-plaintext highlighter-rouge">Dockerfile</code> and <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> files. The <code class="language-plaintext highlighter-rouge">Dockerfile</code> will setup our development environment from scratch and the <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> will make sure that our NPM dependencies are installed, the development server is started up and we can get to work.</p>
 
@@ -145,11 +146,11 @@
             <span class="s">npm install &amp;&amp;</span>
             <span class="s">npm run dev"</span></code></pre></figure>
 
-<h3 id="step-3">Step 3</h3>
+<h2 id="step-3">Step 3</h2>
 
 <p>All you need to do is run <code class="language-plaintext highlighter-rouge">docker-compose up -d</code> and you’re ready to start working on your Jekyll site at <code class="language-plaintext highlighter-rouge">http://localhost:4000</code></p>
 
-<h3 id="notes">Notes</h3>
+<h2 id="notes">Notes</h2>
 
 <p>If you run into issues, you can use the following commands to inspect your container:</p>
 
@@ -161,7 +162,7 @@ docker <span class="nb">exec</span> <span class="nt">-ti</span> &lt;container_na
 
 <p>The code for this website is hosted <a href="https://github.com/kunalnagar/kunalnagar.in">here</a> if you want to take a look at the big picture and how it all comes together.</p>
 
-<h3 id="next-steps">Next steps</h3>
+<h2 id="next-steps">Next steps</h2>
 
 <p>Currently, this site is built on <a href="https://travis-ci.com/kunalnagar/kunalnagar.in">Travis</a> with a different configuration than what I have on Docker. Now that I have a development environment set up, I’d like to deploy the same using Travis.</p>
 </article>
