@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.17.1](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.0...v2.17.1) (2026-12-31)
+
+### Bug Fixes
+
+* correct outdated content and dead links ([#258](https://github.com/kunalnagar/kunalnagar.in/issues/258)) ([093f34c](https://github.com/kunalnagar/kunalnagar.in/commit/093f34ce7ff3d1fa7c7acaaf99f054d4c79526bb))
+
 ## [2.17.0](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.28...v2.17.0) (2026-12-31)
 
 ### Features
