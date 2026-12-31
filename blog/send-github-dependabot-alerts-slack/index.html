@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Send GitHub Dependabot Alerts to Slack - Kunal Nagar</title>
-  <meta name="description" content="An open source GitHub action to send Dependabot alerts to Slack" />
+  <title>Send GitHub Dependabot alerts to Slack - Kunal Nagar</title>
+  <meta name="description" content="A GitHub Action that sends Dependabot alerts to Slack, Microsoft Teams, PagerDuty, Zenduty or email." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/" />
-  <meta property="og:title" content="Send GitHub Dependabot Alerts to Slack - Kunal Nagar" />
-  <meta property="og:description" content="An open source GitHub action to send Dependabot alerts to Slack" />
+  <meta property="og:title" content="Send GitHub Dependabot alerts to Slack - Kunal Nagar" />
+  <meta property="og:description" content="A GitHub Action that sends Dependabot alerts to Slack, Microsoft Teams, PagerDuty, Zenduty or email." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,56 +51,67 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Send GitHub Dependabot Alerts to Slack</h1>
-          <time class="muted">August 13, 2021</time>
+          <h1>Send GitHub Dependabot alerts to Slack</h1>
+          <p class="muted post-date">
+            <time datetime="2021-08-13T00:00:00+00:00"
+              >August 13, 2021</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
         <article>
 <p><img src="/assets/img/blog/send-github-dependabot-alerts-slack/action-cve-banner.webp" alt="action-cve banner: send GitHub vulnerability alerts to Slack and PagerDuty" width="733" height="329" style="--w: 733; --h: 329" loading="eager" /></p>
 
-<h2 id="kunalnagarcoaction-cve">@kunalnagarco/action-cve</h2>
+<p>Dependabot tells you when one of your dependencies has a known vulnerability. But the alert sits in a tab of your repository, where it’s easy to miss.</p>
 
-<p>An Open Source GitHub action that sends <a href="https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates">Dependabot Security Alerts</a> to <a href="https://api.slack.com/messaging/webhooks">Slack</a> and <a href="https://developer.pagerduty.com/docs/events-api-v2/trigger-events/">PagerDuty</a>.</p>
+<p><a href="https://github.com/kunalnagarco/action-cve">action-cve</a> is an open source GitHub Action that sends those alerts to where your team already is. It started with Slack and PagerDuty, and now supports Microsoft Teams, Zenduty and email as well.</p>
 
-<p><a href="https://github.com/kunalnagarco/action-cve">Source code</a></p>
+<p><img src="/assets/img/blog/send-github-dependabot-alerts-slack/slack-message.webp" alt="Slack message listing three vulnerable packages with their severity, patched version and a View Advisory button" width="827" height="537" style="--w: 827; --h: 537" loading="lazy" /></p>
 
-<h2 id="inspiration">Inspiration</h2>
+<h2 id="set-it-up-for-slack">Set it up for Slack</h2>
 
-<p>GitHub has a webhook event called <a href="https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#repository_vulnerability_alert">repository_vulnerability_alert</a> that is triggered when a vulnerability is discovered on a repository/organization. Unfortunately, there’s no documentation (that I could find) to <a href="https://docs.github.com/en/actions/reference/events-that-trigger-workflows">watch for this event</a> in a GitHub action and send it to alerting platforms.</p>
+<p><strong>1. Turn on alerts.</strong> <a href="https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-dependabot-alerts">Enable Dependabot alerts</a> for your repository.</p>
 
-<p>I created this GitHub action that can be run on a CRON schedule (every 6 hours is recommended).</p>
+<p><strong>2. Create a token.</strong> The action needs permission to read the alerts. Create a <a href="https://github.com/settings/personal-access-tokens">fine-grained personal access token</a> with read access to <strong>Dependabot alerts</strong>, and save it as a <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets">repository secret</a> called <code class="language-plaintext highlighter-rouge">PERSONAL_ACCESS_TOKEN</code>.</p>
 
-<h2 id="installation">Installation</h2>
+<p><strong>3. Create a webhook.</strong> Set up a <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/">Slack incoming webhook</a> for the channel you want, and save its URL as a secret called <code class="language-plaintext highlighter-rouge">SLACK_WEBHOOK</code>. A dedicated channel works best.</p>
 
-<p>There are a few things you need to setup on the repository before this action can be used:</p>
+<p><strong>4. Add the workflow.</strong> Save this as <code class="language-plaintext highlighter-rouge">.github/workflows/cve.yml</code>:</p>
 
-<ol>
-  <li>
-    <p><a href="https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates#managing-dependabot-security-updates-for-your-repositories">Enable Dependabot Alerts</a> for the repository.</p>
-  </li>
-  <li>
-    <p>Create a <a href="https://github.com/settings/tokens">GitHub Personal Access Token</a> and add it to the <a href="https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository">repository’s secrets</a>.</p>
-  </li>
-  <li>
-    <p><strong>For Slack</strong>, you’d want to send these alerts to a dedicated channel. Create a <a href="https://api.slack.com/messaging/webhooks">Webhook URL</a> for the channel and add it to the repository’s secrets. You may also use the <a href="https://slack.com/apps/A0F7XDUAZ-incoming-webhooks?tab=more_info">Incoming Webhooks Slack app</a> that makes it a lot easier.</p>
+<figure class="highlight"><pre><code class="language-yaml" data-lang="yaml"><span class="na">name</span><span class="pi">:</span> <span class="s">Check for vulnerabilities</span>
 
-    <p><a href="https://user-images.githubusercontent.com/2741371/129387647-f5fdead5-a002-4e3d-9d55-cb7ebe988ff1.png">Screenshot</a></p>
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">schedule</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">cron</span><span class="pi">:</span> <span class="s1">'</span><span class="s">17</span><span class="nv"> </span><span class="s">9</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">1-5'</span> <span class="c1"># 09:17 UTC, Monday to Friday</span>
+  <span class="na">workflow_dispatch</span><span class="pi">:</span> <span class="c1"># lets you run it by hand</span>
 
-    <p><strong>For PagerDuty</strong>, the action will send an <a href="https://developer.pagerduty.com/docs/events-api-v2/trigger-events/">Alert Event</a> which should create a new Incident with an <code class="language-plaintext highlighter-rouge">info</code> severity.</p>
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">alerts</span><span class="pi">:</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">kunalnagarco/action-cve@v2.0.6</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">token</span><span class="pi">:</span> <span class="s">${{ secrets.PERSONAL_ACCESS_TOKEN }}</span>
+          <span class="na">slack_webhook</span><span class="pi">:</span> <span class="s">${{ secrets.SLACK_WEBHOOK }}</span>
+          <span class="na">severity</span><span class="pi">:</span> <span class="s">high,critical</span></code></pre></figure>
 
-    <p><a href="https://user-images.githubusercontent.com/2741371/129468542-33ecda7a-7696-40c8-99e4-76d327fca959.png">Screenshot</a></p>
-  </li>
-  <li>
-    <p>Create a new GitHub action:</p>
+<p>Check the <a href="https://github.com/kunalnagarco/action-cve/releases">releases page</a> for the latest version number. Then open the <strong>Actions</strong> tab, run the workflow by hand and look for the message in Slack.</p>
 
-    <script src="https://gist.github.com/kunalnagar/7e20b7fb4340162b06ad246bcc0a8288.js"></script>
-  </li>
-</ol>
+<h2 id="pick-a-schedule-you-can-live-with">Pick a schedule you can live with</h2>
 
-<p><strong>For more documentation, please check out the <a href="https://github.com/kunalnagarco/action-cve/wiki">Wiki</a>.</strong></p>
+<p>The action doesn’t remember what it has already sent. Every run sends all the open alerts that match your filters, so a tight schedule turns into noise and people stop reading it. Once each weekday, for high and critical alerts only, is a good place to start.</p>
 
-<h2 id="support">Support</h2>
+<h2 id="why-it-runs-on-a-schedule">Why it runs on a schedule</h2>
 
-<p>If you find a bug, please <a href="https://github.com/kunalnagarco/action-cve/issues">open an issue</a>.</p>
+<p>I wanted this to run the moment an alert appeared. GitHub can send a webhook for that, but I couldn’t find a way to start an Actions workflow from it. Checking on a schedule was the next best thing.</p>
+
+<h2 id="other-destinations">Other destinations</h2>
+
+<p>The <a href="https://github.com/kunalnagarco/action-cve#destinations">README</a> covers Teams, PagerDuty, Zenduty and email, along with organization-wide alerts and the full list of filters.</p>
+
+<p>If something doesn’t work, please <a href="https://github.com/kunalnagarco/action-cve/issues">open an issue</a>.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>encrypt0r - Encrypt and Decrypt files using a Passphrase - Kunal Nagar</title>
-  <meta name="description" content="Learn how to encrypt and decrypt files with a passphrase using encrypt0r" />
+  <title>encrypt0r: encrypt and decrypt files with a passphrase - Kunal Nagar</title>
+  <meta name="description" content="A free, open source desktop app for Mac, Windows and Linux that encrypts files with a passphrase." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/" />
-  <meta property="og:title" content="encrypt0r - Encrypt and Decrypt files using a Passphrase - Kunal Nagar" />
-  <meta property="og:description" content="Learn how to encrypt and decrypt files with a passphrase using encrypt0r" />
+  <meta property="og:title" content="encrypt0r: encrypt and decrypt files with a passphrase - Kunal Nagar" />
+  <meta property="og:description" content="A free, open source desktop app for Mac, Windows and Linux that encrypts files with a passphrase." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,48 +51,53 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>encrypt0r - Encrypt and Decrypt files using a Passphrase</h1>
-          <time class="muted">April 08, 2019</time>
+          <h1>encrypt0r: encrypt and decrypt files with a passphrase</h1>
+          <p class="muted post-date">
+            <time datetime="2019-04-08T00:00:00+00:00"
+              >April 8, 2019</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p>Sometimes you just need a quick way to encrypt files securely using a passphrase. Not all operating systems have this functionality, especially Windows.</p>
+        <article><p>Sometimes you need a quick way to lock a file with a passphrase, and your operating system doesn’t make that easy. encrypt0r is a small desktop app that does it: drag in a file, type a passphrase and you get an encrypted copy. Do the same in reverse to get your file back.</p>
 
-<p>encrypt0r provides a simple drag and drop interface to encrypt/decrypt your files using a password.</p>
+<p><img src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" style="--w: 602; --h: 322" loading="eager" /></p>
 
-<h2 id="technologies">Technologies</h2>
-
-<p>encrypt0r is built on the latest technologies and available for all operating systems:</p>
-
-<ul>
-  <li><a href="https://electronjs.org/">Electron</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r">Open Source</a></li>
-</ul>
+<p>It’s free and <a href="https://github.com/kunalnagar/encrypt0r">open source</a>. I started it to explore <a href="https://www.electronjs.org/">Electron</a> and learn about cryptography.</p>
 
 <h2 id="download">Download</h2>
 
-<p>Here are direct links to download for your preferred platform:</p>
-
 <ul>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac.zip">Apple Mac</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac-m1.zip">Apple Mac M1</a> [New]</li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-deb.zip">Linux x64 Debian</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-x64.zip">Linux x64 Source</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x86.zip">Windows x86</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x64.zip">Windows x64</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac-m1.zip">Mac (Apple silicon)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac.zip">Mac (Intel)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x64.zip">Windows (64-bit)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x86.zip">Windows (32-bit)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-deb.zip">Linux (Debian package)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-x64.zip">Linux (64-bit)</a></li>
 </ul>
 
-<h2 id="signing">Signing</h2>
+<p>These links always point to the latest release.</p>
 
-<p>If you download the app on Mac/Windows, you will get an untrusted developer warning. This is because the app is not signed by the developer (aka me). Signing an app requires a Signing Certificate that costs hundreds of dollars per year.</p>
+<h2 id="why-does-my-computer-warn-me-about-it">Why does my computer warn me about it?</h2>
 
-<p><strong>Note:</strong> It is absolutely safe to run the app on Mac/Windows.</p>
+<p>Mac and Windows show an “untrusted developer” warning because the app isn’t signed. Signing needs a certificate that costs hundreds of dollars a year. If you’d rather not take my word for it, the source is there to read and build yourself.</p>
 
-<h2 id="screenshot">Screenshot</h2>
+<h2 id="how-it-works">How it works</h2>
 
-<p><img src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" style="--w: 602; --h: 322" loading="lazy" /></p>
+<p>encrypt0r compresses your file and encrypts it with AES-256. The key comes from your passphrase, which has two consequences:</p>
 
-<h2 id="bugscontribute">Bugs/Contribute</h2>
+<ul>
+  <li><strong>Use a long passphrase.</strong> A short one can be guessed, however strong the encryption is.</li>
+  <li><strong>Don’t lose it.</strong> Nobody can recover the file without it, including me.</li>
+</ul>
 
-<p>Found a problem? Have improvements? Create a new <a href="https://github.com/kunalnagar/encrypt0r/issues">issue</a></p>
+<p>This began as a learning project and hasn’t had a security audit. For highly sensitive files, use a tool that has.</p>
+
+<h2 id="found-a-problem">Found a problem?</h2>
+
+<p>Bug reports and ideas are welcome. <a href="https://github.com/kunalnagar/encrypt0r/issues">Open an issue</a> on GitHub.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Export multiple Highcharts graphs as PDF - Kunal Nagar</title>
-  <meta name="description" content="Learn how to export multiple Highcharts graphs to a PDF" />
+  <title>Export multiple Highcharts graphs to one PDF - Kunal Nagar</title>
+  <meta name="description" content="Put several Highcharts graphs into a single PDF in the browser, with no server involved." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/highcharts-export-pdf/" />
-  <meta property="og:title" content="Export multiple Highcharts graphs as PDF - Kunal Nagar" />
-  <meta property="og:description" content="Learn how to export multiple Highcharts graphs to a PDF" />
+  <meta property="og:title" content="Export multiple Highcharts graphs to one PDF - Kunal Nagar" />
+  <meta property="og:description" content="Put several Highcharts graphs into a single PDF in the browser, with no server involved." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/highcharts-export-pdf/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,86 +51,114 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Export multiple Highcharts graphs as PDF</h1>
-          <time class="muted">April 18, 2019</time>
+          <h1>Export multiple Highcharts graphs to one PDF</h1>
+          <p class="muted post-date">
+            <time datetime="2019-04-18T00:00:00+00:00"
+              >April 18, 2019</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p>Most recently, I was tasked to convert a page containing multiple graphs to a single PDF without using server-side technologies. The graphs were rendered using Highcharts and the final PDF needed to have really good quality.</p>
-
-<h2 id="default-export">Default Export</h2>
-
-<p>By default, Highcharts has exporting functionality built in to the hamburger menu available on the top right of every graph. Of course, you need the <a href="https://www.highcharts.com/docs/export-module/export-module-overview">exporting module</a> to be included for that to show up.</p>
+        <article><p>I once had to turn a page full of graphs into a single, good-quality PDF without using a server. The graphs were made with Highcharts, which can export to PDF, but only one graph at a time:</p>
 
 <p><img src="/assets/img/blog/highcharts-export-pdf/highcharts-export-menu.webp" alt="Highcharts area chart with the export menu open, listing PNG, JPEG, PDF and SVG downloads" width="828" height="422" style="--w: 828; --h: 422" loading="eager" /></p>
 
-<p>While it works pretty well out of the box, the problem is that you can only download one graph at a time. What if you need to add multiple graphs (like a dashboard) to a PDF?</p>
+<p>That’s no help if you have a dashboard. Here’s how to put all of them in one file.</p>
+
+<p class="note">My original solution from 2019 relied on Highcharts internals that have since changed. This version is shorter and works with Highcharts 13.</p>
+
+<h2 id="the-idea">The idea</h2>
+
+<ol>
+  <li>Ask Highcharts for each chart as an SVG</li>
+  <li>Draw that SVG onto a canvas and save it as a PNG</li>
+  <li>Add each PNG to its own page in the PDF</li>
+</ol>
+
+<p>Everything happens in the browser, so your chart data never leaves it.</p>
 
 <h2 id="setup">Setup</h2>
 
-<p>You’ll need the following libraries:</p>
+<p>You need Highcharts, its exporting module and <a href="https://github.com/parallax/jsPDF">jsPDF</a>:</p>
 
-<ul>
-  <li>Highcharts - Core</li>
-  <li>Highcharts - Exporting Plugin</li>
-  <li>Highcharts - Offline Exporting Plugin</li>
-  <li>jsPDF</li>
-</ul>
+<figure class="highlight"><pre><code class="language-html" data-lang="html"><span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/highcharts@13/highcharts.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/highcharts@13/modules/exporting.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/jspdf@4/dist/jspdf.umd.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span></code></pre></figure>
 
-<figure class="highlight"><pre><code class="language-html" data-lang="html"><span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://code.highcharts.com/highcharts.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://code.highcharts.com/modules/exporting.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://code.highcharts.com/modules/offline-exporting.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span></code></pre></figure>
+<h2 id="turn-a-chart-into-an-image">Turn a chart into an image</h2>
 
-<p><strong>Note:</strong> If you want offline exporting and don’t want to send graph data to Highsoft’s servers (for privacy reasons), yo need to add the following option to the Highcharts graph options:</p>
+<p>The exporting module adds a <code class="language-plaintext highlighter-rouge">getSVG</code> method to every chart. You can pass it a size, so the exported version doesn’t depend on how wide the browser window is:</p>
 
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">exporting</span><span class="p">:</span> <span class="p">{</span>
-  <span class="nl">enabled</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-  <span class="nx">fallbackToExportServer</span><span class="p">:</span> <span class="kc">false</span>
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="k">async</span> <span class="kd">function</span> <span class="nf">chartToPng</span><span class="p">(</span><span class="nx">chart</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">,</span> <span class="nx">scale</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">svg</span> <span class="o">=</span> <span class="nx">chart</span><span class="p">.</span><span class="nf">getSVG</span><span class="p">({</span> <span class="na">chart</span><span class="p">:</span> <span class="p">{</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span> <span class="p">}</span> <span class="p">});</span>
+  <span class="kd">const</span> <span class="nx">url</span> <span class="o">=</span> <span class="nx">URL</span><span class="p">.</span><span class="nf">createObjectURL</span><span class="p">(</span><span class="k">new</span> <span class="nc">Blob</span><span class="p">([</span><span class="nx">svg</span><span class="p">],</span> <span class="p">{</span> <span class="na">type</span><span class="p">:</span> <span class="dl">'</span><span class="s1">image/svg+xml</span><span class="dl">'</span> <span class="p">}));</span>
+
+  <span class="kd">const</span> <span class="nx">image</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Image</span><span class="p">();</span>
+  <span class="nx">image</span><span class="p">.</span><span class="nx">src</span> <span class="o">=</span> <span class="nx">url</span><span class="p">;</span>
+  <span class="k">await</span> <span class="nx">image</span><span class="p">.</span><span class="nf">decode</span><span class="p">();</span>
+
+  <span class="kd">const</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">createElement</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="nx">canvas</span><span class="p">.</span><span class="nx">width</span> <span class="o">=</span> <span class="nx">width</span> <span class="o">*</span> <span class="nx">scale</span><span class="p">;</span>
+  <span class="nx">canvas</span><span class="p">.</span><span class="nx">height</span> <span class="o">=</span> <span class="nx">height</span> <span class="o">*</span> <span class="nx">scale</span><span class="p">;</span>
+  <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">).</span><span class="nf">drawImage</span><span class="p">(</span><span class="nx">image</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">canvas</span><span class="p">.</span><span class="nx">width</span><span class="p">,</span> <span class="nx">canvas</span><span class="p">.</span><span class="nx">height</span><span class="p">);</span>
+
+  <span class="nx">URL</span><span class="p">.</span><span class="nf">revokeObjectURL</span><span class="p">(</span><span class="nx">url</span><span class="p">);</span>
+  <span class="k">return</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">toDataURL</span><span class="p">(</span><span class="dl">'</span><span class="s1">image/png</span><span class="dl">'</span><span class="p">);</span>
 <span class="p">}</span></code></pre></figure>
 
-<h2 id="adding-graphs-to-pdf">Adding graphs to PDF</h2>
+<p><code class="language-plaintext highlighter-rouge">scale</code> controls the quality. At <code class="language-plaintext highlighter-rouge">1</code> the charts look blurry when printed. At <code class="language-plaintext highlighter-rouge">3</code> they’re sharp.</p>
 
-<p>The way this works is that we need to export the Highcharts graph as an image and then slap it on the PDF. After a lot of testing, I’ve come to a conclusion that exporting a chart as SVG on the PDF gives best results and quality.</p>
+<h2 id="build-the-pdf">Build the PDF</h2>
 
-<p>In this example, we’ll be using two charts - one scatter and one pie chart. Let’s assume that their respective Highchart objects are <code class="language-plaintext highlighter-rouge">chart1</code> and <code class="language-plaintext highlighter-rouge">chart2</code></p>
+<p>Loop over the charts and give each one a page:</p>
 
-<p>We will also need an instance of jsPDF:</p>
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="k">async</span> <span class="kd">function</span> <span class="nf">exportCharts</span><span class="p">(</span><span class="nx">charts</span><span class="p">,</span> <span class="nx">fileName</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">width</span> <span class="o">=</span> <span class="mi">800</span><span class="p">;</span>
+  <span class="kd">const</span> <span class="nx">height</span> <span class="o">=</span> <span class="mi">500</span><span class="p">;</span>
 
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">pdf</span> <span class="o">=</span> <span class="k">new</span> <span class="nf">jsPDF</span><span class="p">(</span><span class="dl">'</span><span class="s1">p</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">mm</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1400</span><span class="p">]);</span></code></pre></figure>
+  <span class="kd">const</span> <span class="nx">pdf</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">jspdf</span><span class="p">.</span><span class="nf">jsPDF</span><span class="p">({</span>
+    <span class="na">orientation</span><span class="p">:</span> <span class="dl">'</span><span class="s1">landscape</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">unit</span><span class="p">:</span> <span class="dl">'</span><span class="s1">px</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">format</span><span class="p">:</span> <span class="p">[</span><span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">],</span>
+    <span class="na">hotfixes</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">px_scaling</span><span class="dl">'</span><span class="p">],</span>
+    <span class="na">compress</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+  <span class="p">});</span>
 
-<p>If you look at the Highcharts API, it has a method called <a href="https://api.highcharts.com/class-reference/Highcharts.Chart#exportChartLocal"><code class="language-plaintext highlighter-rouge">exportChartLocal</code></a> that allows you to export a chart in a specific format (JPEG, PNG, SVG and PDF). The problem is that calling the method triggers a download popup in the browser. We don’t really want that - instead we want the <code class="language-plaintext highlighter-rouge">dataURL</code> (a base64 encoded string) of the image that we can put on the PDF using <a href="http://raw.githack.com/MrRio/jsPDF/master/docs/module-addImage.html"><code class="language-plaintext highlighter-rouge">addImage</code></a>.</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">chart1</span><span class="p">.</span><span class="nf">exportChartLocal</span><span class="p">(</span><span class="dl">'</span><span class="s1">image/svg+xml</span><span class="dl">'</span><span class="p">);</span>
-<span class="nx">chart2</span><span class="p">.</span><span class="nf">exportChartLocal</span><span class="p">(</span><span class="dl">'</span><span class="s1">image/svg+xml</span><span class="dl">'</span><span class="p">);</span></code></pre></figure>
-
-<p>To stop the download popup and get the <code class="language-plaintext highlighter-rouge">dataURL</code>, we need to hook into the <code class="language-plaintext highlighter-rouge">downloadURL</code> method on the base Highcharts object that will give us the <code class="language-plaintext highlighter-rouge">dataURL</code> and the <code class="language-plaintext highlighter-rouge">filename</code> of the image.</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">Highcharts</span><span class="p">.</span><span class="nx">downloadURL</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">dataURL</span><span class="p">,</span> <span class="nx">filename</span><span class="p">)</span> <span class="p">{</span>
-  <span class="nx">pdf</span><span class="p">.</span><span class="nf">addImage</span><span class="p">(</span><span class="nx">dataURL</span><span class="p">,</span> <span class="dl">'</span><span class="s1">SVG</span><span class="dl">'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
-<span class="p">};</span></code></pre></figure>
-
-<p>Yet another problem here is that there is no callback to the <code class="language-plaintext highlighter-rouge">exportChartLocal</code> method so we’ll have to use a counter and an array to store the dataURLs in an array.</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">counter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-<span class="kd">var</span> <span class="nx">imageURLs</span> <span class="o">=</span> <span class="p">[];</span>
-<span class="nx">Highcharts</span><span class="p">.</span><span class="nx">downloadURL</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">dataURL</span><span class="p">,</span> <span class="nx">filename</span><span class="p">)</span> <span class="p">{</span>
-  <span class="nx">imageURLs</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">dataURL</span><span class="p">);</span>
-  <span class="nx">counter</span><span class="o">++</span><span class="p">;</span>
-<span class="p">};</span></code></pre></figure>
-
-<p>To check if all the dataURLs are added to the array, we need to poll continuously. Once the array is prepared, we loop over it and add the image URLs to the PDF:</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">interval</span> <span class="o">=</span> <span class="nf">setInterval</span><span class="p">(</span><span class="kd">function</span><span class="p">()</span> <span class="p">{</span>
-  <span class="k">if</span><span class="p">(</span><span class="nx">counter</span> <span class="o">===</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nf">clearInterval</span><span class="p">(</span><span class="nx">interval</span><span class="p">);</span>
-    <span class="nx">imageURLs</span><span class="p">.</span><span class="nf">forEach</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">img</span><span class="p">)</span> <span class="p">{</span>
-      <span class="nx">pdf</span><span class="p">.</span><span class="nf">addImage</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="dl">'</span><span class="s1">SVG</span><span class="dl">'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
-      <span class="nx">pdf</span><span class="p">.</span><span class="nf">addPage</span><span class="p">();</span>
-    <span class="p">});</span>
-    <span class="nx">pdf</span><span class="p">.</span><span class="nf">save</span><span class="p">(</span><span class="dl">'</span><span class="s1">test.pdf</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">index</span><span class="p">,</span> <span class="nx">chart</span><span class="p">]</span> <span class="k">of</span> <span class="nx">charts</span><span class="p">.</span><span class="nf">entries</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">index</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">pdf</span><span class="p">.</span><span class="nf">addPage</span><span class="p">([</span><span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">],</span> <span class="dl">'</span><span class="s1">landscape</span><span class="dl">'</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="kd">const</span> <span class="nx">png</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">chartToPng</span><span class="p">(</span><span class="nx">chart</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+    <span class="nx">pdf</span><span class="p">.</span><span class="nf">addImage</span><span class="p">(</span><span class="nx">png</span><span class="p">,</span> <span class="dl">'</span><span class="s1">PNG</span><span class="dl">'</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">);</span>
   <span class="p">}</span>
-<span class="p">},</span> <span class="mi">100</span><span class="p">);</span></code></pre></figure>
 
-<p>And it’s done!</p>
+  <span class="nx">pdf</span><span class="p">.</span><span class="nf">save</span><span class="p">(</span><span class="nx">fileName</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Two of those options are easy to miss:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">compress</code> keeps the file size down. Without it, a test PDF with two charts came to 21 MB.</li>
+  <li><code class="language-plaintext highlighter-rouge">hotfixes: ['px_scaling']</code> makes jsPDF treat pixels correctly. It’s off by default to avoid breaking older code.</li>
+</ul>
+
+<h2 id="use-it">Use it</h2>
+
+<p>Highcharts keeps a list of every chart on the page, so a button to export all of them is short:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nb">document</span><span class="p">.</span><span class="nf">querySelector</span><span class="p">(</span><span class="dl">'</span><span class="s1">#export</span><span class="dl">'</span><span class="p">).</span><span class="nf">addEventListener</span><span class="p">(</span><span class="dl">'</span><span class="s1">click</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="c1">// Destroyed charts leave gaps in the list, so filter those out</span>
+  <span class="kd">const</span> <span class="nx">charts</span> <span class="o">=</span> <span class="nx">Highcharts</span><span class="p">.</span><span class="nx">charts</span><span class="p">.</span><span class="nf">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">);</span>
+  <span class="nf">exportCharts</span><span class="p">(</span><span class="nx">charts</span><span class="p">,</span> <span class="dl">'</span><span class="s1">dashboard.pdf</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">});</span></code></pre></figure>
+
+<p>To export only some charts, or change their order, pass your own array instead.</p>
+
+<h2 id="what-about-vector-graphics">What about vector graphics?</h2>
+
+<p>The charts in this PDF are images, so you can’t select the text in them. <a href="https://github.com/yWorks/svg2pdf.js">svg2pdf.js</a> can keep everything as vectors, but with Highcharts 13 the titles and labels go missing from its output. A high <code class="language-plaintext highlighter-rouge">scale</code> is the safer choice for now.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

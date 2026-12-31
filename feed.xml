@@ -1,157 +1,158 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.kunalnagar.in/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.kunalnagar.in/" rel="alternate" type="text/html" /><updated>2026-12-31T22:12:55+00:00</updated><id>https://www.kunalnagar.in/feed.xml</id><title type="html">Kunal Nagar</title><subtitle>Hi. I&apos;m Kunal. Use JavaScript responsibly and help make the web fast.</subtitle><author><name>Kunal Nagar</name></author><entry><title type="html">Automatic Resume generation in PDF and text from JSON</title><link href="https://www.kunalnagar.in/blog/resume-generator/" rel="alternate" type="text/html" title="Automatic Resume generation in PDF and text from JSON" /><published>2023-01-02T00:00:00+00:00</published><updated>2023-01-02T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/resume-generator</id><content type="html" xml:base="https://www.kunalnagar.in/blog/resume-generator/"><![CDATA[<p><strong>TL;DR</strong> - Store Resume data as JSON and write node scripts to generate dynamic versions like PDF and text. Source <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://www.kunalnagar.in/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.kunalnagar.in/" rel="alternate" type="text/html" /><updated>2026-12-31T22:39:59+00:00</updated><id>https://www.kunalnagar.in/feed.xml</id><title type="html">Kunal Nagar</title><subtitle>Hi. I&apos;m Kunal. Use JavaScript responsibly and help make the web fast.</subtitle><author><name>Kunal Nagar</name></author><entry><title type="html">Generate your resume as a PDF, text file and web page from one JSON file</title><link href="https://www.kunalnagar.in/blog/resume-generator/" rel="alternate" type="text/html" title="Generate your resume as a PDF, text file and web page from one JSON file" /><published>2023-01-02T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/resume-generator</id><content type="html" xml:base="https://www.kunalnagar.in/blog/resume-generator/"><![CDATA[<p>When a recruiter gets in touch, I send them to this website. They can read my resume on the <a href="/">homepage</a>, or download it as a <a href="/assets/downloads/Resume-KunalNagar.pdf">PDF</a> or a <a href="/assets/downloads/Resume-KunalNagar.txt">text file</a>.</p>
 
-<ul>
-  <li><a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json">Source JSON</a></li>
-  <li><a href="https://www.kunalnagar.in/assets/downloads/Resume-KunalNagar.pdf">PDF version</a></li>
-  <li><a href="https://www.kunalnagar.in/assets/downloads/Resume-KunalNagar.txt">Text version</a></li>
-  <li><a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/index.html">Jekyll version</a></li>
-</ul>
+<p>I used to update the PDF and the text file separately. I’m a lazy developer, so now I edit one JSON file and everything else is generated from it.</p>
 
-<hr />
+<h2 id="one-source-of-truth">One source of truth</h2>
 
-<p>My website is geared towards recruiters and folks to get to know me professionally. One of the things everyone looks at is the Resume. I offer my Resume as a PDF or a Text file as downloads on this site. When a recruiter reaches out, I just redirect them to my website and they can choose the format that works for them.</p>
-
-<h2 id="inspiration">Inspiration</h2>
-
-<p>Over the years, I’ve found myself updating my Resume and tweaking it’s format. The issue is that I have to do it twice - one for the PDF and another for the text. I’m a lazy developer and thought to myself - let’s automate this such that if there’s an update, I can only update it once and the PDF/text versions would be generated automatically. Another advantage with this approach is the ability to write a generator for a new format - like <code class="language-plaintext highlighter-rouge">.docx</code> that I plan on doing soon.</p>
-
-<h2 id="json---single-source-of-truth">JSON - single source of truth</h2>
-
-<p>Here’s why I decided to use JSON to store the data:</p>
-
-<ul>
-  <li>Easy to read and understand</li>
-  <li>Self-describing syntax. By looking at the structure of a JSON document, it is possible to interpret the context</li>
-  <li>Stored as simple text and can be easily parsed in multiple environments</li>
-</ul>
-
-<p>The source file can be found <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a>.</p>
-
-<h3 id="creating-a-pdf">Creating a PDF</h3>
-
-<p>After looking at the libraries available in the ecosystem, I decided to go with <a href="https://pdfkit.org/">pdfkit</a> as it was the easiest to get started and offered a simple enough syntax.</p>
-
-<p>The source code can be found <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/scripts/resume/create_pdf_file.js">here</a></p>
-
-<p>Essentially, here’s what is happening:</p>
-
-<ul>
-  <li>Get resume data as a JSON object</li>
-  <li>Create an empty PDF document with margins</li>
-  <li>Set the output path</li>
-  <li>Render the different sections of the Resume</li>
-</ul>
-
-<h3 id="creating-a-text-file">Creating a text file</h3>
-
-<p>Writing this generator was a breeze as there is no third-party library required. All you need is to generate a template string and output it to a file using the <a href="https://nodejs.org/api/fs.html#fswritefilesyncfile-data-options">fs</a> module.</p>
-
-<h3 id="auto-generation-during-deployment">Auto-generation during deployment</h3>
-
-<p>Now that we have our node scripts that generate PDF and text versions of our resume, it’s time to write a command to do so dynamically in the CI environment when this website gets generated.</p>
-
-<p>We could also check-in these files into the git repo by manual generation. However, this is a problem for me as I tend to forget things unless enforced by a rule. When merging a PR, it is possible that I forget to run the node scripts locally. Hence, I decided to do this part in CI.</p>
-
-<p>I created a dedicated <code class="language-plaintext highlighter-rouge">package.json</code> <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/package.json">script</a> to generate these files, but integrated it in the same <code class="language-plaintext highlighter-rouge">build</code> command that generates the website. This way, I didn’t have to change any of my CI/CD scripts.</p>
-
-<h3 id="can-i-use-this-to-generate-my-own-resume">Can I use this to generate my own Resume?</h3>
-
-<p>Absolutely! As long as you are using <a href="https://nodejs.org/en/">Node.js</a>, you should be able to copy the source JSON format, tweak it to add your own data/work experience and run the respective generator to generate the file.</p>
-
-<hr />
-
-<p>And that’s it! Any time I make a change to the source JSON data, all formats are regenerated and deployed automatically.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A process to store Resume data in JSON and generate multiple versions]]></summary></entry><entry><title type="html">Send GitHub Dependabot Alerts to Slack</title><link href="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/" rel="alternate" type="text/html" title="Send GitHub Dependabot Alerts to Slack" /><published>2021-08-13T00:00:00+00:00</published><updated>2021-08-13T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack</id><content type="html" xml:base="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/"><![CDATA[<p><img src="/assets/img/blog/send-github-dependabot-alerts-slack/action-cve-banner.webp" alt="action-cve banner: send GitHub vulnerability alerts to Slack and PagerDuty" width="733" height="329" style="--w: 733; --h: 329" loading="eager" /></p>
-
-<h2 id="kunalnagarcoaction-cve">@kunalnagarco/action-cve</h2>
-
-<p>An Open Source GitHub action that sends <a href="https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates">Dependabot Security Alerts</a> to <a href="https://api.slack.com/messaging/webhooks">Slack</a> and <a href="https://developer.pagerduty.com/docs/events-api-v2/trigger-events/">PagerDuty</a>.</p>
-
-<p><a href="https://github.com/kunalnagarco/action-cve">Source code</a></p>
-
-<h2 id="inspiration">Inspiration</h2>
-
-<p>GitHub has a webhook event called <a href="https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#repository_vulnerability_alert">repository_vulnerability_alert</a> that is triggered when a vulnerability is discovered on a repository/organization. Unfortunately, there’s no documentation (that I could find) to <a href="https://docs.github.com/en/actions/reference/events-that-trigger-workflows">watch for this event</a> in a GitHub action and send it to alerting platforms.</p>
-
-<p>I created this GitHub action that can be run on a CRON schedule (every 6 hours is recommended).</p>
-
-<h2 id="installation">Installation</h2>
-
-<p>There are a few things you need to setup on the repository before this action can be used:</p>
-
-<ol>
-  <li>
-    <p><a href="https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates#managing-dependabot-security-updates-for-your-repositories">Enable Dependabot Alerts</a> for the repository.</p>
-  </li>
-  <li>
-    <p>Create a <a href="https://github.com/settings/tokens">GitHub Personal Access Token</a> and add it to the <a href="https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository">repository’s secrets</a>.</p>
-  </li>
-  <li>
-    <p><strong>For Slack</strong>, you’d want to send these alerts to a dedicated channel. Create a <a href="https://api.slack.com/messaging/webhooks">Webhook URL</a> for the channel and add it to the repository’s secrets. You may also use the <a href="https://slack.com/apps/A0F7XDUAZ-incoming-webhooks?tab=more_info">Incoming Webhooks Slack app</a> that makes it a lot easier.</p>
-
-    <p><a href="https://user-images.githubusercontent.com/2741371/129387647-f5fdead5-a002-4e3d-9d55-cb7ebe988ff1.png">Screenshot</a></p>
-
-    <p><strong>For PagerDuty</strong>, the action will send an <a href="https://developer.pagerduty.com/docs/events-api-v2/trigger-events/">Alert Event</a> which should create a new Incident with an <code class="language-plaintext highlighter-rouge">info</code> severity.</p>
-
-    <p><a href="https://user-images.githubusercontent.com/2741371/129468542-33ecda7a-7696-40c8-99e4-76d327fca959.png">Screenshot</a></p>
-  </li>
-  <li>
-    <p>Create a new GitHub action:</p>
-
-    <script src="https://gist.github.com/kunalnagar/7e20b7fb4340162b06ad246bcc0a8288.js"></script>
-  </li>
-</ol>
-
-<p><strong>For more documentation, please check out the <a href="https://github.com/kunalnagarco/action-cve/wiki">Wiki</a>.</strong></p>
-
-<h2 id="support">Support</h2>
-
-<p>If you find a bug, please <a href="https://github.com/kunalnagarco/action-cve/issues">open an issue</a>.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[An open source GitHub action to send Dependabot alerts to Slack]]></summary></entry><entry><title type="html">healthie - A health check middleware for Express.js</title><link href="https://www.kunalnagar.in/blog/express-health-check-middleware/" rel="alternate" type="text/html" title="healthie - A health check middleware for Express.js" /><published>2020-11-07T00:00:00+00:00</published><updated>2020-11-07T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/express-health-check-middleware</id><content type="html" xml:base="https://www.kunalnagar.in/blog/express-health-check-middleware/"><![CDATA[<h2 id="tldr">TL;DR</h2>
-
-<p><code class="language-plaintext highlighter-rouge">healthie</code> is a free and open-source Express.js middleware that adds a <code class="language-plaintext highlighter-rouge">/health</code> endpoint to your Express.js applications and returns it’s uptime with a status of <code class="language-plaintext highlighter-rouge">OK</code>.</p>
-
-<p>Source code and documentation: <a href="https://github.com/kunalnagar/healthie">https://github.com/kunalnagar/healthie</a></p>
-
-<h2 id="inspiration">Inspiration</h2>
-
-<p>I recently stumbled onto <a href="https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html">some options recommended by Express.js</a> to add health check customization options to your project. While all of them are fantastic and well-maintained, they provide a lot more functionality than I need.</p>
-
-<p>I built this package purely to dive deep into Express.js middleware. So if you do like it, feel free to fork or share. Going forward, I think it would be reasonable to provide an option to customize the health-check route, or the status message.</p>
-
-<h2 id="installation">Installation</h2>
-
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell">npm <span class="nb">install</span> <span class="nt">--save</span> @kunalnagarco/healthie</code></pre></figure>
-
-<h2 id="usage">Usage</h2>
-
-<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">const</span> <span class="nx">express</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">express</span><span class="dl">'</span><span class="p">);</span>
-<span class="kd">const</span> <span class="nx">app</span> <span class="o">=</span> <span class="nf">express</span><span class="p">();</span>
-<span class="kd">const</span> <span class="p">{</span> <span class="nx">handleHealthCheck</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">@kunalnagarco/healthie</span><span class="dl">'</span><span class="p">);</span>
-
-<span class="nx">app</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="nf">handleHealthCheck</span><span class="p">());</span></code></pre></figure>
-
-<h2 id="result">Result</h2>
-
-<p>Visit <code class="language-plaintext highlighter-rouge">/health</code> and you should see the following:</p>
+<p>All the content lives in <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json"><code class="language-plaintext highlighter-rouge">resume.json</code></a>. Here’s a shortened version:</p>
 
 <figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
-  </span><span class="nl">"uptime"</span><span class="p">:</span><span class="w"> </span><span class="mf">36.883064168</span><span class="p">,</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="err">process.uptime</span><span class="w">
+  </span><span class="nl">"bio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"KUNAL NAGAR"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Frontend engineer, writing JavaScript since 2013"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"skills"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="s2">"Docker"</span><span class="p">,</span><span class="w"> </span><span class="s2">"CircleCI"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GitHub Actions"</span><span class="p">]],</span><span class="w">
+  </span><span class="nl">"experiences"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CircleCI"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Senior Frontend Engineer"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Toronto"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tenure"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Feb 2021-Feb 2022"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"points"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Follow accessibility (a11y) guidelines to meet AA requirements"</span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span></code></pre></figure>
+
+<p>I picked JSON because it’s easy to read and edit, and almost any tool can work with it. The file holds the content and says nothing about how it should look.</p>
+
+<h2 id="the-web-page">The web page</h2>
+
+<p>This site is built with Jekyll, which can read JSON files from a <code class="language-plaintext highlighter-rouge">_data</code> folder. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/index.html">homepage template</a> loops over the data, so there’s no script to write.</p>
+
+<h2 id="the-text-file">The text file</h2>
+
+<p>This one needs no libraries. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/scripts/resume/create_text_file.js">script</a> reads the JSON, fills in a template string and writes it to disk.</p>
+
+<h2 id="the-pdf">The PDF</h2>
+
+<p>For this I used <a href="https://pdfkit.org/">PDFKit</a>, which was the easiest library to get started with. You describe the document from top to bottom:</p>
+
+<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">function</span> <span class="nf">renderBio</span><span class="p">()</span> <span class="p">{</span>
+  <span class="nx">doc</span><span class="p">.</span><span class="nf">fontSize</span><span class="p">(</span><span class="mi">18</span><span class="p">).</span><span class="nf">font</span><span class="p">(</span><span class="dl">'</span><span class="s1">Helvetica-Bold</span><span class="dl">'</span><span class="p">).</span><span class="nf">text</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">bio</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
+  <span class="nx">doc</span><span class="p">.</span><span class="nf">fontSize</span><span class="p">(</span><span class="mi">14</span><span class="p">).</span><span class="nf">font</span><span class="p">(</span><span class="dl">'</span><span class="s1">Helvetica-Oblique</span><span class="dl">'</span><span class="p">).</span><span class="nf">text</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">bio</span><span class="p">.</span><span class="nx">title</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>There’s a function like this for each section. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/scripts/resume/create_pdf_file.js">full script</a> is about 80 lines long.</p>
+
+<h2 id="making-it-automatic">Making it automatic</h2>
+
+<p>I could run the scripts myself and commit the files, but I know I’d forget. So they’re part of the build:</p>
+
+<figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"build"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run scripts:resume:create &amp;&amp; npm run build:jekyll"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"scripts:resume:create"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node scripts/resume/create_text_file.js &amp;&amp; node scripts/resume/create_pdf_file.js"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span></code></pre></figure>
+
+<p>GitHub Actions runs <code class="language-plaintext highlighter-rouge">npm run build</code> on every deploy. I change the JSON, merge it, and all three versions are up to date a few minutes later.</p>
+
+<h2 id="use-it-for-your-own-resume">Use it for your own resume</h2>
+
+<p>You’ll need <a href="https://nodejs.org/en/">Node.js</a>. Copy the <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">scripts folder</a> and <code class="language-plaintext highlighter-rouge">resume.json</code>, install <code class="language-plaintext highlighter-rouge">pdfkit</code>, and replace my details with yours. If you need another format, such as <code class="language-plaintext highlighter-rouge">.docx</code>, write one more script that reads the same file.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Keep your resume in one JSON file and generate every other format from it automatically.]]></summary></entry><entry><title type="html">Send GitHub Dependabot alerts to Slack</title><link href="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/" rel="alternate" type="text/html" title="Send GitHub Dependabot alerts to Slack" /><published>2021-08-13T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack</id><content type="html" xml:base="https://www.kunalnagar.in/blog/send-github-dependabot-alerts-slack/"><![CDATA[<p><img src="/assets/img/blog/send-github-dependabot-alerts-slack/action-cve-banner.webp" alt="action-cve banner: send GitHub vulnerability alerts to Slack and PagerDuty" width="733" height="329" style="--w: 733; --h: 329" loading="eager" /></p>
+
+<p>Dependabot tells you when one of your dependencies has a known vulnerability. But the alert sits in a tab of your repository, where it’s easy to miss.</p>
+
+<p><a href="https://github.com/kunalnagarco/action-cve">action-cve</a> is an open source GitHub Action that sends those alerts to where your team already is. It started with Slack and PagerDuty, and now supports Microsoft Teams, Zenduty and email as well.</p>
+
+<p><img src="/assets/img/blog/send-github-dependabot-alerts-slack/slack-message.webp" alt="Slack message listing three vulnerable packages with their severity, patched version and a View Advisory button" width="827" height="537" style="--w: 827; --h: 537" loading="lazy" /></p>
+
+<h2 id="set-it-up-for-slack">Set it up for Slack</h2>
+
+<p><strong>1. Turn on alerts.</strong> <a href="https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-dependabot-alerts">Enable Dependabot alerts</a> for your repository.</p>
+
+<p><strong>2. Create a token.</strong> The action needs permission to read the alerts. Create a <a href="https://github.com/settings/personal-access-tokens">fine-grained personal access token</a> with read access to <strong>Dependabot alerts</strong>, and save it as a <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets">repository secret</a> called <code class="language-plaintext highlighter-rouge">PERSONAL_ACCESS_TOKEN</code>.</p>
+
+<p><strong>3. Create a webhook.</strong> Set up a <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/">Slack incoming webhook</a> for the channel you want, and save its URL as a secret called <code class="language-plaintext highlighter-rouge">SLACK_WEBHOOK</code>. A dedicated channel works best.</p>
+
+<p><strong>4. Add the workflow.</strong> Save this as <code class="language-plaintext highlighter-rouge">.github/workflows/cve.yml</code>:</p>
+
+<figure class="highlight"><pre><code class="language-yaml" data-lang="yaml"><span class="na">name</span><span class="pi">:</span> <span class="s">Check for vulnerabilities</span>
+
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">schedule</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">cron</span><span class="pi">:</span> <span class="s1">'</span><span class="s">17</span><span class="nv"> </span><span class="s">9</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">1-5'</span> <span class="c1"># 09:17 UTC, Monday to Friday</span>
+  <span class="na">workflow_dispatch</span><span class="pi">:</span> <span class="c1"># lets you run it by hand</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">alerts</span><span class="pi">:</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">kunalnagarco/action-cve@v2.0.6</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">token</span><span class="pi">:</span> <span class="s">${{ secrets.PERSONAL_ACCESS_TOKEN }}</span>
+          <span class="na">slack_webhook</span><span class="pi">:</span> <span class="s">${{ secrets.SLACK_WEBHOOK }}</span>
+          <span class="na">severity</span><span class="pi">:</span> <span class="s">high,critical</span></code></pre></figure>
+
+<p>Check the <a href="https://github.com/kunalnagarco/action-cve/releases">releases page</a> for the latest version number. Then open the <strong>Actions</strong> tab, run the workflow by hand and look for the message in Slack.</p>
+
+<h2 id="pick-a-schedule-you-can-live-with">Pick a schedule you can live with</h2>
+
+<p>The action doesn’t remember what it has already sent. Every run sends all the open alerts that match your filters, so a tight schedule turns into noise and people stop reading it. Once each weekday, for high and critical alerts only, is a good place to start.</p>
+
+<h2 id="why-it-runs-on-a-schedule">Why it runs on a schedule</h2>
+
+<p>I wanted this to run the moment an alert appeared. GitHub can send a webhook for that, but I couldn’t find a way to start an Actions workflow from it. Checking on a schedule was the next best thing.</p>
+
+<h2 id="other-destinations">Other destinations</h2>
+
+<p>The <a href="https://github.com/kunalnagarco/action-cve#destinations">README</a> covers Teams, PagerDuty, Zenduty and email, along with organization-wide alerts and the full list of filters.</p>
+
+<p>If something doesn’t work, please <a href="https://github.com/kunalnagarco/action-cve/issues">open an issue</a>.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A GitHub Action that sends Dependabot alerts to Slack, Microsoft Teams, PagerDuty, Zenduty or email.]]></summary></entry><entry><title type="html">healthie: a health check for Express in one line</title><link href="https://www.kunalnagar.in/blog/express-health-check-middleware/" rel="alternate" type="text/html" title="healthie: a health check for Express in one line" /><published>2020-11-07T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/express-health-check-middleware</id><content type="html" xml:base="https://www.kunalnagar.in/blog/express-health-check-middleware/"><![CDATA[<p><code class="language-plaintext highlighter-rouge">healthie</code> is a small, open source middleware that adds a <code class="language-plaintext highlighter-rouge">/health</code> endpoint to an Express app. Load balancers and uptime monitors can call it to check that your app is running.</p>
+
+<h2 id="install-it">Install it</h2>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">npm <span class="nb">install</span> @kunalnagarco/healthie</code></pre></figure>
+
+<h2 id="use-it">Use it</h2>
+
+<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">const</span> <span class="nx">express</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">express</span><span class="dl">'</span><span class="p">);</span>
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">handleHealthCheck</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">@kunalnagarco/healthie</span><span class="dl">'</span><span class="p">);</span>
+
+<span class="kd">const</span> <span class="nx">app</span> <span class="o">=</span> <span class="nf">express</span><span class="p">();</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="nf">handleHealthCheck</span><span class="p">());</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nf">listen</span><span class="p">(</span><span class="mi">3000</span><span class="p">);</span></code></pre></figure>
+
+<p>Visit <code class="language-plaintext highlighter-rouge">/health</code> and you’ll get a <code class="language-plaintext highlighter-rouge">200</code> response with this:</p>
+
+<figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"uptime"</span><span class="p">:</span><span class="w"> </span><span class="mf">36.883064168</span><span class="p">,</span><span class="w">
   </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span><span class="w">
-</span><span class="p">}</span></code></pre></figure>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A simple middleware that adds a health check endpoint to your Express.js applications.]]></summary></entry><entry><title type="html">My experience getting tested for COVID-19 in Toronto</title><link href="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/" rel="alternate" type="text/html" title="My experience getting tested for COVID-19 in Toronto" /><published>2020-06-16T00:00:00+00:00</published><updated>2020-06-16T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience</id><content type="html" xml:base="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/"><![CDATA[<p>Before I start writing about my experience, I want to make a few things very clear:</p>
+</span><span class="p">}</span></code></pre></figure>
 
-<ul>
-  <li>I did not have any COVID-19 symptoms</li>
-  <li>I do not have COVID-19 (test results below)</li>
-</ul>
+<p><code class="language-plaintext highlighter-rouge">uptime</code> is how long the process has been running, in seconds. If it keeps going back to zero, your app is restarting.</p>
 
-<p>Most recently, Doug Ford <a href="https://twitter.com/fordnation/status/1264571201969676295">announced</a> that anyone can get tested for COVID-19 in Ontario:</p>
+<h2 id="what-it-doesnt-do">What it doesn’t do</h2>
 
-<p>It was a regular Sunday and I woke up with a little bit of nausea which went away immediately. But in these tough times, you never really know, so I decided to get a COVID-19 test.</p>
+<p>It only tells you that the process is up and answering requests. It doesn’t check your database or anything else your app depends on, and it doesn’t handle graceful shutdown. If you need those, Express <a href="https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/">recommends some good options</a>.</p>
 
-<h2 id="finding-an-assessment-centre">Finding an Assessment Centre</h2>
+<h2 id="why-i-built-it">Why I built it</h2>
 
-<p>As per the <a href="https://www.toronto.ca/home/covid-19/covid-19-what-you-should-do/covid-19-have-symptoms-or-been-exposed/covid-19-assessment-centres/">City of Toronto website</a>, the closest centre for me was <a href="https://goo.gl/maps/Bw2eCS9zswqrH6417">St. Michael’s COVID-19 Assessment Centre</a>. They do not require any referrals, and it’s walk-in.</p>
+<p>Those packages are well maintained, but they did a lot more than I needed. I also built this to dive into how Express middleware works.</p>
 
-<p>I took my mask and reached the centre at 10:00AM. It was a lovely day with the sun shining and a cool breeze of 12 degrees celsius. I took a few pictures along the way of the St. Michael’s Cathedral. I also, badly need a haircut:</p>
+<p>The code is <a href="https://github.com/kunalnagarco/healthie">on GitHub</a>. Feel free to use it, fork it or <a href="https://github.com/kunalnagarco/healthie/issues">suggest something</a>.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A small Express middleware that adds a /health endpoint to your app.]]></summary></entry><entry><title type="html">What it was like to get tested for COVID-19 in Toronto</title><link href="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/" rel="alternate" type="text/html" title="What it was like to get tested for COVID-19 in Toronto" /><published>2020-06-16T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience</id><content type="html" xml:base="https://www.kunalnagar.in/blog/covid-19-testing-toronto-experience/"><![CDATA[<p class="note">This describes testing as it was in June 2020, and I’ve kept it as a record of that time. For current advice, see the <a href="https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/respiratory-viruses/covid-19/">City of Toronto’s COVID-19 page</a>.</p>
+
+<p>Two things first: I didn’t have COVID-19 symptoms, and I don’t have COVID-19. My result is below.</p>
+
+<p>In May, Doug Ford <a href="https://twitter.com/fordnation/status/1264571201969676295">announced</a> that anyone in Ontario could get tested. A few weeks later I woke up on a regular Sunday with a little nausea. It went away immediately, but in these times you never really know, so I decided to get a test.</p>
+
+<h2 id="getting-there">Getting there</h2>
+
+<p>The closest place to me was the assessment centre at St. Michael’s. You didn’t need a referral or an appointment.</p>
+
+<p>I put on my mask and got there at 10 in the morning. It was a lovely day, sunny and 12 degrees with a cool breeze, so I took a few pictures of St. Michael’s Cathedral along the way. I also badly need a haircut:</p>
 
 <div class="row">
   <div class="column">
@@ -176,47 +177,43 @@
   </div>
 </div>
 
-<p>On reaching the centre, I got to know that their weekend timings are 12PM to 6PM, so I roamed around for a bit and had a lovely conversation with a 95 year old woman who still volunteers as a swim coach at University of Toronto.</p>
+<p>Then I found out that on weekends the centre is open from 12 to 6.</p>
 
 <p><img src="/assets/img/blog/covid-19-testing-toronto-experience/Rv9zP30.jpg" alt="Assessment Centre Hours" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
-<h2 id="at-the-assessment-centre">At the Assessment Centre</h2>
+<p>So I walked around for a while, and had a lovely conversation with a 95-year-old woman who still volunteers as a swim coach at the University of Toronto.</p>
 
-<p>I was second in line. As my turn arrived, they asked me to throw away the mask that I was wearing, sanitize my hands for 15 seconds and gave me a fresh mask.</p>
+<h2 id="booth-1-paperwork">Booth 1: paperwork</h2>
 
-<h3 id="booth-1">Booth 1</h3>
+<p>I was second in line. When my turn came, they asked me to throw away my mask and sanitize my hands for 15 seconds, then gave me a fresh mask.</p>
 
-<p>After that, I was redirected to a counter where I had to give my personal information. This includes my health card number, address and phone number:</p>
+<p>At the counter I gave them my health card number, address and phone number:</p>
 
-<div class="row">
-  <div class="column">
-    
-<img src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" />
+<p><img src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
-  </div>
-</div>
+<h2 id="booth-2-questions">Booth 2: questions</h2>
 
-<h3 id="booth-2">Booth 2</h3>
-
-<p>Next, I was told to go to Booth 2 where I was asked general questions about my travels and my contact with COVID-19 patients etc. I told them that I woke up with a light nausea that went away and I’m fine now. Based on the information, they highlighted some stuff on my COVID-19 information packet and asked me to wait until my next turn:</p>
+<p>Next, Dr. Yuri asked about my travel and whether I’d been in contact with anyone who had COVID-19. I mentioned the nausea, and that I felt fine now. Dr. Yuri highlighted the category I fell under in my information packet and asked me to wait.</p>
 
 <p><img src="/assets/img/blog/covid-19-testing-toronto-experience/iOSTwBG.jpg" alt="Booth 2" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
-<h2 id="booth-3">Booth 3</h2>
+<h2 id="booth-3-the-swab">Booth 3: the swab</h2>
 
-<p>This is where I met Dr. Aisha Khatib who took my swab. She was assisted by Dr. Yuri who questioned me in booth 2. Unfortunately I could not get any photos here as it prohibited. I can still describe the experience though.</p>
+<p>Photos weren’t allowed here, so you’ll have to take my word for it.</p>
 
-<p>Before taking the swab, Dr. Aisha confirmed what I told to Dr. Yuri and explained the swab procedure. It’s basically a long Q-tip that goes up your nose. And boy, does it sting.</p>
+<p>Dr. Aisha Khatib checked what I’d said in Booth 2 and explained the procedure. It’s basically a long Q-tip that goes up your nose. And boy, does it sting.</p>
 
-<p>The swab itself is just a 2-3 second procedure, but they go deep up your nose - enough to make your eyes water. When she was done, it took me about 15 seconds to realize what had happened. All things aside, it isn’t as bad as it sounds.</p>
+<p>It only takes two or three seconds, but they go deep enough to make your eyes water. Afterwards I needed about 15 seconds to work out what had just happened. All the same, it isn’t as bad as it sounds.</p>
 
-<p>After the swab was done, I was told that the results would be available in about <strong>4 days</strong> at <a href="https://covid-19.ontario.ca/">covid-19.ontario.ca</a>. Here is a screen-grab of my results:</p>
+<h2 id="the-result">The result</h2>
+
+<p>They told me the result would be online in about <strong>four days</strong>. It was negative:</p>
 
 <p><img src="/assets/img/blog/covid-19-testing-toronto-experience/CSaOzIk.jpg" alt="COVID-19 Test Results" width="1200" height="1230" style="--w: 1200; --h: 1230" loading="lazy" /></p>
 
-<h2 id="covid-19-information-packet">COVID-19 Information Packet</h2>
+<h2 id="the-information-packet">The information packet</h2>
 
-<p>When you go through testing, you get the following information packet, that includes a mask as well. As I was being questioned in Booth 2, Dr. Yuri highlighted the category I fall under (as shown below).</p>
+<p>Everyone who gets tested goes home with a mask and this packet:</p>
 
 <div class="row">
   <div class="column">
@@ -243,560 +240,499 @@
   </div>
 </div>
 
-<p>And that’s it! Hope this helps someone out there having second thoughts on getting a test. This is about protecting the health and safety of your loved ones.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[I got tested for COVID-19 in Toronto. This is my experience.]]></summary></entry><entry><title type="html">Setup a Jekyll development environment with Docker</title><link href="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/" rel="alternate" type="text/html" title="Setup a Jekyll development environment with Docker" /><published>2019-12-14T00:00:00+00:00</published><updated>2019-12-14T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment</id><content type="html" xml:base="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/"><![CDATA[<p>Most recently, I’ve been converting all my development environments to Docker. The primary reason for doing this stemmed from the frustration of installing multiple dependencies on my Mac and trying to keep them up-to-date.</p>
+<p>If you’re having second thoughts about getting tested, I hope this helps. It’s a few uncomfortable seconds to protect the people you love.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A walk-in COVID-19 test at St. Michael's in Toronto in June 2020, from the queue to the swab to the result.]]></summary></entry><entry><title type="html">Run Jekyll locally with Docker</title><link href="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/" rel="alternate" type="text/html" title="Run Jekyll locally with Docker" /><published>2019-12-14T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment</id><content type="html" xml:base="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/"><![CDATA[<p>I got tired of installing a pile of dependencies on my Mac and keeping them all up to date, so I moved my development environments to Docker. Here’s how to do it for a Jekyll site, without installing Ruby on your computer.</p>
 
-<p>This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.</p>
-
-<h2 id="requirements">Requirements</h2>
-
-<p>Here are a few requirements to follow along:</p>
+<p>You need two things:</p>
 
 <ul>
-  <li><a href="https://github.com/kunalnagar/kunalnagar.in">Jekyll site</a></li>
-  <li><a href="https://docs.docker.com/v17.09/engine/installation/">Install Docker</a> on your development machine</li>
-  <li><a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash/ZSH Terminal</a></li>
+  <li><a href="https://docs.docker.com/get-started/get-docker/">Docker</a></li>
+  <li>A Jekyll site with a <code class="language-plaintext highlighter-rouge">Gemfile</code>. If you don’t have one, <a href="https://github.com/kunalnagar/kunalnagar.in">this website</a> is a Jekyll site too.</li>
 </ul>
-
-<h2 id="step-1">Step 1</h2>
-
-<p>Let’s start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else’s for that matter.</p>
 
 <p><img src="/assets/img/blog/setup-docker-jekyll-dev-environment/repository-in-vscode.webp" alt="Screenshot showing cloned repository in VSCode" width="812" height="1408" style="--w: 812; --h: 1408" loading="eager" /></p>
 
-<p>With Docker, we can setup a development environment to run this Jekyll site so we don’t have to install unnecessary dependencies on our computer.</p>
+<p class="note">My first version of this built a custom image on Ubuntu 18.04 and installed Ruby by hand. The official Ruby image makes all of that unnecessary, so I’ve replaced it with a single file.</p>
 
-<h2 id="step-2">Step 2</h2>
+<h2 id="the-compose-file">The Compose file</h2>
 
-<p>It’s time to set up our <code class="language-plaintext highlighter-rouge">Dockerfile</code> and <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> files. The <code class="language-plaintext highlighter-rouge">Dockerfile</code> will setup our development environment from scratch and the <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> will make sure that our NPM dependencies are installed, the development server is started up and we can get to work.</p>
+<p>Save this as <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> in your site’s folder:</p>
 
-<p>Here is the <code class="language-plaintext highlighter-rouge">Dockerfile</code> and here’s what it does:</p>
-
-<ul>
-  <li>Base Operating System - Ubuntu 18.04 LTS</li>
-  <li>Default Terminal - Bash</li>
-  <li>Update the system and make it ready for installing dependencies</li>
-  <li>Install Jekyll dependencies</li>
-  <li>Configure Ruby and make <code class="language-plaintext highlighter-rouge">gem</code> available from the command line</li>
-  <li>Install Jekyll and Bundler</li>
-</ul>
-
-<p>Here are some optional steps. I have Node and NPM setup to run the development server and create a build if needed:</p>
-
-<ul>
-  <li>Install Node and NPM</li>
-  <li>Expose port 4000 (since Jekyll runs on that port)</li>
-</ul>
-
-<figure class="highlight"><pre><code class="language-docker" data-lang="docker"><span class="k">FROM</span><span class="s"> ubuntu:18.04</span>
-
-<span class="k">SHELL</span><span class="s"> ["/bin/bash", "-c"]</span>
-
-<span class="k">RUN </span>apt-get update <span class="o">&amp;&amp;</span> apt-get upgrade <span class="nt">-y</span>
-
-<span class="k">RUN </span>apt-get <span class="nb">install </span>curl ruby-full build-essential zlib1g-dev <span class="nt">-y</span>
-
-<span class="k">RUN </span><span class="nb">echo</span> <span class="s1">'# Install Ruby Gems to ~/gems'</span> <span class="o">&gt;&gt;</span> ~/.bashrc <span class="o">&amp;&amp;</span> <span class="se">\
-</span> <span class="nb">echo</span> <span class="s1">'export GEM_HOME="$HOME/gems"'</span> <span class="o">&gt;&gt;</span> ~/.bashrc <span class="o">&amp;&amp;</span> <span class="se">\
-</span>  <span class="nb">echo</span> <span class="s1">'export PATH="$HOME/gems/bin:\$PATH"'</span> <span class="o">&gt;&gt;</span> ~/.bashrc <span class="o">&amp;&amp;</span> <span class="se">\
-</span> <span class="nb">source</span> ~/.bashrc
-
-<span class="k">RUN </span>gem <span class="nb">install </span>jekyll bundler <span class="o">&amp;&amp;</span> gem update <span class="nt">--system</span>
-
-<span class="c"># Optional (Installing Node and NPM)</span>
-
-<span class="k">RUN </span>curl <span class="nt">-sSL</span> <span class="s2">"https://nodejs.org/dist/v12.13.1/node-v12.13.1-linux-x64.tar.xz"</span> | <span class="nb">tar</span> <span class="nt">--strip-components</span><span class="o">=</span>2 <span class="nt">-xJ</span> <span class="nt">-C</span> /usr/local/bin/ node-v12.13.1-linux-x64/bin/node <span class="o">&amp;&amp;</span> <span class="se">\
-</span> curl https://www.npmjs.com/install.sh | bash
-
-<span class="k">EXPOSE</span><span class="s"> 4000</span></code></pre></figure>
-
-<p>With the file above, a working Jekyll environment should be setup. Now, we want to map our Jekyll Site to this working environment and start the server. This is where the <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> comes in. Here are the steps in brief:</p>
-
-<ul>
-  <li>Setup an <code class="language-plaintext highlighter-rouge">app</code> container</li>
-  <li>Map the Jekyll site on your computer using the <code class="language-plaintext highlighter-rouge">volumes</code> key</li>
-  <li>Map the port on your local machine to the Docker container (port <code class="language-plaintext highlighter-rouge">4000</code>)</li>
-  <li>Start the development server</li>
-</ul>
-
-<figure class="highlight"><pre><code class="language-yaml" data-lang="yaml"><span class="na">version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">3.6'</span>
-<span class="na">services</span><span class="pi">:</span>
-
-  <span class="na">app</span><span class="pi">:</span>
-    <span class="na">container_name</span><span class="pi">:</span> <span class="s">docker_kunalnagar.in</span>
-    <span class="na">build</span><span class="pi">:</span> <span class="s">.</span>
+<figure class="highlight"><pre><code class="language-yaml" data-lang="yaml"><span class="na">services</span><span class="pi">:</span>
+  <span class="na">jekyll</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">ruby:3.4</span>
+    <span class="na">working_dir</span><span class="pi">:</span> <span class="s">/site</span>
     <span class="na">volumes</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="s">.:/var/www/html</span>
-    <span class="na">working_dir</span><span class="pi">:</span> <span class="s">/var/www/html</span>
+      <span class="pi">-</span> <span class="s">.:/site</span>
+      <span class="pi">-</span> <span class="s">gems:/usr/local/bundle</span>
     <span class="na">ports</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="s">4000:4000</span>
-    <span class="na">restart</span><span class="pi">:</span> <span class="s">always</span>
-    <span class="na">command</span><span class="pi">:</span> <span class="pi">&gt;</span>
-      <span class="s">sh -c "bundle install &amp;&amp;</span>
-            <span class="s">npm install &amp;&amp;</span>
-            <span class="s">npm run dev"</span></code></pre></figure>
+      <span class="pi">-</span> <span class="s1">'</span><span class="s">4000:4000'</span>
+    <span class="na">command</span><span class="pi">:</span> <span class="s">bash -c "bundle install &amp;&amp; bundle exec jekyll serve --host 0.0.0.0"</span>
 
-<h2 id="step-3">Step 3</h2>
+<span class="na">volumes</span><span class="pi">:</span>
+  <span class="na">gems</span><span class="pi">:</span></code></pre></figure>
 
-<p>All you need to do is run <code class="language-plaintext highlighter-rouge">docker-compose up -d</code> and you’re ready to start working on your Jekyll site at <code class="language-plaintext highlighter-rouge">http://localhost:4000</code></p>
+<p>Here’s what it does:</p>
 
-<h2 id="notes">Notes</h2>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">image</code></strong> uses the official Ruby image, so there’s no <code class="language-plaintext highlighter-rouge">Dockerfile</code> to maintain</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">.:/site</code></strong> shares your folder with the container, so Jekyll sees your edits as you save them</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">gems</code></strong> keeps installed gems between runs, so only the first start is slow</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ports</code></strong> makes the site available on your computer at port 4000</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">--host 0.0.0.0</code></strong> lets Jekyll accept connections from outside the container. Leave it out and the page won’t load, even though the logs look fine.</li>
+</ul>
 
-<p>If you run into issues, you can use the following commands to inspect your container:</p>
+<h2 id="start-it">Start it</h2>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="c"># See a LIVE view of your Docker container's logs</span>
-docker logs <span class="nt">-f</span> &lt;container_name&gt;
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose up <span class="nt">-d</span></code></pre></figure>
 
-<span class="c"># Login to your Docker container and browser around</span>
-docker <span class="nb">exec</span> <span class="nt">-ti</span> &lt;container_name&gt; bash</code></pre></figure>
+<p>Give it a minute the first time, then open <code class="language-plaintext highlighter-rouge">http://localhost:4000</code>.</p>
 
-<p>The code for this website is hosted <a href="https://github.com/kunalnagar/kunalnagar.in">here</a> if you want to take a look at the big picture and how it all comes together.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
 
-<h2 id="next-steps">Next steps</h2>
+<p>The logs are the first place to look:</p>
 
-<p>Currently, this site is built on Travis with a different configuration than what I have on Docker. Now that I have a development environment set up, I’d like to deploy the same using Travis.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to setup a Jekyll development environment using Docker]]></summary></entry><entry><title type="html">Git Verified Commits</title><link href="https://www.kunalnagar.in/blog/git-verified-commits/" rel="alternate" type="text/html" title="Git Verified Commits" /><published>2019-07-31T00:00:00+00:00</published><updated>2019-07-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/git-verified-commits</id><content type="html" xml:base="https://www.kunalnagar.in/blog/git-verified-commits/"><![CDATA[<p>Verified or Signed commits act as a source of trust in open-source development. It’s a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here’s an example of how it looks on GitHub:</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose logs <span class="nt">-f</span></code></pre></figure>
+
+<p>You can also open a shell inside the container and look around:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose <span class="nb">exec </span>jekyll bash</code></pre></figure>
+
+<p>If the page loads but your edits don’t show up, add <code class="language-plaintext highlighter-rouge">--force_polling</code> to the end of the <code class="language-plaintext highlighter-rouge">jekyll serve</code> command. File change events don’t always make it into the container.</p>
+
+<p>To stop everything:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose down</code></pre></figure>
+
+<h2 id="if-your-site-needs-node">If your site needs Node</h2>
+
+<p>This one does: a script builds my resume before Jekyll runs. I use <a href="https://github.com/timbru31/docker-ruby-node">an image with both Ruby and Node</a> for that. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/docker-compose.yml">Compose file for this website</a> shows the full setup.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Run a Jekyll site on your computer with one Docker Compose file and no Ruby installation.]]></summary></entry><entry><title type="html">Sign your Git commits and get the Verified badge</title><link href="https://www.kunalnagar.in/blog/git-verified-commits/" rel="alternate" type="text/html" title="Sign your Git commits and get the Verified badge" /><published>2019-07-31T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/git-verified-commits</id><content type="html" xml:base="https://www.kunalnagar.in/blog/git-verified-commits/"><![CDATA[<p>Anyone can put your name and email on a commit. Git doesn’t check. Signing your commits proves they came from you, and GitHub shows a <strong>Verified</strong> badge next to them:</p>
 
 <p><img src="/assets/img/blog/git-verified-commits/verified-badge.webp" alt="Screenshot showing a verified badge next to commits on GitHub" width="955" height="237" style="--w: 955; --h: 237" loading="eager" /></p>
 
-<h2 id="add-a-gpg-key-to-your-account">Add a GPG key to your account</h2>
+<p>You can sign with an SSH key or a GPG key. If you already push over SSH, use that, because there’s nothing new to install. If you already have a GPG key, skip ahead to that section.</p>
 
-<p>You can use GPG to sign commits with your GPG key. For more information on GPG, go <a href="https://gnupg.org/">here</a>.</p>
+<h2 id="option-1-sign-with-an-ssh-key">Option 1: sign with an SSH key</h2>
 
-<p>For the sake of this article, we will be dealing with verified commits on GitHub. We will also assume that you have a GPG key.</p>
+<p>You need Git 2.34 or later. Tell Git to sign with SSH, and which key to use:</p>
 
-<p>GitHub uses <a href="https://www.openpgp.org/">OpenPGP</a> libraries to confirm that your locally signed commits and tags are cryptographically verifiable against a public key that you have added to your GitHub account.</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config <span class="nt">--global</span> gpg.format ssh
+git config <span class="nt">--global</span> user.signingkey ~/.ssh/id_ed25519.pub</code></pre></figure>
+
+<p>Then add the same public key to GitHub under <strong>Settings &gt; SSH and GPG keys &gt; New SSH key</strong>, and set the key type to <strong>Signing Key</strong>. Do this even if the key is already there for pushing. GitHub treats the two uses separately.</p>
+
+<h2 id="option-2-sign-with-a-gpg-key">Option 2: sign with a GPG key</h2>
+
+<p>This assumes you already have a <a href="https://gnupg.org/">GPG</a> key. Find its ID:</p>
+
+<figure class="highlight"><pre><code class="language-text" data-lang="text">$ gpg --list-secret-keys --keyid-format=long
+
+/home/kunal/.gnupg/pubring.kbx
+------------------------------
+sec   rsa4096/ABD83AC02AAC0953 2019-07-31 [SC] [expires: 2035-07-27]
+      xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+uid                 [ unknown] Kunal Nagar &lt;you@example.com&gt;
+ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 [E] [expires: 2035-07-27]</code></pre></figure>
+
+<p>The ID is the part after the slash on the <code class="language-plaintext highlighter-rouge">sec</code> line. Here it’s <code class="language-plaintext highlighter-rouge">ABD83AC02AAC0953</code>. Give it to Git:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config <span class="nt">--global</span> user.signingkey ABD83AC02AAC0953</code></pre></figure>
+
+<p>Then print the public key:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">gpg <span class="nt">--armor</span> <span class="nt">--export</span> ABD83AC02AAC0953</code></pre></figure>
+
+<p>Copy all of it and add it to GitHub under <strong>Settings &gt; SSH and GPG keys &gt; New GPG key</strong>:</p>
 
 <p><img src="/assets/img/blog/git-verified-commits/github-gpg-keys.webp" alt="Screenshot showing GPG keys section in GitHub settings" width="998" height="417" style="--w: 998; --h: 417" loading="lazy" /></p>
 
-<h2 id="tell-git-to-use-your-gpg-key">Tell Git to use your GPG key</h2>
+<h2 id="sign-a-commit">Sign a commit</h2>
 
-<p>After adding the public GPG key to your GitHub account, you need to tell <code class="language-plaintext highlighter-rouge">git</code> on your machine to use that key to sign commits. But first, let’s get a list of keys on your account using:</p>
+<p>Add <code class="language-plaintext highlighter-rouge">-S</code> when you commit:</p>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>gpg <span class="nt">--list-secret-keys</span> <span class="nt">--keyid-format</span> LONG
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git commit <span class="nt">-S</span> <span class="nt">-m</span> <span class="s2">"Testing signed commits"</span></code></pre></figure>
 
-/home/kunal/.gnupg/pubring.kbx
-<span class="nt">------------------------------</span>
-sec   rsa4096/ABD83AC02AAC0953 2019-07-31 <span class="o">[</span>SC] <span class="o">[</span>expires: 2035-07-27]
-      xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-uid                 <span class="o">[</span> unknown] Kunal Nagar &lt;you@example.com&gt;
-ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class="o">[</span>expires: 2035-07-27]</code></pre></figure>
+<p>You’ll forget to do that, so tell Git to sign everything instead:</p>
 
-<p>In the above example, my public key is <code class="language-plaintext highlighter-rouge">ABD83AC02AAC0953</code> and we’ll use that:</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config <span class="nt">--global</span> commit.gpgsign <span class="nb">true</span></code></pre></figure>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>git config <span class="nt">--global</span> user.signingkey ABD83AC02AAC0953</code></pre></figure>
+<p>Despite the name, this setting works for SSH keys too. If your key has a passphrase, you may be asked for it.</p>
 
-<h2 id="signing-your-commit">Signing your commit</h2>
+<p>Push the commit and look for the badge.</p>
 
-<p>When you’re ready to commit your work, just add the <code class="language-plaintext highlighter-rouge">-S</code> flag to your commit command:</p>
+<h2 id="if-it-says-unverified">If it says Unverified</h2>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>git commit <span class="nt">-m</span> <span class="nt">-S</span> <span class="s2">"Testing signed commits"</span></code></pre></figure>
+<p>Check the email first. The one in <code class="language-plaintext highlighter-rouge">git config user.email</code> has to be a verified email on your GitHub account. For GPG, it also has to match an email on the key.</p>
 
-<p>If your key has a passphrase, you’ll be asked to enter it now.</p>
-
-<p>That’s it! Push your commit and you can see the verified commit on your git hosting provider.</p>
-
-<h2 id="references">References</h2>
-
-<ul>
-  <li><a href="https://help.github.com/en/articles/managing-commit-signature-verification">Managing Commit Signature Verification (GitHub Knowledge Base)</a></li>
-</ul>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to sign commits using your GPG key]]></summary></entry><entry><title type="html">Export multiple Highcharts graphs as PDF</title><link href="https://www.kunalnagar.in/blog/highcharts-export-pdf/" rel="alternate" type="text/html" title="Export multiple Highcharts graphs as PDF" /><published>2019-04-18T00:00:00+00:00</published><updated>2019-04-18T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/highcharts-export-pdf</id><content type="html" xml:base="https://www.kunalnagar.in/blog/highcharts-export-pdf/"><![CDATA[<p>Most recently, I was tasked to convert a page containing multiple graphs to a single PDF without using server-side technologies. The graphs were rendered using Highcharts and the final PDF needed to have really good quality.</p>
-
-<h2 id="default-export">Default Export</h2>
-
-<p>By default, Highcharts has exporting functionality built in to the hamburger menu available on the top right of every graph. Of course, you need the <a href="https://www.highcharts.com/docs/export-module/export-module-overview">exporting module</a> to be included for that to show up.</p>
+<p>GitHub’s guide to <a href="https://docs.github.com/en/authentication/managing-commit-signature-verification">commit signature verification</a> has more on this, and GitLab and Bitbucket support signed commits as well.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Sign Git commits with an SSH or GPG key so GitHub shows them as Verified.]]></summary></entry><entry><title type="html">Export multiple Highcharts graphs to one PDF</title><link href="https://www.kunalnagar.in/blog/highcharts-export-pdf/" rel="alternate" type="text/html" title="Export multiple Highcharts graphs to one PDF" /><published>2019-04-18T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/highcharts-export-pdf</id><content type="html" xml:base="https://www.kunalnagar.in/blog/highcharts-export-pdf/"><![CDATA[<p>I once had to turn a page full of graphs into a single, good-quality PDF without using a server. The graphs were made with Highcharts, which can export to PDF, but only one graph at a time:</p>
 
 <p><img src="/assets/img/blog/highcharts-export-pdf/highcharts-export-menu.webp" alt="Highcharts area chart with the export menu open, listing PNG, JPEG, PDF and SVG downloads" width="828" height="422" style="--w: 828; --h: 422" loading="eager" /></p>
 
-<p>While it works pretty well out of the box, the problem is that you can only download one graph at a time. What if you need to add multiple graphs (like a dashboard) to a PDF?</p>
+<p>That’s no help if you have a dashboard. Here’s how to put all of them in one file.</p>
+
+<p class="note">My original solution from 2019 relied on Highcharts internals that have since changed. This version is shorter and works with Highcharts 13.</p>
+
+<h2 id="the-idea">The idea</h2>
+
+<ol>
+  <li>Ask Highcharts for each chart as an SVG</li>
+  <li>Draw that SVG onto a canvas and save it as a PNG</li>
+  <li>Add each PNG to its own page in the PDF</li>
+</ol>
+
+<p>Everything happens in the browser, so your chart data never leaves it.</p>
 
 <h2 id="setup">Setup</h2>
 
-<p>You’ll need the following libraries:</p>
+<p>You need Highcharts, its exporting module and <a href="https://github.com/parallax/jsPDF">jsPDF</a>:</p>
 
-<ul>
-  <li>Highcharts - Core</li>
-  <li>Highcharts - Exporting Plugin</li>
-  <li>Highcharts - Offline Exporting Plugin</li>
-  <li>jsPDF</li>
-</ul>
+<figure class="highlight"><pre><code class="language-html" data-lang="html"><span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/highcharts@13/highcharts.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/highcharts@13/modules/exporting.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/jspdf@4/dist/jspdf.umd.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span></code></pre></figure>
 
-<figure class="highlight"><pre><code class="language-html" data-lang="html"><span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://code.highcharts.com/highcharts.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://code.highcharts.com/modules/exporting.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://code.highcharts.com/modules/offline-exporting.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span></code></pre></figure>
+<h2 id="turn-a-chart-into-an-image">Turn a chart into an image</h2>
 
-<p><strong>Note:</strong> If you want offline exporting and don’t want to send graph data to Highsoft’s servers (for privacy reasons), yo need to add the following option to the Highcharts graph options:</p>
+<p>The exporting module adds a <code class="language-plaintext highlighter-rouge">getSVG</code> method to every chart. You can pass it a size, so the exported version doesn’t depend on how wide the browser window is:</p>
 
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">exporting</span><span class="p">:</span> <span class="p">{</span>
-  <span class="nl">enabled</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-  <span class="nx">fallbackToExportServer</span><span class="p">:</span> <span class="kc">false</span>
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="k">async</span> <span class="kd">function</span> <span class="nf">chartToPng</span><span class="p">(</span><span class="nx">chart</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">,</span> <span class="nx">scale</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">svg</span> <span class="o">=</span> <span class="nx">chart</span><span class="p">.</span><span class="nf">getSVG</span><span class="p">({</span> <span class="na">chart</span><span class="p">:</span> <span class="p">{</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span> <span class="p">}</span> <span class="p">});</span>
+  <span class="kd">const</span> <span class="nx">url</span> <span class="o">=</span> <span class="nx">URL</span><span class="p">.</span><span class="nf">createObjectURL</span><span class="p">(</span><span class="k">new</span> <span class="nc">Blob</span><span class="p">([</span><span class="nx">svg</span><span class="p">],</span> <span class="p">{</span> <span class="na">type</span><span class="p">:</span> <span class="dl">'</span><span class="s1">image/svg+xml</span><span class="dl">'</span> <span class="p">}));</span>
+
+  <span class="kd">const</span> <span class="nx">image</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Image</span><span class="p">();</span>
+  <span class="nx">image</span><span class="p">.</span><span class="nx">src</span> <span class="o">=</span> <span class="nx">url</span><span class="p">;</span>
+  <span class="k">await</span> <span class="nx">image</span><span class="p">.</span><span class="nf">decode</span><span class="p">();</span>
+
+  <span class="kd">const</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">createElement</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="nx">canvas</span><span class="p">.</span><span class="nx">width</span> <span class="o">=</span> <span class="nx">width</span> <span class="o">*</span> <span class="nx">scale</span><span class="p">;</span>
+  <span class="nx">canvas</span><span class="p">.</span><span class="nx">height</span> <span class="o">=</span> <span class="nx">height</span> <span class="o">*</span> <span class="nx">scale</span><span class="p">;</span>
+  <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">).</span><span class="nf">drawImage</span><span class="p">(</span><span class="nx">image</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">canvas</span><span class="p">.</span><span class="nx">width</span><span class="p">,</span> <span class="nx">canvas</span><span class="p">.</span><span class="nx">height</span><span class="p">);</span>
+
+  <span class="nx">URL</span><span class="p">.</span><span class="nf">revokeObjectURL</span><span class="p">(</span><span class="nx">url</span><span class="p">);</span>
+  <span class="k">return</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">toDataURL</span><span class="p">(</span><span class="dl">'</span><span class="s1">image/png</span><span class="dl">'</span><span class="p">);</span>
 <span class="p">}</span></code></pre></figure>
 
-<h2 id="adding-graphs-to-pdf">Adding graphs to PDF</h2>
+<p><code class="language-plaintext highlighter-rouge">scale</code> controls the quality. At <code class="language-plaintext highlighter-rouge">1</code> the charts look blurry when printed. At <code class="language-plaintext highlighter-rouge">3</code> they’re sharp.</p>
 
-<p>The way this works is that we need to export the Highcharts graph as an image and then slap it on the PDF. After a lot of testing, I’ve come to a conclusion that exporting a chart as SVG on the PDF gives best results and quality.</p>
+<h2 id="build-the-pdf">Build the PDF</h2>
 
-<p>In this example, we’ll be using two charts - one scatter and one pie chart. Let’s assume that their respective Highchart objects are <code class="language-plaintext highlighter-rouge">chart1</code> and <code class="language-plaintext highlighter-rouge">chart2</code></p>
+<p>Loop over the charts and give each one a page:</p>
 
-<p>We will also need an instance of jsPDF:</p>
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="k">async</span> <span class="kd">function</span> <span class="nf">exportCharts</span><span class="p">(</span><span class="nx">charts</span><span class="p">,</span> <span class="nx">fileName</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">width</span> <span class="o">=</span> <span class="mi">800</span><span class="p">;</span>
+  <span class="kd">const</span> <span class="nx">height</span> <span class="o">=</span> <span class="mi">500</span><span class="p">;</span>
 
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">pdf</span> <span class="o">=</span> <span class="k">new</span> <span class="nf">jsPDF</span><span class="p">(</span><span class="dl">'</span><span class="s1">p</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">mm</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1400</span><span class="p">]);</span></code></pre></figure>
+  <span class="kd">const</span> <span class="nx">pdf</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">jspdf</span><span class="p">.</span><span class="nf">jsPDF</span><span class="p">({</span>
+    <span class="na">orientation</span><span class="p">:</span> <span class="dl">'</span><span class="s1">landscape</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">unit</span><span class="p">:</span> <span class="dl">'</span><span class="s1">px</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">format</span><span class="p">:</span> <span class="p">[</span><span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">],</span>
+    <span class="na">hotfixes</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">px_scaling</span><span class="dl">'</span><span class="p">],</span>
+    <span class="na">compress</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+  <span class="p">});</span>
 
-<p>If you look at the Highcharts API, it has a method called <a href="https://api.highcharts.com/class-reference/Highcharts.Chart#exportChartLocal"><code class="language-plaintext highlighter-rouge">exportChartLocal</code></a> that allows you to export a chart in a specific format (JPEG, PNG, SVG and PDF). The problem is that calling the method triggers a download popup in the browser. We don’t really want that - instead we want the <code class="language-plaintext highlighter-rouge">dataURL</code> (a base64 encoded string) of the image that we can put on the PDF using <a href="http://raw.githack.com/MrRio/jsPDF/master/docs/module-addImage.html"><code class="language-plaintext highlighter-rouge">addImage</code></a>.</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">chart1</span><span class="p">.</span><span class="nf">exportChartLocal</span><span class="p">(</span><span class="dl">'</span><span class="s1">image/svg+xml</span><span class="dl">'</span><span class="p">);</span>
-<span class="nx">chart2</span><span class="p">.</span><span class="nf">exportChartLocal</span><span class="p">(</span><span class="dl">'</span><span class="s1">image/svg+xml</span><span class="dl">'</span><span class="p">);</span></code></pre></figure>
-
-<p>To stop the download popup and get the <code class="language-plaintext highlighter-rouge">dataURL</code>, we need to hook into the <code class="language-plaintext highlighter-rouge">downloadURL</code> method on the base Highcharts object that will give us the <code class="language-plaintext highlighter-rouge">dataURL</code> and the <code class="language-plaintext highlighter-rouge">filename</code> of the image.</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nx">Highcharts</span><span class="p">.</span><span class="nx">downloadURL</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">dataURL</span><span class="p">,</span> <span class="nx">filename</span><span class="p">)</span> <span class="p">{</span>
-  <span class="nx">pdf</span><span class="p">.</span><span class="nf">addImage</span><span class="p">(</span><span class="nx">dataURL</span><span class="p">,</span> <span class="dl">'</span><span class="s1">SVG</span><span class="dl">'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
-<span class="p">};</span></code></pre></figure>
-
-<p>Yet another problem here is that there is no callback to the <code class="language-plaintext highlighter-rouge">exportChartLocal</code> method so we’ll have to use a counter and an array to store the dataURLs in an array.</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">counter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-<span class="kd">var</span> <span class="nx">imageURLs</span> <span class="o">=</span> <span class="p">[];</span>
-<span class="nx">Highcharts</span><span class="p">.</span><span class="nx">downloadURL</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">dataURL</span><span class="p">,</span> <span class="nx">filename</span><span class="p">)</span> <span class="p">{</span>
-  <span class="nx">imageURLs</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">dataURL</span><span class="p">);</span>
-  <span class="nx">counter</span><span class="o">++</span><span class="p">;</span>
-<span class="p">};</span></code></pre></figure>
-
-<p>To check if all the dataURLs are added to the array, we need to poll continuously. Once the array is prepared, we loop over it and add the image URLs to the PDF:</p>
-
-<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">var</span> <span class="nx">interval</span> <span class="o">=</span> <span class="nf">setInterval</span><span class="p">(</span><span class="kd">function</span><span class="p">()</span> <span class="p">{</span>
-  <span class="k">if</span><span class="p">(</span><span class="nx">counter</span> <span class="o">===</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nf">clearInterval</span><span class="p">(</span><span class="nx">interval</span><span class="p">);</span>
-    <span class="nx">imageURLs</span><span class="p">.</span><span class="nf">forEach</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">img</span><span class="p">)</span> <span class="p">{</span>
-      <span class="nx">pdf</span><span class="p">.</span><span class="nf">addImage</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="dl">'</span><span class="s1">SVG</span><span class="dl">'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
-      <span class="nx">pdf</span><span class="p">.</span><span class="nf">addPage</span><span class="p">();</span>
-    <span class="p">});</span>
-    <span class="nx">pdf</span><span class="p">.</span><span class="nf">save</span><span class="p">(</span><span class="dl">'</span><span class="s1">test.pdf</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">index</span><span class="p">,</span> <span class="nx">chart</span><span class="p">]</span> <span class="k">of</span> <span class="nx">charts</span><span class="p">.</span><span class="nf">entries</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">index</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">pdf</span><span class="p">.</span><span class="nf">addPage</span><span class="p">([</span><span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">],</span> <span class="dl">'</span><span class="s1">landscape</span><span class="dl">'</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="kd">const</span> <span class="nx">png</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">chartToPng</span><span class="p">(</span><span class="nx">chart</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+    <span class="nx">pdf</span><span class="p">.</span><span class="nf">addImage</span><span class="p">(</span><span class="nx">png</span><span class="p">,</span> <span class="dl">'</span><span class="s1">PNG</span><span class="dl">'</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">);</span>
   <span class="p">}</span>
-<span class="p">},</span> <span class="mi">100</span><span class="p">);</span></code></pre></figure>
 
-<p>And it’s done!</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to export multiple Highcharts graphs to a PDF]]></summary></entry><entry><title type="html">encrypt0r - Encrypt and Decrypt files using a Passphrase</title><link href="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/" rel="alternate" type="text/html" title="encrypt0r - Encrypt and Decrypt files using a Passphrase" /><published>2019-04-08T00:00:00+00:00</published><updated>2019-04-08T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase</id><content type="html" xml:base="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/"><![CDATA[<p>Sometimes you just need a quick way to encrypt files securely using a passphrase. Not all operating systems have this functionality, especially Windows.</p>
+  <span class="nx">pdf</span><span class="p">.</span><span class="nf">save</span><span class="p">(</span><span class="nx">fileName</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
 
-<p>encrypt0r provides a simple drag and drop interface to encrypt/decrypt your files using a password.</p>
-
-<h2 id="technologies">Technologies</h2>
-
-<p>encrypt0r is built on the latest technologies and available for all operating systems:</p>
+<p>Two of those options are easy to miss:</p>
 
 <ul>
-  <li><a href="https://electronjs.org/">Electron</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r">Open Source</a></li>
+  <li><code class="language-plaintext highlighter-rouge">compress</code> keeps the file size down. Without it, a test PDF with two charts came to 21 MB.</li>
+  <li><code class="language-plaintext highlighter-rouge">hotfixes: ['px_scaling']</code> makes jsPDF treat pixels correctly. It’s off by default to avoid breaking older code.</li>
 </ul>
+
+<h2 id="use-it">Use it</h2>
+
+<p>Highcharts keeps a list of every chart on the page, so a button to export all of them is short:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="nb">document</span><span class="p">.</span><span class="nf">querySelector</span><span class="p">(</span><span class="dl">'</span><span class="s1">#export</span><span class="dl">'</span><span class="p">).</span><span class="nf">addEventListener</span><span class="p">(</span><span class="dl">'</span><span class="s1">click</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="c1">// Destroyed charts leave gaps in the list, so filter those out</span>
+  <span class="kd">const</span> <span class="nx">charts</span> <span class="o">=</span> <span class="nx">Highcharts</span><span class="p">.</span><span class="nx">charts</span><span class="p">.</span><span class="nf">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">);</span>
+  <span class="nf">exportCharts</span><span class="p">(</span><span class="nx">charts</span><span class="p">,</span> <span class="dl">'</span><span class="s1">dashboard.pdf</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">});</span></code></pre></figure>
+
+<p>To export only some charts, or change their order, pass your own array instead.</p>
+
+<h2 id="what-about-vector-graphics">What about vector graphics?</h2>
+
+<p>The charts in this PDF are images, so you can’t select the text in them. <a href="https://github.com/yWorks/svg2pdf.js">svg2pdf.js</a> can keep everything as vectors, but with Highcharts 13 the titles and labels go missing from its output. A high <code class="language-plaintext highlighter-rouge">scale</code> is the safer choice for now.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Put several Highcharts graphs into a single PDF in the browser, with no server involved.]]></summary></entry><entry><title type="html">encrypt0r: encrypt and decrypt files with a passphrase</title><link href="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/" rel="alternate" type="text/html" title="encrypt0r: encrypt and decrypt files with a passphrase" /><published>2019-04-08T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase</id><content type="html" xml:base="https://www.kunalnagar.in/blog/encryptor-encrypt-decrypt-files-passphrase/"><![CDATA[<p>Sometimes you need a quick way to lock a file with a passphrase, and your operating system doesn’t make that easy. encrypt0r is a small desktop app that does it: drag in a file, type a passphrase and you get an encrypted copy. Do the same in reverse to get your file back.</p>
+
+<p><img src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" style="--w: 602; --h: 322" loading="eager" /></p>
+
+<p>It’s free and <a href="https://github.com/kunalnagar/encrypt0r">open source</a>. I started it to explore <a href="https://www.electronjs.org/">Electron</a> and learn about cryptography.</p>
 
 <h2 id="download">Download</h2>
 
-<p>Here are direct links to download for your preferred platform:</p>
-
 <ul>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac.zip">Apple Mac</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac-m1.zip">Apple Mac M1</a> [New]</li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-deb.zip">Linux x64 Debian</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-x64.zip">Linux x64 Source</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x86.zip">Windows x86</a></li>
-  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x64.zip">Windows x64</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac-m1.zip">Mac (Apple silicon)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac.zip">Mac (Intel)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x64.zip">Windows (64-bit)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x86.zip">Windows (32-bit)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-deb.zip">Linux (Debian package)</a></li>
+  <li><a href="https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-x64.zip">Linux (64-bit)</a></li>
 </ul>
 
-<h2 id="signing">Signing</h2>
+<p>These links always point to the latest release.</p>
 
-<p>If you download the app on Mac/Windows, you will get an untrusted developer warning. This is because the app is not signed by the developer (aka me). Signing an app requires a Signing Certificate that costs hundreds of dollars per year.</p>
+<h2 id="why-does-my-computer-warn-me-about-it">Why does my computer warn me about it?</h2>
 
-<p><strong>Note:</strong> It is absolutely safe to run the app on Mac/Windows.</p>
+<p>Mac and Windows show an “untrusted developer” warning because the app isn’t signed. Signing needs a certificate that costs hundreds of dollars a year. If you’d rather not take my word for it, the source is there to read and build yourself.</p>
 
-<h2 id="screenshot">Screenshot</h2>
+<h2 id="how-it-works">How it works</h2>
 
-<p><img src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" style="--w: 602; --h: 322" loading="lazy" /></p>
+<p>encrypt0r compresses your file and encrypts it with AES-256. The key comes from your passphrase, which has two consequences:</p>
 
-<h2 id="bugscontribute">Bugs/Contribute</h2>
+<ul>
+  <li><strong>Use a long passphrase.</strong> A short one can be guessed, however strong the encryption is.</li>
+  <li><strong>Don’t lose it.</strong> Nobody can recover the file without it, including me.</li>
+</ul>
 
-<p>Found a problem? Have improvements? Create a new <a href="https://github.com/kunalnagar/encrypt0r/issues">issue</a></p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Learn how to encrypt and decrypt files with a passphrase using encrypt0r]]></summary></entry><entry><title type="html">Car Hypothecation Removal Process</title><link href="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/" rel="alternate" type="text/html" title="Car Hypothecation Removal Process" /><published>2019-03-14T00:00:00+00:00</published><updated>2019-03-14T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/car-hypothecation-removal-process</id><content type="html" xml:base="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/"><![CDATA[<p>This post describes the process for hypothecation removal for a 4-wheeler. The process may be slightly different for a 2-wheeler.</p>
+<p>This began as a learning project and hasn’t had a security audit. For highly sensitive files, use a tool that has.</p>
+
+<h2 id="found-a-problem">Found a problem?</h2>
+
+<p>Bug reports and ideas are welcome. <a href="https://github.com/kunalnagar/encrypt0r/issues">Open an issue</a> on GitHub.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[A free, open source desktop app for Mac, Windows and Linux that encrypts files with a passphrase.]]></summary></entry><entry><title type="html">How to remove hypothecation from your car after paying off the loan</title><link href="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/" rel="alternate" type="text/html" title="How to remove hypothecation from your car after paying off the loan" /><published>2019-03-14T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/car-hypothecation-removal-process</id><content type="html" xml:base="https://www.kunalnagar.in/blog/car-hypothecation-removal-process/"><![CDATA[<p>If you bought your car with a loan, the bank’s name is on your Registration Certificate (RC). Paying off the loan doesn’t remove it. You have to ask the Regional Transport Office (RTO), and that’s a process.</p>
+
+<p>This is how I did it for a car in Bangalore with an HDFC loan. It may differ a little for a two-wheeler, another bank or another RTO.</p>
+
+<p class="note">I did this in early 2019. Fees, forms and the website may have changed since, so check with your bank and RTO before you go.</p>
 
 <h2 id="what-is-hypothecation">What is hypothecation?</h2>
 
-<p><strong>The internet says this:</strong> Hypothecation occurs when an asset is pledged as collateral to secure a loan, without giving up title, possession or ownership rights, such as income generated by the asset. However, the lender can seize the asset if the terms of the agreement are not met.</p>
+<p>It means the thing you bought with a loan is the bank’s security until you’ve paid it back. You get to use it, but the bank has a claim on it. Miss your payments and the mean bank can take it away.</p>
 
-<p>It basically means that when you buy things on a loan, you get to play with those things but they’re technically not yours. And you better pay the EMIs on time or else the mean bank will take it away.</p>
+<p>The whole process has three parts:</p>
 
-<p>Before we get into the Hypothecation Removal process, we need to foreclose the loan on your car. If you’ve already done so, you can skip the next section.</p>
+<ol>
+  <li>Close the loan and collect the bank’s documents</li>
+  <li>Apply online and pay the fee</li>
+  <li>Submit a file at the RTO</li>
+</ol>
 
-<h2 id="loan-foreclosure">Loan foreclosure</h2>
+<p>If your loan is already closed and you have the documents, skip to <a href="#part-2-apply-online">part 2</a>.</p>
 
-<p>I bought my car on a loan that was financed by HDFC. If you’re going through the Hypothecation Removal process, it is assumed that you have foreclosed your loan. I was living in Bangalore and HDFC Bank has two (yes, just two) loan department branches for the entire of Bangalore.</p>
+<h2 id="part-1-close-the-loan">Part 1: Close the loan</h2>
 
-<p><strong>Note:</strong> For those of you who don’t know, loans are handled by loan department branches. If you go to a regular HDFC bank branch, they’ll not be able to help you out and will directly tell you to visit a loan branch.</p>
+<p>HDFC handles loans at special loan branches, and all of Bangalore had just two. A regular branch can’t help you. I went to the one on <a href="https://www.google.com/maps/search/?api=1&amp;query=HDFC+Bank+Maruthi+Mansion+CMH+Road+Bengaluru">CMH Road</a>.</p>
 
-<p>The one I visited was on <a href="https://goo.gl/maps/dDAxnikAUG42">CMH Road</a>. Here are a few tips for visiting this branch:</p>
+<h3 id="before-you-go">Before you go</h3>
 
 <ul>
-  <li>There is no parking, but you can park anywhere on <a href="https://www.google.com/maps/dir/12.977557,77.637256/HDFC+Bank,+548%2FD,+Maruthi+Mansion,+Chinmaya+Mission+Hospital+Rd,+Hoysala+Nagar,+Indiranagar,+Bengaluru,+Karnataka+560038/@12.9775688,77.6371918,19z/data=!4m9!4m8!1m0!1m5!1m1!1s0x3bae16a4846628d3:0x73c439b206b2295b!2m2!1d77.6367715!2d12.9780695!3e0">9th A Main Road</a>.</li>
-  <li>The rush is INSANE every single day (usually 3-4 hours waiting, they have a token system)</li>
-  <li>Try to go early in the morning on weekdays - it opens up at 9am and people usually start queuing up at 8:30am</li>
-  <li>If you’re going on a Saturday, pack a bag and some lunch, and possibly dinner as well</li>
+  <li><strong>Go early on a weekday.</strong> It opened at 9, and people started queuing at 8:30.</li>
+  <li><strong>Expect to wait.</strong> The rush was INSANE every single day, usually three to four hours with a token system.</li>
+  <li><strong>If you go on a Saturday,</strong> pack lunch. Possibly dinner as well.</li>
+  <li><strong>There’s no parking.</strong> I’d try 9th A Main Road nearby.</li>
 </ul>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-branch-queue.webp" alt="People waiting in rows of chairs at the bank, facing a token number display" width="901" height="1600" style="--w: 901; --h: 1600" loading="lazy" /></p>
 
-<h3 id="gathering-documents">Gathering documents</h3>
-
-<p>Before you visit the branch, you need to get the following documents in order:</p>
+<h3 id="what-to-take">What to take</h3>
 
 <ul>
-  <li>
-    <p><strong>Loan documents</strong> - I just took a printout of the <em>Loan Welcome letter</em> and the <em>Loan Repayment Schedule</em>. These were emailed to me at the time of purchasing the car. You can also get these from your HDFC Bank Dashboard.
-<br /><br /><strong>Note:</strong> If you don’t own an HDFC Bank account (like me), you can create an account online and don’t need to visit the branch. Go to the HDFC Bank Website and create an account using your <em>Loan Account Number</em> and an <em>OTP</em> will be sent to your mobile.
-<br /><br />Once your account has been created, all your loan documents will be accessible from the Dashboard.</p>
-  </li>
-  <li><strong>ID proof</strong> - I carried my Aadhar Card Original + 2 copies</li>
-  <li><strong>PAN card</strong> - Original + 2 copies</li>
-  <li><strong>Cheque book</strong> - I used a cheque to foreclose my loan. Again, if you already have an account with the HDFC Bank, you probably won’t need this.</li>
-  <li><strong>Car Insurance</strong> - for safety</li>
-  <li><em><strong>A fucking pen</strong></em> - the people there yell and look at you weird if you don’t have a pen. Always carry a god damn pen. Blue.</li>
-  <li>I don’t remember if I carried photos or not, but just keep 2 passport size photos handy in case the person on the other side of the counter flips their lid</li>
+  <li><strong>Loan documents:</strong> the Loan Welcome Letter and the Loan Repayment Schedule. They’re emailed to you when you take the loan. You can also download them from HDFC’s website, where you can create a login with your loan account number even if you don’t bank with them.</li>
+  <li><strong>ID proof:</strong> the original and two copies (I used my Aadhaar card)</li>
+  <li><strong>PAN card:</strong> the original and two copies</li>
+  <li><strong>A cheque book,</strong> if you’re paying by cheque like I did</li>
+  <li><strong>Car insurance,</strong> to be safe</li>
+  <li><strong>Two passport-size photos,</strong> in case the person at the counter flips their lid</li>
+  <li><strong>A pen.</strong> A blue one. People there will yell at you if you don’t have one. Always carry a pen.</li>
 </ul>
 
-<h3 id="visiting-the-branch">Visiting the branch</h3>
+<h3 id="at-the-branch">At the branch</h3>
 
-<p>Once you visit the branch, you’ll meet a guard at the gate entrance. This guy is the boss - you don’t wanna mess with him. He’ll have a bunch of forms - tell him you need to foreclose your loan. He’ll give you a form and write the token number on top.</p>
+<p>There’s a guard at the gate. This guy is the boss, and you don’t want to mess with him. Tell him you want to foreclose your loan. He’ll give you a form with a token number on it.</p>
 
-<p>Then you go inside the branch, take a seat, fill up the form and wait for your token to be called out.</p>
+<p>Fill it in, take a seat and wait for your token. The part at the counter takes about five minutes: they check your documents and ask how you want to pay.</p>
 
-<p>When your token is called out, you go to the respective counter, and follow the instructions of the staff. They’ll basically see your documents and ask your preferred method of foreclosing the loan. This process hardly takes 5 minutes.</p>
+<p>If a monthly payment goes out while this is happening, don’t worry. The bank refunds it within a few days.</p>
 
-<p><strong>Note:</strong> If your EMI is coming up and it gets deducted from your bank account during this process, the amount will automatically be refunded to your bank account within a few days.</p>
-
-<p>Anyway, once everything looks okay, they’ll give you an acknowledgement that looks like the following:</p>
+<p>You’ll leave with an acknowledgement like this:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-pay-in-slip.webp" alt="Stamped HDFC Bank retail loans pay-in slip, customer copy" width="815" height="446" style="--w: 815; --h: 446" loading="lazy" /></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-prepayment-letter.webp" alt="HDFC Bank letter listing the loan prepayment amounts and terms" width="1132" height="1600" style="--w: 1132; --h: 1600" loading="lazy" /></p>
 
-<p>Also, the following documents will be dispatched to the address on your loan account. You will also get regular updates on your mobile:</p>
+<h3 id="what-comes-in-the-post">What comes in the post</h3>
 
-<ul>
-  <li>Loan Foreclosure Letter</li>
-</ul>
+<p>The bank then sends three documents to the address on your loan account.</p>
+
+<p><strong>A loan closure letter:</strong></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/loan-closure-letter.webp" alt="HDFC Bank loan closure letter confirming the loan is fully repaid" width="1138" height="1600" style="--w: 1138; --h: 1600" loading="lazy" /></p>
 
-<ul>
-  <li>Form 35 - 2 copies</li>
-</ul>
+<p><strong>Two copies of Form 35:</strong></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/form-35-blank.webp" alt="Two copies of Form 35, the notice of termination of hypothecation, stamped by HDFC Bank" width="1126" height="1600" style="--w: 1126; --h: 1600" loading="lazy" /></p>
 
-<ul>
-  <li>HDFC Bank NOC - 2 copies (one for RTO, one for your insurance company)</li>
-</ul>
+<p><strong>Two copies of the No Objection Certificate (NOC),</strong> one for the RTO and one for your insurance company:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/bank-noc.webp" alt="Two HDFC Bank No Objection Certificates, one addressed to the RTO and one to the insurance company, each valid for three months" width="1133" height="1600" style="--w: 1133; --h: 1600" loading="lazy" /></p>
 
-<p><strong>Note:</strong> My address had a typo and I didn’t realize it until I got a message that my documents have been returned to the bank. In such cases, you have two options:</p>
+<p><strong>The NOC is only valid for three months.</strong> A new one cost Rs. 500, so don’t sit on it.</p>
 
-<ul>
-  <li>Visit a regular branch with an Address Proof and get your address changed</li>
-  <li>Visit the loan department branch and collect the documents in person (I did this)</li>
-</ul>
+<p>Check your address before all this starts. Mine had a typo, and my documents went back to the bank. If that happens, you can either update your address at a regular branch or collect the documents from the loan branch yourself. I collected them.</p>
 
-<p><u><b>Please note that the validitiy of the NOC is 3 months from the date of issue. If you want another NOC, the cost is Rs. 500/-</b></u></p>
+<h2 id="part-2-apply-online">Part 2: Apply online</h2>
 
-<h2 id="hypothecation-removal">Hypothecation Removal</h2>
+<p>My car was registered at the Koramangala RTO (KA-01), which uses the government’s Vahan system. You have to apply and pay online BEFORE you visit. The RTO has a cash counter, but it won’t help you with this.</p>
 
-<p>At this point, you should have received a confirmation message on your mobile that the loan has been foreclosed. You should also have the documents from the bank. Now, you’re all set to follow the Hypothecation Removal procedure.</p>
+<ol>
+  <li>Go to the <a href="https://parivahan.gov.in/">Parivahan website</a> and find the online services for vehicles</li>
+  <li>Enter your vehicle number and choose the option to remove hypothecation</li>
+  <li>Enter your car’s details, such as the chassis number, and confirm your mobile number with the code they send</li>
+  <li>Fill in the form. Keep your insurance details handy.</li>
+  <li>Pay the fee, which was Rs. 200</li>
+</ol>
 
-<p>My car was registered at the <a href="https://goo.gl/maps/SiCcHXgGNom">Koramangala RTO (KA01)</a>. This RTO has upgraded to the new <a href="https://parivahan.gov.in/parivahan/">Vahan system</a>.</p>
-
-<p><strong>Note (Important):</strong> In this sysytem, you need to generate an online application and pay the required amount BEFORE anything can happen at the RTO. There is a cash counter at the RTO but they don’t give a fuck there.</p>
-
-<h3 id="generate-an-application-for-hypothecation-removal">Generate an application for Hypothecation Removal</h3>
-
-<p>Please follow these steps:</p>
-
-<ul>
-  <li>Visit <a href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml">this page</a> and enter your vehicle number</li>
-  <li>Select the option for Hypothecation Removal</li>
-  <li>Enter the required details about your car (Chassis number etc), your mobile number and an OTP will be sent for you to validate</li>
-  <li>Once everything looks good, you will be presented with a form to fill out. You’ll also need your insurance details.</li>
-  <li>Fill out the form, make the payment (Rs. 200/-) and you’ll get an application receipt that looks like the following:</li>
-</ul>
+<p>You’ll get a receipt like this:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/e-fee-receipt.webp" alt="Transport Department e-fee receipt showing Rs. 200 paid for hypothecation termination" width="1600" height="1236" style="--w: 1600; --h: 1236" loading="lazy" /></p>
 
-<p>You’ll also get a confirmation on your mobile with the application number. Keep this number handy (I usually screenshot such messages) as you will need it later to check the status of your application online.</p>
+<p>You’ll also get an SMS with your application number. Take a screenshot, because you need the number to track your application later.</p>
 
-<h3 id="gathering-documents-1">Gathering Documents</h3>
+<h2 id="part-3-go-to-the-rto">Part 3: Go to the RTO</h2>
 
-<p>Here are the documents required before you visit the RTO:</p>
+<p>This is by far the most confusing part, so take it one step at a time.</p>
 
-<ul>
-  <li>Application Receipt from the Vahan Portal</li>
-  <li>Loan Foreclosure Letter (usually not required, but safe to carry)</li>
-  <li>Bank NOC and Form 35</li>
-  <li>Original RC</li>
-  <li>Valid Insurance Copy (1 nos.)</li>
-  <li>Valid PUC (Pollution Check) Copy (1 nos.)</li>
-  <li>PAN Card Copy (1 nos., usually not required but safe to carry)</li>
-</ul>
-
-<p>It’s a good idea to always carry some sort of ID proof every time, so I also carried my Aadhar Card.</p>
-
-<h3 id="visiting-the-rto">Visiting the RTO</h3>
-
-<p>This is by far the most confusing part of the process. So follow it line by line and you shouldn’t have any issues. If you’re from a different state or even a different RTO in Bangalore, the process may slightly differ for you. Please do your own research.</p>
-
-<p><strong>The Koramangala RTO is on the second floor and you need to visit room 11 for this process.</strong></p>
-
-<p>Before going to the RTO, you need to do a few things. Find a stationery shop around the RTO and get the following things:</p>
+<h3 id="documents-to-take">Documents to take</h3>
 
 <ul>
-  <li>A file with a hole on the top left</li>
+  <li>The application receipt from part 2</li>
+  <li>The bank’s NOC and Form 35</li>
+  <li>Your original RC</li>
+  <li>A copy of your insurance</li>
+  <li>A copy of your Pollution Under Control (PUC) certificate</li>
+  <li>ID proof</li>
+  <li>The loan closure letter and a copy of your PAN card. They usually don’t ask for these, but take them anyway.</li>
 </ul>
+
+<h3 id="things-to-buy">Things to buy</h3>
+
+<p>Find a stationery shop near the RTO and get these:</p>
+
+<p><strong>A file with a hole in the top left corner</strong></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/file-with-hole.webp" alt="Brown card file with a hole punched in the top left corner" width="1600" height="1095" style="--w: 1600; --h: 1095" loading="lazy" /></p>
 
-<ul>
-  <li>Thread</li>
-</ul>
+<p><strong>Thread</strong></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/file-thread.webp" alt="Red and white thread with a metal tag at each end" width="1600" height="1200" style="--w: 1600; --h: 1200" loading="lazy" /></p>
 
-<ul>
-  <li>Plastic cover</li>
-</ul>
+<p><strong>A plastic cover</strong></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/plastic-cover.webp" alt="Small clear plastic zip bag" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
-<ul>
-  <li>Postal Cover with Rs. 18/- worth of stamps already pasted on it</li>
-</ul>
+<p><strong>A postal cover with Rs. 18 of stamps on it</strong></p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/postal-cover-stamps.webp" alt="Postal cover with one Rs. 10 stamp and two Rs. 4 stamps" width="1600" height="1200" style="--w: 1600; --h: 1200" loading="lazy" /></p>
 
-<h3 id="preparing-the-file-for-submission">Preparing the file for submission</h3>
+<h3 id="put-the-file-together">Put the file together</h3>
 
-<p>You will use the items your purchased from the stationery shop to prepare the file for submission.</p>
+<p>At Koramangala, go to room 11 on the second floor. One of the staff there helped me through this step by step. He was also probably the only one without an attitude problem. A huge thanks to him!</p>
 
-<p><strong>Note:</strong> At the Koramangala RTO, one of the staff members helped me through the entire process - step by step. He was also probably the only one there who didn’t have an attitude problem. So, a huge thanks to him!</p>
-
-<ul>
-  <li>First, fill up the Form 35 copies with the RTO name and the dates as shown below. For me, I was asked to put <strong>Central Bangalore</strong>, you may need to ask the concerned person in the RTO what to put there.</li>
-</ul>
+<p>First, fill in both copies of Form 35 with the RTO’s name and the dates. I was told to write <strong>Central Bangalore</strong>. Ask what to write at yours.</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/form-35-filled.jpg" alt="Two copies of Form 35 with Central Bangalore written in as the registering authority" width="1200" height="1600" style="--w: 1200; --h: 1600" loading="lazy" /></p>
 
-<ul>
-  <li>
-    <p>Put your original RC in the plastic cover</p>
-  </li>
-  <li>
-    <p>Write your name, address, mobile number and car registration number on the postal cover</p>
-  </li>
-</ul>
+<p>Then put your original RC in the plastic cover, and write your name, address, mobile number and registration number on the postal cover:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/postal-cover-and-rc.webp" alt="Registration card in a plastic cover next to a stamped postal cover with a handwritten name, address, mobile and registration number" width="1280" height="960" style="--w: 1280; --h: 960" loading="lazy" /></p>
 
-<p>Once you have all of these documents, you can now prepare the file. Put them in the following order (confirm first with the concerned person):</p>
+<p>Put everything in this order, but check with the staff first:</p>
 
-<ul>
-  <li>Application Receipt</li>
+<ol>
+  <li>Application receipt</li>
   <li>NOC</li>
   <li>Form 35</li>
   <li>Insurance</li>
-  <li>PUC</li>
-  <li>RC Card Packet</li>
-  <li>Postal Cover</li>
-</ul>
+  <li>PUC certificate</li>
+  <li>RC in its plastic cover</li>
+  <li>Postal cover</li>
+</ol>
 
-<p>…and tie them all together in the file using the thread. To pierce through them use the sharp end of the thread you bought.</p>
+<p>Tie it all into the file with the thread. The sharp end goes through the paper.</p>
 
-<h3 id="submission-of-file">Submission of file</h3>
+<h3 id="submit-it">Submit it</h3>
 
-<p>Your file is ready. Get it reviewed by the concerned person - he will sign and date it and ask you to go to another counter for getting the acknowledgement.</p>
-
-<p>Give the file to the person at that counter - they will check it for any problems and if everything looks good, they’ll give you an acknowledgement that looks like the following:</p>
+<p>Have the file checked and signed, then take it to the counter they send you to. If everything is in order, you’ll get an acknowledgement:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/rto-acknowledgement.webp" alt="Stamped RTO acknowledgement slip, mostly in Kannada" width="881" height="1177" style="--w: 881; --h: 1177" loading="lazy" /></p>
 
-<p><strong>Keep this acknowledgement safely. Since your original RC has been submitted, this is the only proof.</strong></p>
+<p><strong>Keep this safe.</strong> The RTO now has your original RC, and this is your only proof.</p>
 
-<p>And you’re done!</p>
+<h2 id="track-your-application">Track your application</h2>
 
-<h3 id="tracking-application-progress">Tracking application progress</h3>
-
-<p>To track the progress of your application, you can bookmark <a href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/appl_status/form_Know_Appl_Status.xhtml">this link</a>, enter the application number and track the progress.</p>
+<p>You can check the status on the Parivahan website with your application number:</p>
 
 <p><img src="/assets/img/blog/car-hypothecation-removal-process/application-status.webp" alt="Vahan website showing the application status as online transaction success" width="1600" height="469" style="--w: 1600; --h: 469" loading="lazy" /></p>
 
-<p>Once the status changes to <strong>Approved</strong>, I would recommend visiting the RTO, giving them the acknowledgement and collecting the RC. Or you can wait for the Speed Post to arrive at the address you mentioned on the Postal Cover.</p>
+<p>Once it says <strong>Approved</strong>, you can wait for your RC to arrive by Speed Post. I’d go back to the RTO with the acknowledgement and collect it.</p>
 
-<p>Hope this guide helps you in the Hypothecation Removal process. Share it with your friends!</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[I recently foreclosed my car loan and had to go through the Hypothecation Removal process.]]></summary></entry><entry><title type="html">Transfer your Indane gas connection to another state</title><link href="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/" rel="alternate" type="text/html" title="Transfer your Indane gas connection to another state" /><published>2019-03-01T00:00:00+00:00</published><updated>2019-03-01T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state</id><content type="html" xml:base="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/"><![CDATA[<p>I recently moved from Bangalore to Jaipur and had to transfer my gas connection. This post outlines the process of transferring an Indane gas connection from one state to another.</p>
+<p>And that’s it. The car is finally, properly yours. If this helped, share it with a friend who’s still paying off theirs.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[Closing an HDFC car loan and removing the hypothecation from the RC at a Bangalore RTO, step by step.]]></summary></entry><entry><title type="html">How to transfer an Indane gas connection to another state</title><link href="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/" rel="alternate" type="text/html" title="How to transfer an Indane gas connection to another state" /><published>2019-03-01T00:00:00+00:00</published><updated>2026-12-31T00:00:00+00:00</updated><id>https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state</id><content type="html" xml:base="https://www.kunalnagar.in/blog/transfer-indane-gas-connection-another-state/"><![CDATA[<p>When I moved from Bangalore to Jaipur, I had to take my Indane gas connection with me. You can’t do it all in one place: you close the connection at your current agency, then open it again at an agency in the new city.</p>
 
-<h2 id="step-1-gathering-documents">Step 1: Gathering documents</h2>
+<p class="note">I did this in early 2019. Fees, forms and steps may have changed since, so call your agency before you go.</p>
 
-<p>I’m assuming you are registered with an Indane gas agency. Mine was <a href="https://goo.gl/maps/7t2LnjqDFTN2">Gajanana Enterprises Koramangala</a></p>
+<h2 id="what-to-take-to-your-current-agency">What to take to your current agency</h2>
 
-<p>Here is a list of stuff you’ll need before you visit the agency:</p>
+<ul>
+  <li>The original documents for your connection</li>
+  <li>Your gas regulator</li>
+  <li>Your cylinders</li>
+  <li>ID proof: the original and one copy (I used my Aadhaar card)</li>
+  <li>One passport-size photo</li>
+</ul>
 
-<ol>
-  <li>Original documents of the connection</li>
-  <li>Gas Regulator</li>
-  <li>ID Proof (1 copy, carry original) - I carried my Aadhar card</li>
-  <li>Passport size photo (1 nos.)</li>
-  <li>Gas cylinders</li>
-</ol>
-
-<p>The original documents usually contain the deposit amount for two cylinders that you paid for at the time of getting a new connection. Mine was <strong>Rs. 3,050/-</strong> as shown below. This is the amount you’ll get back after the transfer.</p>
+<p>Look for the deposit amount on your original documents. You paid it when you got the connection, and you’ll get it back during the transfer. Mine was <strong>Rs. 3,050</strong> for two cylinders and a regulator:</p>
 
 <p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/qdD7fha.jpg" alt="Indane connection document with the deposit section highlighted, totalling Rs. 3,050" width="900" height="882" style="--w: 900; --h: 882" loading="eager" /></p>
 
-<h2 id="step-2-cylinders">Step 2: Cylinders</h2>
+<h2 id="1-get-the-cylinders-to-the-agency">1. Get the cylinders to the agency</h2>
 
-<p>If you don’t own a vehicle and cannot carry the cylinders, you can call the agency and ask them to arrange a pickup for Rs. 100/-. There are a couple of gotchas to this approach:</p>
+<p>The agency can’t start the transfer until it has your cylinders. If you can’t carry them, ask for a pickup. Mine cost Rs. 100.</p>
 
-<ul>
-  <li>You need to visit the agency on the same day the cylinders are being picked up.</li>
-  <li>The cylinders need to reach the agency BEFORE the transfer process can be started.</li>
-</ul>
+<p>You still have to visit the agency on the same day as the pickup.</p>
 
-<h2 id="step-3-visit-current-agency">Step 3: Visit current agency</h2>
+<h2 id="2-close-the-connection">2. Close the connection</h2>
 
-<p>Once the cylinders are at the agency, you can ask any of the staff to start the transfer process.</p>
-
-<p>During the process, you’ll have to tell them the destination city and state.</p>
-
-<p><strong>Note:</strong> Only city and state name is required. So for me, it would be <em>Jaipur Rajasthan</em>. You can register with any agency in the destination city.</p>
+<p>Once the cylinders have arrived, ask the staff to start the transfer. They’ll ask where you’re moving. The city and state are enough, so I said “Jaipur, Rajasthan”. You can register with any agency there.</p>
 
 <p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/Y3PfQC6.jpg" alt="Indane transfer form with Jaipur Rajasthan written in the highlighted address field" width="1200" height="790" style="--w: 1200; --h: 790" loading="lazy" /></p>
 
-<p>The staff will put in a request for transfer. It usually takes a while for the request to sync to the <strong>Indane Central server</strong>. For me, it took about 15-20 mins. Once the request is acknowledged, you will get an SMS on the registered mobile number that your connection has been transferred OUT of the current agency. The staff will also print out a document for you that looks like the following:</p>
+<p>The request then has to reach Indane’s central server. That took 15 to 20 minutes for me. When it goes through, you get an SMS on your registered mobile number saying your connection has been transferred out.</p>
+
+<p>The staff will give you two things:</p>
+
+<ul>
+  <li><strong>Your deposit.</strong> I got Rs. 3,050 in cash and signed for it.</li>
+  <li><strong>A termination voucher</strong>, which looks like this:</li>
+</ul>
 
 <p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/LcFYHf8.jpg" alt="Indian Oil termination voucher from the Bangalore agency" width="1100" height="1628" style="--w: 1100; --h: 1628" loading="lazy" /></p>
 
-<p><strong>Keep this document safely as you need to present it to the other agency where you’re transferring.</strong></p>
+<p><strong>Keep the voucher safe.</strong> You can’t open the new connection without it.</p>
 
-<p>The staff will also give you your deposit amount. I got Rs. 3,050/- in cash and had to acknowledge that on the agency’s copy of the above document.</p>
+<h2 id="3-open-the-connection-in-the-new-city">3. Open the connection in the new city</h2>
 
-<h2 id="step-4-visit-transferring-agency">Step 4: Visit transferring agency</h2>
+<p>Take these to the new agency:</p>
 
-<p>Once you have the Transfer document, you need to visit the transferring agency with the following details:</p>
+<ul>
+  <li>The termination voucher</li>
+  <li>ID proof: the original and one copy</li>
+  <li>Address proof: the original and one copy</li>
+  <li>One passport-size photo</li>
+</ul>
 
-<ol>
-  <li>Transfer document</li>
-  <li>ID Proof (1 copy, carry original)</li>
-  <li>Adress Proof (1 copy, carry original)</li>
-  <li>Passport size photo (1 nos.)</li>
-</ol>
+<p>My Aadhaar card worked as both ID and address proof, so I took two copies of it.</p>
 
-<p>For me, the ID proof and the address proof are the same (Aadhar card), so I carried two copies of the Aadhar card.</p>
+<p>They’ll put the request through the same central server, which will probably misbehave again. This time I waited about 45 minutes.</p>
 
-<p>Once you’re at the agency, you’ll go through the entire process of the transfer request and yet again, the Indane Central Server will fuck up. This time, it took about 45 mins.</p>
-
-<p>Anyway, after the request is acknowledged, you should receive a confirmation on your registered mobile number. The staff will also print out a document for you and prepare the new connection papers.</p>
-
-<p>You will also have to pay the deposit you got from the previous agency here along with other charges. This includes booking of two cylinders, paying for regulator etc:</p>
+<p>You’ll then get a confirmation on your mobile, and the staff will print your new connection papers. You pay the deposit again here, plus any other charges for the cylinders and regulator:</p>
 
 <p><img src="/assets/img/blog/transfer-indane-gas-connection-another-state/J0mbeYm.jpg" alt="Indian Oil subscription voucher from the Jaipur agency, showing Rs. 3,050 paid" width="1200" height="1697" style="--w: 1200; --h: 1697" loading="lazy" /></p>
 
-<p>And you’re done! Hope you find this guide helpful. Share it with someone you think might need it.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[I recently moved from Bangalore to Jaipur and I had to transfer my Indane gas connection.]]></summary></entry></feed>
+<p>And you’re done! If you know someone who’s about to move, send them this. It’ll save them a trip.</p>]]></content><author><name>Kunal Nagar</name></author><summary type="html"><![CDATA[What to carry, what to pay and what to expect when you move an Indane gas connection to another state.]]></summary></entry></feed>

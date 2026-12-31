@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Customize your Bash Prompt - Kunal Nagar</title>
-  <meta name="description" content="I like to keep my bash prompt clean and simple. Learn how to setup a minimal bash prompt." />
+  <title>Customize your Bash prompt (and Zsh too) - Kunal Nagar</title>
+  <meta name="description" content="A minimal terminal prompt that shows your user, path and Git branch, explained line by line for Bash and Zsh." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/customize-bash-prompt/" />
-  <meta property="og:title" content="Customize your Bash Prompt - Kunal Nagar" />
-  <meta property="og:description" content="I like to keep my bash prompt clean and simple. Learn how to setup a minimal bash prompt." />
+  <meta property="og:title" content="Customize your Bash prompt (and Zsh too) - Kunal Nagar" />
+  <meta property="og:description" content="A minimal terminal prompt that shows your user, path and Git branch, explained line by line for Bash and Zsh." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/customize-bash-prompt/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,142 +51,123 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Customize your Bash Prompt</h1>
-          <time class="muted">February 23, 2019</time>
+          <h1>Customize your Bash prompt (and Zsh too)</h1>
+          <p class="muted post-date">
+            <time datetime="2019-02-23T00:00:00+00:00"
+              >February 23, 2019</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p>I like to keep my bash prompt really minimal. I’m not into colours. I’m not into fancy fonts. I want my prompt to show contextual information so I can focus on the work I’m doing.</p>
+        <article><p>I like a minimal prompt. I’m not into colours. I’m not into fancy fonts. I want it to tell me where I am so I can get on with my work.</p>
 
-<p>By default, macOS gives you this terminal:</p>
+<p>This is what macOS gave me by default:</p>
 
 <p><img src="/assets/img/blog/customize-bash-prompt/default-prompt.webp" alt="Default macOS terminal prompt showing the machine name and username" width="589" height="370" style="--w: 589; --h: 370" loading="eager" /></p>
 
-<p>I fucking hate it. Why do I need to see my machine name every time I open the terminal? <a href="https://www.merriam-webster.com/dictionary/phooey">Phooey</a>.</p>
+<p>I can’t stand it. Why do I need to see my machine name every time I open the terminal? <a href="https://www.merriam-webster.com/dictionary/phooey">Phooey</a>.</p>
 
-<p>Plus, when I navigate to a git repo, it doesn’t even show what branch I’m on. Double phooey.</p>
+<p>And when I’m in a Git repo, it doesn’t even show the branch. Double phooey.</p>
 
 <p><img src="/assets/img/blog/customize-bash-prompt/default-prompt-git-repo.webp" alt="Default macOS prompt inside a git repository, with no branch name in the prompt" width="590" height="374" style="--w: 590; --h: 374" loading="lazy" /></p>
 
-<h2 id="my-setup">My setup</h2>
-
-<p>Here’s what I have and I’m really happy with it.</p>
+<h2 id="what-i-use-instead">What I use instead</h2>
 
 <p><img src="/assets/img/blog/customize-bash-prompt/custom-prompt.webp" alt="Customized prompt showing the username, current path and git branch, with the cursor on its own line" width="575" height="458" style="--w: 575; --h: 458" loading="lazy" /></p>
 
-<h2 id="what-do-i-like-about-it">What do I like about it?</h2>
-
-<p>Couple of things:</p>
+<p>It shows three things:</p>
 
 <ul>
-  <li>Shows me what user I’m logged in as (good on unix systems when you want to switch between root and normal user)</li>
-  <li>Shows me the full (read FULL) path of where I am. Yes, FULL.</li>
-  <li>Shows me the branch I’m on (if I’m in a git repo)</li>
+  <li><strong>Who I am</strong>, which is handy when switching between root and a normal user</li>
+  <li><strong>The full path.</strong> Yes, FULL.</li>
+  <li><strong>The Git branch</strong>, if I’m in a repo</li>
 </ul>
 
-<p>Things I don’t need here:</p>
+<p>It leaves out the machine name, the date, 10 billion colours and emoji. (Well…)</p>
 
-<ul>
-  <li>Machine name</li>
-  <li>Date</li>
-  <li>10 billion colours</li>
-  <li>Emoji.      <small><small><small>Well…</small></small></small></li>
-</ul>
+<h2 id="just-give-me-the-code">Just give me the code</h2>
 
-<h2 id="how-to-set-it-up">How to set it up</h2>
+<p>First, check which shell you have by running <code class="language-plaintext highlighter-rouge">echo $SHELL</code>. Macs have used Zsh by default since macOS Catalina.</p>
 
-<p>If you’re really impressed by it and just want the code, copy paste the following in your <code class="language-plaintext highlighter-rouge">~/.bash_profile</code> and move on with your life.</p>
+<p>Both versions need this function:</p>
 
 <figure class="highlight"><pre><code class="language-shell" data-lang="shell">git_prompt<span class="o">()</span> <span class="o">{</span>
+  <span class="nb">local </span>branch
+  <span class="nv">branch</span><span class="o">=</span><span class="s2">"</span><span class="si">$(</span>git symbolic-ref <span class="nt">--quiet</span> <span class="nt">--short</span> HEAD 2&gt; /dev/null <span class="o">||</span>
+    git rev-parse <span class="nt">--short</span> HEAD 2&gt; /dev/null<span class="si">)</span><span class="s2">"</span> <span class="o">||</span> <span class="k">return
+  </span><span class="nb">echo</span> <span class="s2">" (</span><span class="k">${</span><span class="nv">branch</span><span class="k">}</span><span class="s2">)"</span>
+<span class="o">}</span></code></pre></figure>
 
-    <span class="nb">local </span><span class="nv">branchName</span><span class="o">=</span><span class="s2">""</span><span class="p">;</span>
+<p><strong>For Bash</strong>, put the function in <code class="language-plaintext highlighter-rouge">~/.bash_profile</code> and add this below it:</p>
 
-    <span class="c"># Check if the current directory is in a Git repository.</span>
-    <span class="k">if </span>git rev-parse <span class="nt">--git-dir</span> <span class="o">&gt;</span> /dev/null 2&gt;&amp;1<span class="p">;</span> <span class="k">then
-        </span><span class="nv">branchName</span><span class="o">=</span><span class="s2">"</span><span class="si">$(</span>git symbolic-ref <span class="nt">--quiet</span> <span class="nt">--short</span> HEAD 2&gt; /dev/null <span class="o">||</span> <span class="se">\</span>
-	        git rev-parse <span class="nt">--short</span> HEAD 2&gt; /dev/null <span class="o">||</span> <span class="se">\</span>
-		    <span class="nb">echo</span> <span class="s1">'(unknown)'</span><span class="si">)</span><span class="s2">"</span><span class="p">;</span>
-        <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"(</span><span class="k">${</span><span class="nv">branchName</span><span class="k">}</span><span class="s2">)"</span><span class="p">;</span>
-    <span class="k">else
-        return</span><span class="p">;</span>
-    <span class="k">fi</span><span class="p">;</span>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">PS1</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">[</span><span class="se">\u</span><span class="s2">] at </span><span class="se">\w\$</span><span class="s2">(git_prompt)</span><span class="se">\n</span><span class="s2">=&gt; "</span></code></pre></figure>
 
-<span class="o">}</span>
+<p><strong>For Zsh</strong>, put the function in <code class="language-plaintext highlighter-rouge">~/.zshrc</code> and add this below it:</p>
 
-<span class="nv">PS1</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">[</span><span class="se">\u</span><span class="s2">] at </span><span class="se">\w</span><span class="s2">"</span><span class="p">;</span>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">setopt PROMPT_SUBST
+<span class="nv">PROMPT</span><span class="o">=</span><span class="s1">$'</span><span class="se">\n</span><span class="s1">[%n] at %~$(git_prompt)</span><span class="se">\n</span><span class="s1">=&gt; '</span></code></pre></figure>
 
-PS1+<span class="o">=</span><span class="s2">" </span><span class="se">\$</span><span class="s2">(git_prompt)"</span><span class="p">;</span>
+<p>Open a new terminal window and you’re done. If you want to know what this gibberish means, read on.</p>
 
-PS1+<span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=&gt; "</span><span class="p">;</span></code></pre></figure>
+<h2 id="how-it-finds-the-branch">How it finds the branch</h2>
 
-<p>If you’re like me and want to understand what this gibberish means, read on.</p>
+<p>The function tries two commands. The first one covers the normal case:</p>
 
-<p>The <code class="language-plaintext highlighter-rouge">git_prompt()</code> method spits out the current branch name, if it exists. Let’s try to break it down.</p>
-
-<h2 id="step-1">Step 1</h2>
-
-<p>Let’s run the first half of the command in a git repo and a normal folder and see what happens</p>
-
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="o">[</span>kunalnagar] at ~/Documents/Code/personal-main <span class="o">(</span>updates-v3<span class="o">)</span>
-<span class="o">=&gt;</span> git rev-parse <span class="nt">--git-dir</span>
-.git
-
-<span class="o">[</span>kunalnagar] at ~/Documents/Code/personal-main <span class="o">(</span>updates-v3<span class="o">)</span>
-<span class="o">=&gt;</span> <span class="nb">cd</span> ..
-
-<span class="o">[</span>kunalnagar] at ~/Documents/Code
-<span class="o">=&gt;</span> git rev-parse <span class="nt">--git-dir</span>
-fatal: not a git repository <span class="o">(</span>or any of the parent directories<span class="o">)</span>: .git</code></pre></figure>
-
-<p>So basically, this command is used to check if our current working directory is a git repo or not.</p>
-
-<p>What’s the writing to <code class="language-plaintext highlighter-rouge">/dev/null</code> and <code class="language-plaintext highlighter-rouge">2&gt;&amp;1</code> mean? Read more <a href="https://askubuntu.com/questions/12098/what-does-outputting-to-dev-null-accomplish-in-bash-scripts">here</a></p>
-
-<h2 id="step-2">Step 2</h2>
-
-<p>Once we’ve figured out that we are, actually, inside a git repo, we need to figure out what branch we’re in. Now please note that this can get fairly complicated with detached HEAD states etc. which is where most solutions on the internet fail. This is the best one I’ve found that works across a wide range of scenarios.</p>
-
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="o">[</span>kunalnagar] at ~/Documents/Code/personal-main <span class="o">(</span>updates-v3<span class="o">)</span>
-<span class="o">=&gt;</span> git symbolic-ref <span class="nt">--quiet</span> <span class="nt">--short</span> HEAD 2&gt; /dev/null
-updates-v3
-
-<span class="o">[</span>kunalnagar] at ~/Documents/Code/personal-main <span class="o">(</span>updates-v3<span class="o">)</span>
-<span class="o">=&gt;</span> <span class="nb">cd</span> ..
-
-<span class="o">[</span>kunalnagar] at ~/Documents/Code
-<span class="o">=&gt;</span> git symbolic-ref <span class="nt">--quiet</span> <span class="nt">--short</span> HEAD 2&gt; /dev/null</code></pre></figure>
-
-<p>The <code class="language-plaintext highlighter-rouge">git symbolic-ref</code> allows us to read, modify and delete <a href="https://stackoverflow.com/a/1526526">symbolic refs</a></p>
-
-<p>For more information on the flags, check out <a href="https://git-scm.com/docs/git-symbolic-ref#git-symbolic-ref---quiet"><code class="language-plaintext highlighter-rouge">--quiet</code></a> and <a href="https://git-scm.com/docs/git-symbolic-ref#git-symbolic-ref---short"><code class="language-plaintext highlighter-rouge">--short</code></a></p>
-
-<p>As you can see from the above example, when the above command is run, it spits out the branch name.</p>
-
-<p>The <code class="language-plaintext highlighter-rouge">git rev-parse</code> is used as a safety net in scenarios like detached heads where we might need to pick out params from a lot of info</p>
-
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="o">[</span>kunalnagar] at ~/Documents/Code/personal-main <span class="o">(</span>updates-v3<span class="o">)</span>
-<span class="o">=&gt;</span> git symbolic-ref <span class="nt">--quiet</span> <span class="nt">--short</span> HEAD 2&gt; /dev/null <span class="o">||</span> git rev-parse
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>git symbolic-ref <span class="nt">--quiet</span> <span class="nt">--short</span> HEAD
 updates-v3</code></pre></figure>
 
-<h2 id="step-3">Step 3</h2>
+<p><code class="language-plaintext highlighter-rouge">HEAD</code> is Git’s pointer to what you have checked out. It usually points to a branch, and <code class="language-plaintext highlighter-rouge">git symbolic-ref</code> tells you which one. <code class="language-plaintext highlighter-rouge">--short</code> turns <code class="language-plaintext highlighter-rouge">refs/heads/updates-v3</code> into <code class="language-plaintext highlighter-rouge">updates-v3</code>, and <code class="language-plaintext highlighter-rouge">--quiet</code> stops it complaining when <code class="language-plaintext highlighter-rouge">HEAD</code> isn’t a branch.</p>
 
-<p>Cool, now we have the branch name. Now we just need to set the bash variable <code class="language-plaintext highlighter-rouge">PS</code> to show our minimal prompt</p>
+<p>That happens when you check out a specific commit, known as a detached <code class="language-plaintext highlighter-rouge">HEAD</code>. A lot of prompts you’ll find online break here. The <code class="language-plaintext highlighter-rouge">||</code> means “if that failed, try this”, so we fall back to the short commit ID:</p>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">PS1</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">[</span><span class="se">\u</span><span class="s2">] at </span><span class="se">\w</span><span class="s2">"</span><span class="p">;</span></code></pre></figure>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>git rev-parse <span class="nt">--short</span> HEAD
+f439904</code></pre></figure>
 
-<p><code class="language-plaintext highlighter-rouge">\n</code>: New line</p>
+<p>If both fail, you’re not in a Git repo. <code class="language-plaintext highlighter-rouge">return</code> leaves the function and the prompt shows nothing extra.</p>
 
-<p><code class="language-plaintext highlighter-rouge">\u</code>: Current user (name)</p>
+<p>The <code class="language-plaintext highlighter-rouge">2&gt; /dev/null</code> parts throw away error messages. Without them, you’d see “not a git repository” every time you pressed Enter in a normal folder.</p>
 
-<p><code class="language-plaintext highlighter-rouge">\w</code>: Path relative to home (notice the tilda in the path names in the screenshots)</p>
+<h2 id="how-the-prompt-is-put-together">How the prompt is put together</h2>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell">PS1+<span class="o">=</span><span class="s2">" </span><span class="se">\$</span><span class="s2">(git_prompt)"</span><span class="p">;</span></code></pre></figure>
+<p>Bash reads the prompt from a variable called <code class="language-plaintext highlighter-rouge">PS1</code>. Zsh calls it <code class="language-plaintext highlighter-rouge">PROMPT</code> and has its own codes:</p>
 
-<p>This appends the branch name in parentheses (if it’s a git repo)</p>
+<table>
+  <thead>
+    <tr>
+      <th>Bash</th>
+      <th>Zsh</th>
+      <th>What it shows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">\n</code></td>
+      <td><code class="language-plaintext highlighter-rouge">\n</code></td>
+      <td>A new line</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">\u</code></td>
+      <td><code class="language-plaintext highlighter-rouge">%n</code></td>
+      <td>Your username</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">\w</code></td>
+      <td><code class="language-plaintext highlighter-rouge">%~</code></td>
+      <td>The current path, with <code class="language-plaintext highlighter-rouge">~</code> for home</td>
+    </tr>
+  </tbody>
+</table>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell">PS1+<span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=&gt; "</span><span class="p">;</span></code></pre></figure>
+<p>Two details are easy to get wrong:</p>
 
-<p>Just a new line. With a short arrow.</p>
+<ul>
+  <li>In Bash, the backslash in <code class="language-plaintext highlighter-rouge">\$(git_prompt)</code> matters. Without it, the function runs once when the terminal opens and you’re stuck with that branch name. With it, the function runs every time the prompt is drawn.</li>
+  <li>In Zsh, <code class="language-plaintext highlighter-rouge">setopt PROMPT_SUBST</code> does the same job, and the single quotes stop the function from running too early.</li>
+</ul>
 
-<p>And we’re done! Hope this made sense. Bash scripting is fun. A side project I’m working on is to transition my SCSS compilation to CSS using Makefiles. Will post my findings soon.</p>
+<p>That’s all of it. Now change it to suit you. Add the 10 billion colours if you must.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

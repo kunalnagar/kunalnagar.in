@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Automatic Resume generation in PDF and text from JSON - Kunal Nagar</title>
-  <meta name="description" content="A process to store Resume data in JSON and generate multiple versions" />
+  <title>Generate your resume as a PDF, text file and web page from one JSON file - Kunal Nagar</title>
+  <meta name="description" content="Keep your resume in one JSON file and generate every other format from it automatically." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/resume-generator/" />
-  <meta property="og:title" content="Automatic Resume generation in PDF and text from JSON - Kunal Nagar" />
-  <meta property="og:description" content="A process to store Resume data in JSON and generate multiple versions" />
+  <meta property="og:title" content="Generate your resume as a PDF, text file and web page from one JSON file - Kunal Nagar" />
+  <meta property="og:description" content="Keep your resume in one JSON file and generate every other format from it automatically." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/resume-generator/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,72 +51,78 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Automatic Resume generation in PDF and text from JSON</h1>
-          <time class="muted">January 02, 2023</time>
+          <h1>Generate your resume as a PDF, text file and web page from one JSON file</h1>
+          <p class="muted post-date">
+            <time datetime="2023-01-02T00:00:00+00:00"
+              >January 2, 2023</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p><strong>TL;DR</strong> - Store Resume data as JSON and write node scripts to generate dynamic versions like PDF and text. Source <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a></p>
+        <article><p>When a recruiter gets in touch, I send them to this website. They can read my resume on the <a href="/">homepage</a>, or download it as a <a href="/assets/downloads/Resume-KunalNagar.pdf">PDF</a> or a <a href="/assets/downloads/Resume-KunalNagar.txt">text file</a>.</p>
 
-<ul>
-  <li><a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json">Source JSON</a></li>
-  <li><a href="https://www.kunalnagar.in/assets/downloads/Resume-KunalNagar.pdf">PDF version</a></li>
-  <li><a href="https://www.kunalnagar.in/assets/downloads/Resume-KunalNagar.txt">Text version</a></li>
-  <li><a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/index.html">Jekyll version</a></li>
-</ul>
+<p>I used to update the PDF and the text file separately. I’m a lazy developer, so now I edit one JSON file and everything else is generated from it.</p>
 
-<hr />
+<h2 id="one-source-of-truth">One source of truth</h2>
 
-<p>My website is geared towards recruiters and folks to get to know me professionally. One of the things everyone looks at is the Resume. I offer my Resume as a PDF or a Text file as downloads on this site. When a recruiter reaches out, I just redirect them to my website and they can choose the format that works for them.</p>
+<p>All the content lives in <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/_data/resume.json"><code class="language-plaintext highlighter-rouge">resume.json</code></a>. Here’s a shortened version:</p>
 
-<h2 id="inspiration">Inspiration</h2>
+<figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"bio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"KUNAL NAGAR"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Frontend engineer, writing JavaScript since 2013"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"skills"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="s2">"Docker"</span><span class="p">,</span><span class="w"> </span><span class="s2">"CircleCI"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GitHub Actions"</span><span class="p">]],</span><span class="w">
+  </span><span class="nl">"experiences"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CircleCI"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Senior Frontend Engineer"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Toronto"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tenure"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Feb 2021-Feb 2022"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"points"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Follow accessibility (a11y) guidelines to meet AA requirements"</span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span></code></pre></figure>
 
-<p>Over the years, I’ve found myself updating my Resume and tweaking it’s format. The issue is that I have to do it twice - one for the PDF and another for the text. I’m a lazy developer and thought to myself - let’s automate this such that if there’s an update, I can only update it once and the PDF/text versions would be generated automatically. Another advantage with this approach is the ability to write a generator for a new format - like <code class="language-plaintext highlighter-rouge">.docx</code> that I plan on doing soon.</p>
+<p>I picked JSON because it’s easy to read and edit, and almost any tool can work with it. The file holds the content and says nothing about how it should look.</p>
 
-<h2 id="json---single-source-of-truth">JSON - single source of truth</h2>
+<h2 id="the-web-page">The web page</h2>
 
-<p>Here’s why I decided to use JSON to store the data:</p>
+<p>This site is built with Jekyll, which can read JSON files from a <code class="language-plaintext highlighter-rouge">_data</code> folder. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/index.html">homepage template</a> loops over the data, so there’s no script to write.</p>
 
-<ul>
-  <li>Easy to read and understand</li>
-  <li>Self-describing syntax. By looking at the structure of a JSON document, it is possible to interpret the context</li>
-  <li>Stored as simple text and can be easily parsed in multiple environments</li>
-</ul>
+<h2 id="the-text-file">The text file</h2>
 
-<p>The source file can be found <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">here</a>.</p>
+<p>This one needs no libraries. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/scripts/resume/create_text_file.js">script</a> reads the JSON, fills in a template string and writes it to disk.</p>
 
-<h3 id="creating-a-pdf">Creating a PDF</h3>
+<h2 id="the-pdf">The PDF</h2>
 
-<p>After looking at the libraries available in the ecosystem, I decided to go with <a href="https://pdfkit.org/">pdfkit</a> as it was the easiest to get started and offered a simple enough syntax.</p>
+<p>For this I used <a href="https://pdfkit.org/">PDFKit</a>, which was the easiest library to get started with. You describe the document from top to bottom:</p>
 
-<p>The source code can be found <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/scripts/resume/create_pdf_file.js">here</a></p>
+<figure class="highlight"><pre><code class="language-js" data-lang="js"><span class="kd">function</span> <span class="nf">renderBio</span><span class="p">()</span> <span class="p">{</span>
+  <span class="nx">doc</span><span class="p">.</span><span class="nf">fontSize</span><span class="p">(</span><span class="mi">18</span><span class="p">).</span><span class="nf">font</span><span class="p">(</span><span class="dl">'</span><span class="s1">Helvetica-Bold</span><span class="dl">'</span><span class="p">).</span><span class="nf">text</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">bio</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
+  <span class="nx">doc</span><span class="p">.</span><span class="nf">fontSize</span><span class="p">(</span><span class="mi">14</span><span class="p">).</span><span class="nf">font</span><span class="p">(</span><span class="dl">'</span><span class="s1">Helvetica-Oblique</span><span class="dl">'</span><span class="p">).</span><span class="nf">text</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">bio</span><span class="p">.</span><span class="nx">title</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
 
-<p>Essentially, here’s what is happening:</p>
+<p>There’s a function like this for each section. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/scripts/resume/create_pdf_file.js">full script</a> is about 80 lines long.</p>
 
-<ul>
-  <li>Get resume data as a JSON object</li>
-  <li>Create an empty PDF document with margins</li>
-  <li>Set the output path</li>
-  <li>Render the different sections of the Resume</li>
-</ul>
+<h2 id="making-it-automatic">Making it automatic</h2>
 
-<h3 id="creating-a-text-file">Creating a text file</h3>
+<p>I could run the scripts myself and commit the files, but I know I’d forget. So they’re part of the build:</p>
 
-<p>Writing this generator was a breeze as there is no third-party library required. All you need is to generate a template string and output it to a file using the <a href="https://nodejs.org/api/fs.html#fswritefilesyncfile-data-options">fs</a> module.</p>
+<figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"build"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npm run scripts:resume:create &amp;&amp; npm run build:jekyll"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"scripts:resume:create"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node scripts/resume/create_text_file.js &amp;&amp; node scripts/resume/create_pdf_file.js"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span></code></pre></figure>
 
-<h3 id="auto-generation-during-deployment">Auto-generation during deployment</h3>
+<p>GitHub Actions runs <code class="language-plaintext highlighter-rouge">npm run build</code> on every deploy. I change the JSON, merge it, and all three versions are up to date a few minutes later.</p>
 
-<p>Now that we have our node scripts that generate PDF and text versions of our resume, it’s time to write a command to do so dynamically in the CI environment when this website gets generated.</p>
+<h2 id="use-it-for-your-own-resume">Use it for your own resume</h2>
 
-<p>We could also check-in these files into the git repo by manual generation. However, this is a problem for me as I tend to forget things unless enforced by a rule. When merging a PR, it is possible that I forget to run the node scripts locally. Hence, I decided to do this part in CI.</p>
-
-<p>I created a dedicated <code class="language-plaintext highlighter-rouge">package.json</code> <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/package.json">script</a> to generate these files, but integrated it in the same <code class="language-plaintext highlighter-rouge">build</code> command that generates the website. This way, I didn’t have to change any of my CI/CD scripts.</p>
-
-<h3 id="can-i-use-this-to-generate-my-own-resume">Can I use this to generate my own Resume?</h3>
-
-<p>Absolutely! As long as you are using <a href="https://nodejs.org/en/">Node.js</a>, you should be able to copy the source JSON format, tweak it to add your own data/work experience and run the respective generator to generate the file.</p>
-
-<hr />
-
-<p>And that’s it! Any time I make a change to the source JSON data, all formats are regenerated and deployed automatically.</p>
+<p>You’ll need <a href="https://nodejs.org/en/">Node.js</a>. Copy the <a href="https://github.com/kunalnagar/kunalnagar.in/tree/master/scripts/resume">scripts folder</a> and <code class="language-plaintext highlighter-rouge">resume.json</code>, install <code class="language-plaintext highlighter-rouge">pdfkit</code>, and replace my details with yours. If you need another format, such as <code class="language-plaintext highlighter-rouge">.docx</code>, write one more script that reads the same file.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

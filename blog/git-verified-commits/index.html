@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Git Verified Commits - Kunal Nagar</title>
-  <meta name="description" content="Learn how to sign commits using your GPG key" />
+  <title>Sign your Git commits and get the Verified badge - Kunal Nagar</title>
+  <meta name="description" content="Sign Git commits with an SSH or GPG key so GitHub shows them as Verified." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/git-verified-commits/" />
-  <meta property="og:title" content="Git Verified Commits - Kunal Nagar" />
-  <meta property="og:description" content="Learn how to sign commits using your GPG key" />
+  <meta property="og:title" content="Sign your Git commits and get the Verified badge - Kunal Nagar" />
+  <meta property="og:description" content="Sign Git commits with an SSH or GPG key so GitHub shows them as Verified." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/git-verified-commits/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,55 +51,75 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Git Verified Commits</h1>
-          <time class="muted">July 31, 2019</time>
+          <h1>Sign your Git commits and get the Verified badge</h1>
+          <p class="muted post-date">
+            <time datetime="2019-07-31T00:00:00+00:00"
+              >July 31, 2019</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p>Verified or Signed commits act as a source of trust in open-source development. It’s a way for people to know that the code came from a trusted source. Popular git hosting providers like GitHub, Bitbucket and GitLab have signed commits built into their interface so people can easily verify the authenticity of the repo. Here’s an example of how it looks on GitHub:</p>
+        <article><p>Anyone can put your name and email on a commit. Git doesn’t check. Signing your commits proves they came from you, and GitHub shows a <strong>Verified</strong> badge next to them:</p>
 
 <p><img src="/assets/img/blog/git-verified-commits/verified-badge.webp" alt="Screenshot showing a verified badge next to commits on GitHub" width="955" height="237" style="--w: 955; --h: 237" loading="eager" /></p>
 
-<h2 id="add-a-gpg-key-to-your-account">Add a GPG key to your account</h2>
+<p>You can sign with an SSH key or a GPG key. If you already push over SSH, use that, because there’s nothing new to install. If you already have a GPG key, skip ahead to that section.</p>
 
-<p>You can use GPG to sign commits with your GPG key. For more information on GPG, go <a href="https://gnupg.org/">here</a>.</p>
+<h2 id="option-1-sign-with-an-ssh-key">Option 1: sign with an SSH key</h2>
 
-<p>For the sake of this article, we will be dealing with verified commits on GitHub. We will also assume that you have a GPG key.</p>
+<p>You need Git 2.34 or later. Tell Git to sign with SSH, and which key to use:</p>
 
-<p>GitHub uses <a href="https://www.openpgp.org/">OpenPGP</a> libraries to confirm that your locally signed commits and tags are cryptographically verifiable against a public key that you have added to your GitHub account.</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config <span class="nt">--global</span> gpg.format ssh
+git config <span class="nt">--global</span> user.signingkey ~/.ssh/id_ed25519.pub</code></pre></figure>
+
+<p>Then add the same public key to GitHub under <strong>Settings &gt; SSH and GPG keys &gt; New SSH key</strong>, and set the key type to <strong>Signing Key</strong>. Do this even if the key is already there for pushing. GitHub treats the two uses separately.</p>
+
+<h2 id="option-2-sign-with-a-gpg-key">Option 2: sign with a GPG key</h2>
+
+<p>This assumes you already have a <a href="https://gnupg.org/">GPG</a> key. Find its ID:</p>
+
+<figure class="highlight"><pre><code class="language-text" data-lang="text">$ gpg --list-secret-keys --keyid-format=long
+
+/home/kunal/.gnupg/pubring.kbx
+------------------------------
+sec   rsa4096/ABD83AC02AAC0953 2019-07-31 [SC] [expires: 2035-07-27]
+      xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+uid                 [ unknown] Kunal Nagar &lt;you@example.com&gt;
+ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 [E] [expires: 2035-07-27]</code></pre></figure>
+
+<p>The ID is the part after the slash on the <code class="language-plaintext highlighter-rouge">sec</code> line. Here it’s <code class="language-plaintext highlighter-rouge">ABD83AC02AAC0953</code>. Give it to Git:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config <span class="nt">--global</span> user.signingkey ABD83AC02AAC0953</code></pre></figure>
+
+<p>Then print the public key:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">gpg <span class="nt">--armor</span> <span class="nt">--export</span> ABD83AC02AAC0953</code></pre></figure>
+
+<p>Copy all of it and add it to GitHub under <strong>Settings &gt; SSH and GPG keys &gt; New GPG key</strong>:</p>
 
 <p><img src="/assets/img/blog/git-verified-commits/github-gpg-keys.webp" alt="Screenshot showing GPG keys section in GitHub settings" width="998" height="417" style="--w: 998; --h: 417" loading="lazy" /></p>
 
-<h2 id="tell-git-to-use-your-gpg-key">Tell Git to use your GPG key</h2>
+<h2 id="sign-a-commit">Sign a commit</h2>
 
-<p>After adding the public GPG key to your GitHub account, you need to tell <code class="language-plaintext highlighter-rouge">git</code> on your machine to use that key to sign commits. But first, let’s get a list of keys on your account using:</p>
+<p>Add <code class="language-plaintext highlighter-rouge">-S</code> when you commit:</p>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>gpg <span class="nt">--list-secret-keys</span> <span class="nt">--keyid-format</span> LONG
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git commit <span class="nt">-S</span> <span class="nt">-m</span> <span class="s2">"Testing signed commits"</span></code></pre></figure>
 
-/home/kunal/.gnupg/pubring.kbx
-<span class="nt">------------------------------</span>
-sec   rsa4096/ABD83AC02AAC0953 2019-07-31 <span class="o">[</span>SC] <span class="o">[</span>expires: 2035-07-27]
-      xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-uid                 <span class="o">[</span> unknown] Kunal Nagar &lt;you@example.com&gt;
-ssb   rsa4096/xxxxxxxxxxxxxxxx 2019-07-31 <span class="o">[</span>E] <span class="o">[</span>expires: 2035-07-27]</code></pre></figure>
+<p>You’ll forget to do that, so tell Git to sign everything instead:</p>
 
-<p>In the above example, my public key is <code class="language-plaintext highlighter-rouge">ABD83AC02AAC0953</code> and we’ll use that:</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config <span class="nt">--global</span> commit.gpgsign <span class="nb">true</span></code></pre></figure>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>git config <span class="nt">--global</span> user.signingkey ABD83AC02AAC0953</code></pre></figure>
+<p>Despite the name, this setting works for SSH keys too. If your key has a passphrase, you may be asked for it.</p>
 
-<h2 id="signing-your-commit">Signing your commit</h2>
+<p>Push the commit and look for the badge.</p>
 
-<p>When you’re ready to commit your work, just add the <code class="language-plaintext highlighter-rouge">-S</code> flag to your commit command:</p>
+<h2 id="if-it-says-unverified">If it says Unverified</h2>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nv">$ </span>git commit <span class="nt">-m</span> <span class="nt">-S</span> <span class="s2">"Testing signed commits"</span></code></pre></figure>
+<p>Check the email first. The one in <code class="language-plaintext highlighter-rouge">git config user.email</code> has to be a verified email on your GitHub account. For GPG, it also has to match an email on the key.</p>
 
-<p>If your key has a passphrase, you’ll be asked to enter it now.</p>
-
-<p>That’s it! Push your commit and you can see the verified commit on your git hosting provider.</p>
-
-<h2 id="references">References</h2>
-
-<ul>
-  <li><a href="https://help.github.com/en/articles/managing-commit-signature-verification">Managing Commit Signature Verification (GitHub Knowledge Base)</a></li>
-</ul>
+<p>GitHub’s guide to <a href="https://docs.github.com/en/authentication/managing-commit-signature-verification">commit signature verification</a> has more on this, and GitLab and Bitbucket support signed commits as well.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

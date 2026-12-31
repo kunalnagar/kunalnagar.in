@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Setup a Jekyll development environment with Docker - Kunal Nagar</title>
-  <meta name="description" content="Learn how to setup a Jekyll development environment using Docker" />
+  <title>Run Jekyll locally with Docker - Kunal Nagar</title>
+  <meta name="description" content="Run a Jekyll site on your computer with one Docker Compose file and no Ruby installation." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/" />
-  <meta property="og:title" content="Setup a Jekyll development environment with Docker - Kunal Nagar" />
-  <meta property="og:description" content="Learn how to setup a Jekyll development environment using Docker" />
+  <meta property="og:title" content="Run Jekyll locally with Docker - Kunal Nagar" />
+  <meta property="og:description" content="Run a Jekyll site on your computer with one Docker Compose file and no Ruby installation." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/setup-docker-jekyll-dev-environment/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,120 +51,82 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Setup a Jekyll development environment with Docker</h1>
-          <time class="muted">December 14, 2019</time>
+          <h1>Run Jekyll locally with Docker</h1>
+          <p class="muted post-date">
+            <time datetime="2019-12-14T00:00:00+00:00"
+              >December 14, 2019</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p>Most recently, I’ve been converting all my development environments to Docker. The primary reason for doing this stemmed from the frustration of installing multiple dependencies on my Mac and trying to keep them up-to-date.</p>
+        <article><p>I got tired of installing a pile of dependencies on my Mac and keeping them all up to date, so I moved my development environments to Docker. Here’s how to do it for a Jekyll site, without installing Ruby on your computer.</p>
 
-<p>This guide assumes that you have a basic knowledge of Jekyll, Docker and are comfortable working with the Terminal. If not, I would highly recommend that you keep reading as I try to provide documentation links when possible.</p>
-
-<h2 id="requirements">Requirements</h2>
-
-<p>Here are a few requirements to follow along:</p>
+<p>You need two things:</p>
 
 <ul>
-  <li><a href="https://github.com/kunalnagar/kunalnagar.in">Jekyll site</a></li>
-  <li><a href="https://docs.docker.com/v17.09/engine/installation/">Install Docker</a> on your development machine</li>
-  <li><a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash/ZSH Terminal</a></li>
+  <li><a href="https://docs.docker.com/get-started/get-docker/">Docker</a></li>
+  <li>A Jekyll site with a <code class="language-plaintext highlighter-rouge">Gemfile</code>. If you don’t have one, <a href="https://github.com/kunalnagar/kunalnagar.in">this website</a> is a Jekyll site too.</li>
 </ul>
-
-<h2 id="step-1">Step 1</h2>
-
-<p>Let’s start off with the fact that you have the code for a Jekyll site on your computer. It could be yours or anyone else’s for that matter.</p>
 
 <p><img src="/assets/img/blog/setup-docker-jekyll-dev-environment/repository-in-vscode.webp" alt="Screenshot showing cloned repository in VSCode" width="812" height="1408" style="--w: 812; --h: 1408" loading="eager" /></p>
 
-<p>With Docker, we can setup a development environment to run this Jekyll site so we don’t have to install unnecessary dependencies on our computer.</p>
+<p class="note">My first version of this built a custom image on Ubuntu 18.04 and installed Ruby by hand. The official Ruby image makes all of that unnecessary, so I’ve replaced it with a single file.</p>
 
-<h2 id="step-2">Step 2</h2>
+<h2 id="the-compose-file">The Compose file</h2>
 
-<p>It’s time to set up our <code class="language-plaintext highlighter-rouge">Dockerfile</code> and <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> files. The <code class="language-plaintext highlighter-rouge">Dockerfile</code> will setup our development environment from scratch and the <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> will make sure that our NPM dependencies are installed, the development server is started up and we can get to work.</p>
+<p>Save this as <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> in your site’s folder:</p>
 
-<p>Here is the <code class="language-plaintext highlighter-rouge">Dockerfile</code> and here’s what it does:</p>
-
-<ul>
-  <li>Base Operating System - Ubuntu 18.04 LTS</li>
-  <li>Default Terminal - Bash</li>
-  <li>Update the system and make it ready for installing dependencies</li>
-  <li>Install Jekyll dependencies</li>
-  <li>Configure Ruby and make <code class="language-plaintext highlighter-rouge">gem</code> available from the command line</li>
-  <li>Install Jekyll and Bundler</li>
-</ul>
-
-<p>Here are some optional steps. I have Node and NPM setup to run the development server and create a build if needed:</p>
-
-<ul>
-  <li>Install Node and NPM</li>
-  <li>Expose port 4000 (since Jekyll runs on that port)</li>
-</ul>
-
-<figure class="highlight"><pre><code class="language-docker" data-lang="docker"><span class="k">FROM</span><span class="s"> ubuntu:18.04</span>
-
-<span class="k">SHELL</span><span class="s"> ["/bin/bash", "-c"]</span>
-
-<span class="k">RUN </span>apt-get update <span class="o">&amp;&amp;</span> apt-get upgrade <span class="nt">-y</span>
-
-<span class="k">RUN </span>apt-get <span class="nb">install </span>curl ruby-full build-essential zlib1g-dev <span class="nt">-y</span>
-
-<span class="k">RUN </span><span class="nb">echo</span> <span class="s1">'# Install Ruby Gems to ~/gems'</span> <span class="o">&gt;&gt;</span> ~/.bashrc <span class="o">&amp;&amp;</span> <span class="se">\
-</span> <span class="nb">echo</span> <span class="s1">'export GEM_HOME="$HOME/gems"'</span> <span class="o">&gt;&gt;</span> ~/.bashrc <span class="o">&amp;&amp;</span> <span class="se">\
-</span>  <span class="nb">echo</span> <span class="s1">'export PATH="$HOME/gems/bin:\$PATH"'</span> <span class="o">&gt;&gt;</span> ~/.bashrc <span class="o">&amp;&amp;</span> <span class="se">\
-</span> <span class="nb">source</span> ~/.bashrc
-
-<span class="k">RUN </span>gem <span class="nb">install </span>jekyll bundler <span class="o">&amp;&amp;</span> gem update <span class="nt">--system</span>
-
-<span class="c"># Optional (Installing Node and NPM)</span>
-
-<span class="k">RUN </span>curl <span class="nt">-sSL</span> <span class="s2">"https://nodejs.org/dist/v12.13.1/node-v12.13.1-linux-x64.tar.xz"</span> | <span class="nb">tar</span> <span class="nt">--strip-components</span><span class="o">=</span>2 <span class="nt">-xJ</span> <span class="nt">-C</span> /usr/local/bin/ node-v12.13.1-linux-x64/bin/node <span class="o">&amp;&amp;</span> <span class="se">\
-</span> curl https://www.npmjs.com/install.sh | bash
-
-<span class="k">EXPOSE</span><span class="s"> 4000</span></code></pre></figure>
-
-<p>With the file above, a working Jekyll environment should be setup. Now, we want to map our Jekyll Site to this working environment and start the server. This is where the <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> comes in. Here are the steps in brief:</p>
-
-<ul>
-  <li>Setup an <code class="language-plaintext highlighter-rouge">app</code> container</li>
-  <li>Map the Jekyll site on your computer using the <code class="language-plaintext highlighter-rouge">volumes</code> key</li>
-  <li>Map the port on your local machine to the Docker container (port <code class="language-plaintext highlighter-rouge">4000</code>)</li>
-  <li>Start the development server</li>
-</ul>
-
-<figure class="highlight"><pre><code class="language-yaml" data-lang="yaml"><span class="na">version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">3.6'</span>
-<span class="na">services</span><span class="pi">:</span>
-
-  <span class="na">app</span><span class="pi">:</span>
-    <span class="na">container_name</span><span class="pi">:</span> <span class="s">docker_kunalnagar.in</span>
-    <span class="na">build</span><span class="pi">:</span> <span class="s">.</span>
+<figure class="highlight"><pre><code class="language-yaml" data-lang="yaml"><span class="na">services</span><span class="pi">:</span>
+  <span class="na">jekyll</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">ruby:3.4</span>
+    <span class="na">working_dir</span><span class="pi">:</span> <span class="s">/site</span>
     <span class="na">volumes</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="s">.:/var/www/html</span>
-    <span class="na">working_dir</span><span class="pi">:</span> <span class="s">/var/www/html</span>
+      <span class="pi">-</span> <span class="s">.:/site</span>
+      <span class="pi">-</span> <span class="s">gems:/usr/local/bundle</span>
     <span class="na">ports</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="s">4000:4000</span>
-    <span class="na">restart</span><span class="pi">:</span> <span class="s">always</span>
-    <span class="na">command</span><span class="pi">:</span> <span class="pi">&gt;</span>
-      <span class="s">sh -c "bundle install &amp;&amp;</span>
-            <span class="s">npm install &amp;&amp;</span>
-            <span class="s">npm run dev"</span></code></pre></figure>
+      <span class="pi">-</span> <span class="s1">'</span><span class="s">4000:4000'</span>
+    <span class="na">command</span><span class="pi">:</span> <span class="s">bash -c "bundle install &amp;&amp; bundle exec jekyll serve --host 0.0.0.0"</span>
 
-<h2 id="step-3">Step 3</h2>
+<span class="na">volumes</span><span class="pi">:</span>
+  <span class="na">gems</span><span class="pi">:</span></code></pre></figure>
 
-<p>All you need to do is run <code class="language-plaintext highlighter-rouge">docker-compose up -d</code> and you’re ready to start working on your Jekyll site at <code class="language-plaintext highlighter-rouge">http://localhost:4000</code></p>
+<p>Here’s what it does:</p>
 
-<h2 id="notes">Notes</h2>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">image</code></strong> uses the official Ruby image, so there’s no <code class="language-plaintext highlighter-rouge">Dockerfile</code> to maintain</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">.:/site</code></strong> shares your folder with the container, so Jekyll sees your edits as you save them</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">gems</code></strong> keeps installed gems between runs, so only the first start is slow</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ports</code></strong> makes the site available on your computer at port 4000</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">--host 0.0.0.0</code></strong> lets Jekyll accept connections from outside the container. Leave it out and the page won’t load, even though the logs look fine.</li>
+</ul>
 
-<p>If you run into issues, you can use the following commands to inspect your container:</p>
+<h2 id="start-it">Start it</h2>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="c"># See a LIVE view of your Docker container's logs</span>
-docker logs <span class="nt">-f</span> &lt;container_name&gt;
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose up <span class="nt">-d</span></code></pre></figure>
 
-<span class="c"># Login to your Docker container and browser around</span>
-docker <span class="nb">exec</span> <span class="nt">-ti</span> &lt;container_name&gt; bash</code></pre></figure>
+<p>Give it a minute the first time, then open <code class="language-plaintext highlighter-rouge">http://localhost:4000</code>.</p>
 
-<p>The code for this website is hosted <a href="https://github.com/kunalnagar/kunalnagar.in">here</a> if you want to take a look at the big picture and how it all comes together.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
 
-<h2 id="next-steps">Next steps</h2>
+<p>The logs are the first place to look:</p>
 
-<p>Currently, this site is built on Travis with a different configuration than what I have on Docker. Now that I have a development environment set up, I’d like to deploy the same using Travis.</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose logs <span class="nt">-f</span></code></pre></figure>
+
+<p>You can also open a shell inside the container and look around:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose <span class="nb">exec </span>jekyll bash</code></pre></figure>
+
+<p>If the page loads but your edits don’t show up, add <code class="language-plaintext highlighter-rouge">--force_polling</code> to the end of the <code class="language-plaintext highlighter-rouge">jekyll serve</code> command. File change events don’t always make it into the container.</p>
+
+<p>To stop everything:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">docker compose down</code></pre></figure>
+
+<h2 id="if-your-site-needs-node">If your site needs Node</h2>
+
+<p>This one does: a script builds my resume before Jekyll runs. I use <a href="https://github.com/timbru31/docker-ruby-node">an image with both Ruby and Node</a> for that. The <a href="https://github.com/kunalnagar/kunalnagar.in/blob/master/docker-compose.yml">Compose file for this website</a> shows the full setup.</p>
 </article>
         <script
           src="https://giscus.app/client.js"

@@ -5,12 +5,12 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Setup Multiple SSH Keys on a Mac - Kunal Nagar</title>
-  <meta name="description" content="Learn how to set up multiple SSH keys on a Mac." />
+  <title>Set up multiple SSH keys on a Mac - Kunal Nagar</title>
+  <meta name="description" content="Use separate SSH keys for your work and personal GitHub accounts on the same Mac." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kunalnagar.in/blog/setup-multiple-ssh-keys-mac/" />
-  <meta property="og:title" content="Setup Multiple SSH Keys on a Mac - Kunal Nagar" />
-  <meta property="og:description" content="Learn how to set up multiple SSH keys on a Mac." />
+  <meta property="og:title" content="Set up multiple SSH keys on a Mac - Kunal Nagar" />
+  <meta property="og:description" content="Use separate SSH keys for your work and personal GitHub accounts on the same Mac." />
   <meta property="og:url" content="https://www.kunalnagar.in/blog/setup-multiple-ssh-keys-mac/" />
   <meta property="og:type" content="article" />
   <meta
@@ -51,22 +51,75 @@
 
       <div class="page page-blog-single">
         <section class="section">
-          <h1>Setup Multiple SSH Keys on a Mac</h1>
-          <time class="muted">February 13, 2015</time>
+          <h1>Set up multiple SSH keys on a Mac</h1>
+          <p class="muted post-date">
+            <time datetime="2015-02-13T00:00:00+00:00"
+              >February 13, 2015</time
+            >, updated
+            <time datetime="2026-12-31T00:00:00+00:00"
+              >December 31, 2026</time
+            >
+          </p>
         </section>
-        <article><p>Learn how to setup multiple SSH keys on your mac. This can be useful when you need multiple accounts (may be for personal use or work) to be setup on a single mac.</p>
+        <article><p>GitHub won’t let you add the same SSH key to two accounts. If you have a work account and a personal one on the same Mac, you need a key for each, and a way to tell SSH which one to use.</p>
 
-<h2 id="notes">Notes</h2>
+<p>The trick is a few lines in <code class="language-plaintext highlighter-rouge">~/.ssh/config</code>. This guide assumes your personal key already works and adds a second one for work.</p>
 
-<p><a href="https://help.github.com/articles/generating-an-ssh-key/">Generating SSH Keys (Github Article)</a></p>
+<h2 id="1-create-the-second-key">1. Create the second key</h2>
 
-<p>Boilerplate Text for Config file:</p>
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">ssh-keygen <span class="nt">-t</span> ed25519 <span class="nt">-C</span> <span class="s2">"you@work.example"</span> <span class="nt">-f</span> ~/.ssh/id_ed25519_work</code></pre></figure>
 
-<figure class="highlight"><pre><code class="language-shell" data-lang="shell">Host testgithub
- HostName github.com
- User git
- IdentityFile ~/.ssh/id_rsa_testgithub</code></pre></figure>
+<p>The <code class="language-plaintext highlighter-rouge">-f</code> flag gives the key its own file name, so it won’t overwrite the one you already have. Set a passphrase when asked, then save it to your keychain so you don’t have to type it every time:</p>
 
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">ssh-add <span class="nt">--apple-use-keychain</span> ~/.ssh/id_ed25519_work</code></pre></figure>
+
+<h2 id="2-add-it-to-github">2. Add it to GitHub</h2>
+
+<p>Copy the <strong>public</strong> key (the one ending in <code class="language-plaintext highlighter-rouge">.pub</code>):</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">pbcopy &lt; ~/.ssh/id_ed25519_work.pub</code></pre></figure>
+
+<p>Sign in to your work account and paste it under <strong>Settings &gt; SSH and GPG keys &gt; New SSH key</strong>.</p>
+
+<h2 id="3-give-the-work-account-a-nickname">3. Give the work account a nickname</h2>
+
+<p>Add this to <code class="language-plaintext highlighter-rouge">~/.ssh/config</code>:</p>
+
+<figure class="highlight"><pre><code class="language-text" data-lang="text">Host github-work
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_work
+  IdentitiesOnly yes
+  AddKeysToAgent yes
+  UseKeychain yes</code></pre></figure>
+
+<p><code class="language-plaintext highlighter-rouge">github-work</code> is a made-up name. When SSH sees it, it connects to <code class="language-plaintext highlighter-rouge">github.com</code> with your work key. <code class="language-plaintext highlighter-rouge">IdentitiesOnly</code> matters: without it, SSH may offer your personal key first and GitHub will sign you in to the wrong account.</p>
+
+<p>Check that it works:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">ssh <span class="nt">-T</span> git@github-work</code></pre></figure>
+
+<p>GitHub should greet you with your work username.</p>
+
+<h2 id="4-use-the-nickname-in-your-repos">4. Use the nickname in your repos</h2>
+
+<p>Swap <code class="language-plaintext highlighter-rouge">github.com</code> for <code class="language-plaintext highlighter-rouge">github-work</code> when you clone a work repo:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git clone git@github-work:your-company/your-repo.git</code></pre></figure>
+
+<p>For a repo you’ve already cloned, change the remote:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git remote set-url origin git@github-work:your-company/your-repo.git</code></pre></figure>
+
+<p>Personal repos keep using <code class="language-plaintext highlighter-rouge">github.com</code> as before.</p>
+
+<h2 id="one-more-thing-your-commit-email">One more thing: your commit email</h2>
+
+<p>The SSH key decides who can push. It doesn’t decide whose name is on the commit. Set your work email inside each work repo, or your personal one will show up there:</p>
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell">git config user.email <span class="s2">"you@work.example"</span></code></pre></figure>
+
+<p>GitHub’s <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">SSH documentation</a> covers the rest, including Windows and Linux.</p>
 </article>
         <script
           src="https://giscus.app/client.js"
