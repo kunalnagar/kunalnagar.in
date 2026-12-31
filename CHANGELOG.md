@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.16.27](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.26...v2.16.27) (2026-12-31)
+
+### Chores
+
+* make CI checks and pre-commit hooks effective ([#255](https://github.com/kunalnagar/kunalnagar.in/issues/255)) ([85657d9](https://github.com/kunalnagar/kunalnagar.in/commit/85657d9d6e7b42518037c9e9eef5ac13ad5899fc))
+
 ## [2.16.26](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.25...v2.16.26) (2026-12-31)
 
 ### Bug Fixes
