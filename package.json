@@ -1,6 +1,6 @@
 {
   "name": "kunalnagar.in",
-  "version": "2.16.24",
+  "version": "2.16.25",
   "description": "Personal website",
   "homepage": "https://www.kunalnagar.in",
   "repository": {
@@ -34,7 +34,7 @@
     ]
   },
   "devDependencies": {
-    "@babel/core": "7.29.0",
+    "@babel/core": "7.29.6",
     "@babel/preset-env": "7.29.2",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
