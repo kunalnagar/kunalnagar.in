@@ -52,9 +52,6 @@ After that, I was redirected to a counter where I had to give my personal inform
   <div class="column">
     {% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/4rnJ0qn.jpg" alt="At the counter giving information to Hospital staff" %}
   </div>
-  <div class="column">
-    {% include components/lightbox-img.html src="/assets/img/blog/covid-19-testing-toronto-experience/tPleMnN.jpg" alt="Printed name tag for recognition" %}
-  </div>
 </div>
 
 ### Booth 2
