@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.18.2](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.1...v2.18.2) (2027-01-01)
+
+### Chores
+
+* **deps:** update actions/cache action to v6 ([#252](https://github.com/kunalnagar/kunalnagar.in/issues/252)) ([1aff218](https://github.com/kunalnagar/kunalnagar.in/commit/1aff218674a63210793b388ba5e87c3e3dd9dac7))
+
 ## [2.18.1](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.0...v2.18.1) (2027-01-01)
 
 ### Chores
