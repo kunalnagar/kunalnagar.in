@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.18.4](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.3...v2.18.4) (2027-01-01)
+
+### Chores
+
+* **deps:** update dependency semantic-release to v25.0.9 ([f2fe050](https://github.com/kunalnagar/kunalnagar.in/commit/f2fe0501f3d5ed3430362ed6f41122e3d5881f0b))
+
 ## [2.18.3](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.2...v2.18.3) (2027-01-01)
 
 ### Chores
