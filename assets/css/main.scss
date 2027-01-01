@@ -2,6 +2,7 @@
 ---
 
 @import 'variables';
+@import 'theme';
 @import 'reset';
 @import 'page-home';
 @import 'highlight';
@@ -13,7 +14,8 @@ body {
   font-family: $font-family;
   line-height: 1.5;
   padding: 1rem;
-  color: $color-body;
+  color: var(--text);
+  background-color: var(--bg);
 
   main {
     max-width: 768px;
@@ -35,6 +37,10 @@ ol {
   }
 }
 
+ol {
+  list-style: decimal;
+}
+
 h1,
 h2,
 h3,
@@ -52,6 +58,14 @@ strong {
 h1 {
   font-size: 1.5rem;
   line-height: 2rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.1rem;
 }
 
 nav {
@@ -88,19 +102,26 @@ nav {
 }
 
 a {
-  color: $color-link-super;
+  color: var(--link-nav);
 }
 
 .page {
   a {
-    color: $color-link;
+    color: var(--link);
   }
 }
 
 img {
   max-width: 100%;
   max-height: 30rem;
+  height: auto;
   margin: 1rem 0 0 0;
+
+  // Post images pass their pixel size as --w and --h. Working out the final
+  // width up front reserves the right space before a lazy image loads.
+  &[style*='--w'] {
+    width: min(100%, var(--w) * 1px, 30rem * var(--w) / var(--h));
+  }
 }
 
 table {
@@ -128,6 +149,6 @@ code {
 }
 
 .muted {
-  color: $color-muted;
+  color: var(--muted);
   font-style: italic;
 }

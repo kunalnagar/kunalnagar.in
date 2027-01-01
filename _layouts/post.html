@@ -1,30 +1,20 @@
 <!doctype html>
 <html lang="en" class="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="{{ page.description }}" />
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-    <title>{{ page.title }} - {{ site.title }}</title>
-    <meta
-      property="og:image"
-      content="https://kunalnagar.in{{ page.image | default: '/assets/img/post.png' }}"
-    />
-    <meta property="og:title" content="{{ page.title }} - {{ site.title }}" />
-    <meta property="og:description" content="{{ page.description }}" />
-    <meta property="og:url" content="https://kunalnagar.in{{ page.url }}" />
-    <meta property="og:type" content="article" />
-    <meta name="robots" content="index, follow" />
-    <link rel="stylesheet" type="text/css" href="/assets/css/main.css" />
-  </head>
+  {% include head.html %}
   <body>
     <main>
       {% include header.html %}
       <div class="page page-blog-single">
         <section class="section">
           <h1>{{ page.title }}</h1>
-          <time class="muted">{{ page.date | date: "%B %d, %Y" }}</time>
+          <p class="muted post-date">
+            <time datetime="{{ page.date | date_to_xmlschema }}"
+              >{{ page.date | date: "%B %-d, %Y" }}</time
+            >{% if page.last_modified_at %}, updated
+            <time datetime="{{ page.last_modified_at | date_to_xmlschema }}"
+              >{{ page.last_modified_at | date: "%B %-d, %Y" }}</time
+            >{% endif %}
+          </p>
         </section>
         <article>{{ content }}</article>
         <script

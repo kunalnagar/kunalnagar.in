@@ -14,6 +14,8 @@ title: Home
     <img
       src="{{ site.data.resume.about.image.src }}"
       alt="{{ site.data.resume.about.image.alt }}"
+      width="160"
+      height="160"
     />
   </section>
   <h2>Contact</h2>
@@ -27,7 +29,11 @@ title: Home
         >text</a
       >
     </li>
-    <li>{{ site.data.resume.contact.email.privacyText }}</li>
+    <li>
+      <a href="{{ site.data.resume.contact.email.url }}"
+        >{{ site.data.resume.contact.email.text }}</a
+      >
+    </li>
     <li>
       <a href="{{ site.data.resume.contact.github.url }}"
         >{{ site.data.resume.contact.github.text }}</a

@@ -2,7 +2,7 @@
   "about": {
     "title": "Hey there 👋 I'm Kunal.",
     "image": {
-      "src": "https://avatars.githubusercontent.com/u/2741371?v=4",
+      "src": "https://avatars.githubusercontent.com/u/2741371?v=4&s=320",
       "alt": "Smiling photo of Kunal Nagar"
     },
     "body": [
@@ -48,16 +48,8 @@
       "Design Systems"
     ],
     ["Node.js", "Loopback", "Express.js", "PHP", "WordPress"],
-    ["Docker", "CircleCI", "GitHub Actions", "TravisCI"],
-    [
-      "Agile",
-      "Scrum",
-      "Jira",
-      "Confluence",
-      "Pivotal Tracker",
-      "Trello",
-      "GSuite"
-    ]
+    ["Docker", "CircleCI", "GitHub Actions"],
+    ["Agile", "Scrum", "Jira", "Confluence"]
   ],
   "experiences": [
     {

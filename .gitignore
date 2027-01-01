@@ -12,3 +12,6 @@ vendor
 
 # Local Netlify folder
 .netlify
+
+# Lighthouse CI output
+.lighthouseci
