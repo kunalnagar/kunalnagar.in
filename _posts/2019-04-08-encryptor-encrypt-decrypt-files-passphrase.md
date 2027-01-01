@@ -1,44 +1,42 @@
 ---
 layout: post
-title: 'encrypt0r - Encrypt and Decrypt files using a Passphrase'
+title: 'encrypt0r: encrypt and decrypt files with a passphrase'
 date: 2019-04-08
-description: 'Learn how to encrypt and decrypt files with a passphrase using encrypt0r'
-img: '/assets/img/foss/electron.svg'
+last_modified_at: 2026-12-31
+description: 'A free, open source desktop app for Mac, Windows and Linux that encrypts files with a passphrase.'
 permalink: /blog/encryptor-encrypt-decrypt-files-passphrase/
 ---
 
-Sometimes you just need a quick way to encrypt files securely using a passphrase. Not all operating systems have this functionality, especially Windows.
+Sometimes you need a quick way to lock a file with a passphrase, and your operating system doesn't make that easy. encrypt0r is a small desktop app that does it: drag in a file, type a passphrase and you get an encrypted copy. Do the same in reverse to get your file back.
 
-encrypt0r provides a simple drag and drop interface to encrypt/decrypt your files using a password.
+{% include components/lightbox-img.html src="/assets/img/blog/encryptor-encrypt-decrypt-files-passphrase/encrypt0r-home.webp" alt="encrypt0r home screen with links to encrypt or decrypt files" width="602" height="322" loading="eager" %}
 
-## Technologies
-
-encrypt0r is built on the latest technologies and available for all operating systems:
-
-- [Electron](https://electronjs.org/)
-- [Open Source](https://github.com/kunalnagar/encrypt0r)
+It's free and [open source](https://github.com/kunalnagar/encrypt0r). I started it to explore [Electron](https://www.electronjs.org/) and learn about cryptography.
 
 ## Download
 
-Here are direct links to download for your preferred platform:
+- [Mac (Apple silicon)](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac-m1.zip)
+- [Mac (Intel)](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac.zip)
+- [Windows (64-bit)](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x64.zip)
+- [Windows (32-bit)](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x86.zip)
+- [Linux (Debian package)](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-deb.zip)
+- [Linux (64-bit)](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-x64.zip)
 
-- [Apple Mac](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac.zip)
-- [Apple Mac M1](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-mac-m1.zip) [New]
-- [Linux x64 Debian](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-deb.zip)
-- [Linux x64 Source](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-linux-x64.zip)
-- [Windows x86](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x86.zip)
-- [Windows x64](https://github.com/kunalnagar/encrypt0r/releases/latest/download/encrypt0r-windows-x64.zip)
+These links always point to the latest release.
 
-## Signing
+## Why does my computer warn me about it?
 
-If you download the app on Mac/Windows, you will get an untrusted developer warning. This is because the app is not signed by the developer (aka me). Signing an app requires a Signing Certificate that costs hundreds of dollars per year.
+Mac and Windows show an "untrusted developer" warning because the app isn't signed. Signing needs a certificate that costs hundreds of dollars a year. If you'd rather not take my word for it, the source is there to read and build yourself.
 
-**Note:** It is absolutely safe to run the app on Mac/Windows.
+## How it works
 
-## Screenshot
+encrypt0r compresses your file and encrypts it with AES-256. The key comes from your passphrase, which has two consequences:
 
-{% include components/lightbox-img.html src="https://i.imgur.com/WQXyqsj.png" %}
+- **Use a long passphrase.** A short one can be guessed, however strong the encryption is.
+- **Don't lose it.** Nobody can recover the file without it, including me.
 
-## Bugs/Contribute
+This began as a learning project and hasn't had a security audit. For highly sensitive files, use a tool that has.
 
-Found a problem? Have improvements? Create a new [issue](https://github.com/kunalnagar/encrypt0r/issues)
+## Found a problem?
+
+Bug reports and ideas are welcome. [Open an issue](https://github.com/kunalnagar/encrypt0r/issues) on GitHub.

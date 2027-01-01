@@ -1,0 +1,45 @@
+// Colors for light and dark mode. Text colors meet WCAG AA (4.5:1) on their
+// own background, so check the contrast before changing one.
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --text: #222222;
+  --muted: #555555;
+  --link: #0000ee;
+  --link-nav: #284162;
+  --code-bg: #f6f6f6;
+  --code-line-bg: #f1f1f1;
+  --code-inline: #d2196e;
+  --code-inline-bg: #fef4f9;
+  --code-muted: #6e6e6e;
+  --code-strong: #545454;
+  --code-purple: #8959a8;
+  --code-orange: #ab5708;
+  --code-green: #5e7500;
+  --code-teal: #30777c;
+  --code-blue: #416faa;
+  --code-yellow: #876900;
+  --code-red: #c82829;
+
+  @media (prefers-color-scheme: dark) {
+    --bg: #181a1b;
+    --text: #e4e4e4;
+    --muted: #aaaaaa;
+    --link: #8ab4ff;
+    --link-nav: #b4cbe8;
+    --code-bg: #26282b;
+    --code-line-bg: #2c2f33;
+    --code-inline: #ff8fc0;
+    --code-inline-bg: #3a2530;
+    --code-muted: #979797;
+    --code-strong: #d0d0d0;
+    --code-purple: #ab8ac1;
+    --code-orange: #f5871f;
+    --code-green: #84a300;
+    --code-teal: #42a4aa;
+    --code-blue: #7399ca;
+    --code-yellow: #eab700;
+    --code-red: #e47778;
+  }
+}

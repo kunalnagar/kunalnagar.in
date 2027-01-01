@@ -1,4 +1,5 @@
 title: Kunal Nagar
+author: Kunal Nagar
 description: Hi. I'm Kunal. Use JavaScript responsibly and help make the web fast.
 baseurl: ''
 url: 'https://www.kunalnagar.in'
@@ -11,6 +12,8 @@ kramdown:
   input: GFM
 
 permalink: pretty
+# Fail the build on broken front matter instead of silently dropping the page
+strict_front_matter: true
 destination: ./release
 plugins:
   - jekyll-feed
@@ -19,6 +22,14 @@ plugins:
 exclude:
   - node_modules
   - vendor
+  - scripts
+  - CHANGELOG.md
+  - README.md
+  - docker-compose.yml
+  - lighthouserc.js
+  - package.json
+  - package-lock.json
+  - renovate.json
 
 sass:
   load_paths:

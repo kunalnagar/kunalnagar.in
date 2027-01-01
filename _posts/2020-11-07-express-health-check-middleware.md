@@ -1,46 +1,50 @@
 ---
 layout: post
-title: 'healthie - A health check middleware for Express.js'
+title: 'healthie: a health check for Express in one line'
 date: 2020-11-07
-description: 'A simple middleware that adds a health check endpoint to your Express.js applications.'
+last_modified_at: 2026-12-31
+description: 'A small Express middleware that adds a /health endpoint to your app.'
 permalink: /blog/express-health-check-middleware/
 ---
 
-## TL;DR
+`healthie` is a small, open source middleware that adds a `/health` endpoint to an Express app. Load balancers and uptime monitors can call it to check that your app is running.
 
-`healthie` is a free and open-source Express.js middleware that adds a `/health` endpoint to your Express.js applications and returns it's uptime with a status of `OK`.
-
-Source code and documentation: [https://github.com/kunalnagar/healthie](https://github.com/kunalnagar/healthie)
-
-## Inspiration
-
-I recently stumbled onto [some options recommended by Express.js](https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html) to add health check customization options to your project. While all of them are fantastic and well-maintained, they provide a lot more functionality than I need.
-
-I built this package purely to dive deep into Express.js middleware. So if you do like it, feel free to fork or share. Going forward, I think it would be reasonable to provide an option to customize the health-check route, or the status message.
-
-## Installation
+## Install it
 
 {% highlight shell %}
-npm install --save @kunalnagarco/healthie
+npm install @kunalnagarco/healthie
 {% endhighlight %}
 
-## Usage
+## Use it
 
 {% highlight js %}
 const express = require('express');
-const app = express();
 const { handleHealthCheck } = require('@kunalnagarco/healthie');
 
+const app = express();
+
 app.use(handleHealthCheck());
+
+app.listen(3000);
 {% endhighlight %}
 
-## Result
-
-Visit `/health` and you should see the following:
+Visit `/health` and you'll get a `200` response with this:
 
 {% highlight json %}
 {
-  "uptime": 36.883064168, // process.uptime
+  "uptime": 36.883064168,
   "status": "OK"
 }
 {% endhighlight %}
+
+`uptime` is how long the process has been running, in seconds. If it keeps going back to zero, your app is restarting.
+
+## What it doesn't do
+
+It only tells you that the process is up and answering requests. It doesn't check your database or anything else your app depends on, and it doesn't handle graceful shutdown. If you need those, Express [recommends some good options](https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/).
+
+## Why I built it
+
+Those packages are well maintained, but they did a lot more than I needed. I also built this to dive into how Express middleware works.
+
+The code is [on GitHub](https://github.com/kunalnagarco/healthie). Feel free to use it, fork it or [suggest something](https://github.com/kunalnagarco/healthie/issues).
