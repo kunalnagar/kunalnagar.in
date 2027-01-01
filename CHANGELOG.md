@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.18.3](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.2...v2.18.3) (2027-01-01)
+
+### Chores
+
+* **deps:** update ruby to 4.0 ([#242](https://github.com/kunalnagar/kunalnagar.in/issues/242)) ([6b345eb](https://github.com/kunalnagar/kunalnagar.in/commit/6b345ebf6d93db9a2fc8b62f3f99698ccb3a10ec))
+
 ## [2.18.2](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.1...v2.18.2) (2027-01-01)
 
 ### Chores
