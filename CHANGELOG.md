@@ -1,5 +1,51 @@
 # Changelog
 
+## [2.18.0](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.2...v2.18.0) (2026-12-31)
+
+### Features
+
+* rewrite the blog posts ([#260](https://github.com/kunalnagar/kunalnagar.in/issues/260)) ([5da01bc](https://github.com/kunalnagar/kunalnagar.in/commit/5da01bc89a19d7dc131af9cae040507a5e416d0c))
+
+## [2.17.2](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.1...v2.17.2) (2026-12-31)
+
+### Bug Fixes
+
+* use a placeholder email in the signed commits post ([#259](https://github.com/kunalnagar/kunalnagar.in/issues/259)) ([3bd0238](https://github.com/kunalnagar/kunalnagar.in/commit/3bd023808ccd0a1a98eb979d50717ea56d9e7ea2))
+
+## [2.17.1](https://github.com/kunalnagar/kunalnagar.in/compare/v2.17.0...v2.17.1) (2026-12-31)
+
+### Bug Fixes
+
+* correct outdated content and dead links ([#258](https://github.com/kunalnagar/kunalnagar.in/issues/258)) ([093f34c](https://github.com/kunalnagar/kunalnagar.in/commit/093f34ce7ff3d1fa7c7acaaf99f054d4c79526bb))
+
+## [2.17.0](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.28...v2.17.0) (2026-12-31)
+
+### Features
+
+* add dark mode and improve readability ([#257](https://github.com/kunalnagar/kunalnagar.in/issues/257)) ([81a8097](https://github.com/kunalnagar/kunalnagar.in/commit/81a809709bf09d819242836c8196c9a79b2d870d))
+
+## [2.16.28](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.27...v2.16.28) (2026-12-31)
+
+### Bug Fixes
+
+* improve page metadata, image accessibility and image loading ([#256](https://github.com/kunalnagar/kunalnagar.in/issues/256)) ([cbe7374](https://github.com/kunalnagar/kunalnagar.in/commit/cbe7374c758f971dd36de4312c39886ff3d24a56))
+
+## [2.16.27](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.26...v2.16.27) (2026-12-31)
+
+### Chores
+
+* make CI checks and pre-commit hooks effective ([#255](https://github.com/kunalnagar/kunalnagar.in/issues/255)) ([85657d9](https://github.com/kunalnagar/kunalnagar.in/commit/85657d9d6e7b42518037c9e9eef5ac13ad5899fc))
+
+## [2.16.26](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.25...v2.16.26) (2026-12-31)
+
+### Bug Fixes
+
+* restore deploys and refresh blog post images ([#253](https://github.com/kunalnagar/kunalnagar.in/issues/253)) ([f684f11](https://github.com/kunalnagar/kunalnagar.in/commit/f684f11f38465a571a315f3f34a5b2d8e6df8e41))
+
+### Chores
+
+* **deps:** update dependency @babel/core to v7.29.6 [security] ([42bc1c8](https://github.com/kunalnagar/kunalnagar.in/commit/42bc1c89c7aef7cf394717ec5fa8977f684f9948))
+
 ## [2.16.25](https://github.com/kunalnagar/kunalnagar.in/compare/v2.16.24...v2.16.25) (2026-04-25)
 
 ### Bug Fixes

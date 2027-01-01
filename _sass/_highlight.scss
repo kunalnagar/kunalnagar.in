@@ -2,8 +2,8 @@
 
 .highlight {
   font-family: $font-family-monospace;
-  background-color: #f6f6f6;
-  color: #929292;
+  background-color: var(--code-bg);
+  color: var(--code-muted);
   overflow: auto;
   margin: 1rem 0;
 }
@@ -17,17 +17,17 @@ figure {
 
 code.highlighter-rouge {
   font-family: $font-family-monospace;
-  color: #e83e8c;
-  background-color: lighten(#e83e8c, 40%);
+  color: var(--code-inline);
+  background-color: var(--code-inline-bg);
   padding: 0.2rem 0.4rem;
 }
 
 .highlight .hll {
-  background-color: #efefef;
+  background-color: var(--code-line-bg);
 }
 
 .highlight .c {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .err {
@@ -36,43 +36,43 @@ code.highlighter-rouge {
 }
 
 .highlight .k {
-  color: #8959a8;
+  color: var(--code-purple);
 }
 
 .highlight .l {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .n {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .o {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .p {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .cm {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .cp {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .c1 {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .cs {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .gd {
-  color: #c82829;
+  color: var(--code-red);
 }
 
 .highlight .ge {
@@ -80,16 +80,16 @@ code.highlighter-rouge {
 }
 
 .highlight .gh {
-  color: #545454;
+  color: var(--code-strong);
   font-weight: bold;
 }
 
 .highlight .gi {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .gp {
-  color: #718c00;
+  color: var(--code-green);
   font-weight: bold;
 }
 
@@ -98,186 +98,186 @@ code.highlighter-rouge {
 }
 
 .highlight .gu {
-  color: #3e999f;
+  color: var(--code-teal);
   font-weight: bold;
 }
 
 .highlight .kc {
-  color: #8959a8;
+  color: var(--code-purple);
 }
 
 .highlight .kd {
-  color: #8959a8;
+  color: var(--code-purple);
 }
 
 .highlight .kn {
-  color: #3e999f;
+  color: var(--code-teal);
 }
 
 .highlight .kp {
-  color: #4271ae;
+  color: var(--code-blue);
 }
 
 .highlight .kr {
-  color: #8959a8;
+  color: var(--code-purple);
 }
 
 .highlight .kt {
-  color: #eab700;
+  color: var(--code-yellow);
 }
 
 .highlight .ld {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .m {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .s {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .na {
-  color: #4271ae;
+  color: var(--code-blue);
 }
 
 .highlight .nb {
-  color: #4271ae;
+  color: var(--code-blue);
 }
 
 .highlight .nc {
-  color: #eab700;
+  color: var(--code-yellow);
 }
 
 .highlight .no {
-  color: #eab700;
+  color: var(--code-yellow);
 }
 
 .highlight .nd {
-  color: #3e999f;
+  color: var(--code-teal);
 }
 
 .highlight .ni {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .ne {
-  color: #c82829;
+  color: var(--code-red);
 }
 
 .highlight .nf {
-  color: #4271ae;
+  color: var(--code-blue);
 }
 
 .highlight .nl {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .nn {
-  color: #eab700;
+  color: var(--code-yellow);
 }
 
 .highlight .nx {
-  color: #4271ae;
+  color: var(--code-blue);
 }
 
 .highlight .py {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .nt {
-  color: #3e999f;
+  color: var(--code-teal);
 }
 
 .highlight .nv {
-  color: #c82829;
+  color: var(--code-red);
 }
 
 .highlight .ow {
-  color: #3e999f;
+  color: var(--code-teal);
 }
 
 .highlight .w {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .mf {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .mh {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .mi {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .mo {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .sb {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .sc {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .sd {
-  color: #929292;
+  color: var(--code-muted);
 }
 
 .highlight .s2 {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .se {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .sh {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .si {
-  color: #f5871f;
+  color: var(--code-orange);
 }
 
 .highlight .sx {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .sr {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .s1 {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .ss {
-  color: #718c00;
+  color: var(--code-green);
 }
 
 .highlight .bp {
-  color: #545454;
+  color: var(--code-strong);
 }
 
 .highlight .vc {
-  color: #c82829;
+  color: var(--code-red);
 }
 
 .highlight .vg {
-  color: #c82829;
+  color: var(--code-red);
 }
 
 .highlight .vi {
-  color: #c82829;
+  color: var(--code-red);
 }
 
 .highlight .il {
-  color: #f5871f;
+  color: var(--code-orange);
 }

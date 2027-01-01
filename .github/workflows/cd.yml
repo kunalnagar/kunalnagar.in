@@ -1,3 +1,6 @@
+# Builds the site, publishes a release and deploys to GitHub Pages.
+# Triggers: pushes to master.
+# Secrets: only the built-in GITHUB_TOKEN.
 name: Continuous Deployment
 
 on:
@@ -10,12 +13,20 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # release commit, tag and gh-pages push
+      issues: write # semantic-release comments on released issues
+      pull-requests: write # semantic-release comments on released PRs
+    env:
+      HUSKY: 0 # keep the pre-commit hook away from the release commit
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: '.nvmrc'
       - name: Cache ruby (bundler) dependencies
+        # Deliberately not SHA-pinned: each release bundles the list of Ruby versions
+        # it can install, so an old pin would stop resolving on newer runners.
         uses: ruby/setup-ruby@v1
         with:
           # Newer runner images only ship the latest patch of each Ruby series,
@@ -23,7 +34,7 @@ jobs:
           ruby-version: '4.1'
           bundler-cache: true
       - name: Cache npm dependencies
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -35,9 +46,9 @@ jobs:
         if: steps.bundle_cache.outputs.cache-hit != 'true'
         run: bundle install --jobs 4 --retry 3
       - name: Install npm dependencies
-        run: npm install
+        run: npm ci
       - name: Lint
-        run: npm run pretty-quick
+        run: npm run format:check
       - name: Build
         run: npm run build
       - name: Release
@@ -45,7 +56,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run release
       - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
