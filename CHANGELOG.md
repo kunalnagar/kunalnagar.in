@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.18.5](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.4...v2.18.5) (2027-01-02)
+
+### Chores
+
+* **deps:** update actions/checkout action to v7 ([#262](https://github.com/kunalnagar/kunalnagar.in/issues/262)) ([7732975](https://github.com/kunalnagar/kunalnagar.in/commit/773297592765fa34822d90828dc69395b4d336bb))
+
 ## [2.18.4](https://github.com/kunalnagar/kunalnagar.in/compare/v2.18.3...v2.18.4) (2027-01-01)
 
 ### Chores
